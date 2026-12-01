@@ -1,4 +1,4 @@
-/* nowmad method: la página es el escritorio de una Mac.
+/* Norvale Digital: la página es el escritorio de una Mac.
    Arranque, Spotlight, menú de la app y clic derecho; ventanas que se arrastran; un navegador que
    arma un sitio con lo que escribís o escanea tu web de verdad; mapa de tu competencia; vista previa
    de cada servicio; tablero del proceso; asistente de preguntas y el contacto como WhatsApp. */
@@ -12,7 +12,7 @@
   var FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var DESKTOP = matchMedia("(min-width: 901px)");
 
-  function safe(fn, name) { try { fn(); } catch (err) { console.warn("[nowmad method] " + name, err); } }
+  function safe(fn, name) { try { fn(); } catch (err) { console.warn("[Norvale Digital] " + name, err); } }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -46,7 +46,7 @@
   function confetti(x, y, n) {
     var box = $("[data-confetti]");
     if (!box || REDUCED || !box.animate) return;
-    var colors = ["#D4861C", "#EDB05A", "#E8E8ED", "#D97757", "#1D1D1F", "#FFFFFF"];
+    var colors = ["#3F5A6B", "#6F8A9B", "#E6D8C3", "#B5582F", "#2B1E14", "#FFFFFF"];
     for (var i = 0; i < (n || 60); i++) {
       var c = document.createElement("i");
       c.style.background = colors[i % colors.length];
@@ -263,7 +263,7 @@
     for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].k.test(t)) return PRESETS[i];
     var m = t.match(/(?:para (?:mi|mis|un|una|el|la|los|las|nuestro|nuestra)\s+)(.+)$/i);
     var thing = (m ? m[1] : t).replace(/[.!?]+$/, "").slice(0, 32), name = cap(thing);
-    return { name: name, kicker: tt("Hecho a medida", "Made to measure"), title: name + tt(", en línea", ", online"), cta: tt("Empezar", "Get started"), slug: slugify(thing), acc: "#D4861C", n: 57 };
+    return { name: name, kicker: tt("Hecho a medida", "Made to measure"), title: name + tt(", en línea", ", online"), cta: tt("Empezar", "Get started"), slug: slugify(thing), acc: "#3F5A6B", n: 57 };
   }
 
   function initMock() {
@@ -392,7 +392,7 @@
       var res = performance.getEntriesByType("resource").filter(function (r) { return r.startTime <= end; });
       var bytes = nav ? (nav.encodedBodySize || 0) : 0;
       res.forEach(function (r) { bytes += r.encodedBodySize || 0; });
-      var lines = ["$ medir agency.html"];
+      var lines = ["$ medir digital.html"];
       if (nav && nav.loadEventEnd > 0) lines.push(dots(tt("carga completa", "full load"), Math.round(nav.loadEventEnd - nav.startTime) + " ms"));
       if (lcp !== null) lines.push(dots(tt("contenido principal", "main content"), Math.round(lcp) + " ms"));
       if (bytes > 0) lines.push(dots(tt("peso", "weight"), (bytes / 1024).toFixed(0) + " KB"));
@@ -658,7 +658,7 @@
           nwName.textContent = report.name;
           nwTitle.textContent = makeTitle(d.description, report.name);
           if (d.logo && d.logo.url && /^https:\/\//.test(d.logo.url)) nwLogo.src = d.logo.url; else nwLogo.removeAttribute("src");
-          var a1 = pickAccent(pal) || "#D4861C", a2 = pickAccent(pal.filter(function (h) { return h !== a1; })) || "#EDB05A";
+          var a1 = pickAccent(pal) || "#3F5A6B", a2 = pickAccent(pal.filter(function (h) { return h !== a1; })) || "#6F8A9B";
           nw.style.setProperty("--acc", a1); nw.style.setProperty("--acc2", a2);
           log(dots(tt("captura", "screenshot"), "ok"));
           log(dots(tt("marca", "brand"), esc(report.name)));
@@ -723,7 +723,7 @@
     $$("[data-sv-btn]").forEach(function (b) { b.addEventListener("click", function () { view(b.getAttribute("data-sv-btn")); }); });
     $("[data-scan-cta]").addEventListener("click", function () {
       if (!report) return;
-      var t = tt("¡Hola, nowmad method! Escaneé mi web ", "Hi nowmad method! I scanned my site ") + report.host + tt(" en su página", " on your page");
+      var t = tt("¡Hola, Norvale Digital! Escaneé mi web ", "Hi Norvale Digital! I scanned my site ") + report.host + tt(" en su página", " on your page");
       if (report.scores) t += tt(": velocidad en celular ", ": mobile speed ") + report.scores.perf + "/100, SEO " + report.scores.seo + tt("/100, accesibilidad ", "/100, accessibility ") + report.scores.acc + "/100";
       t += tt(". Quiero que me pasen el informe y mejorarla.", ". I'd like the full report and help improving it.");
       var b = $("[data-builder]");
@@ -731,7 +731,7 @@
       openWa(t);
     });
     $("[data-scan-lock-btn]").addEventListener("click", function () {
-      openWa(tt("¡Hola, nowmad method! Ya usé el escaneo gratis de su página y quiero que me auditen ", "Hi nowmad method! I already used the free scan on your page and I'd like you to audit ") + lockHost + ".");
+      openWa(tt("¡Hola, Norvale Digital! Ya usé el escaneo gratis de su página y quiero que me auditen ", "Hi Norvale Digital! I already used the free scan on your page and I'd like you to audit ") + lockHost + ".");
     });
     $$("[data-try]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -891,7 +891,7 @@
         }
         if (layer) layer.remove();
         layer = L.layerGroup().addTo(map);
-        L.circle([lat, lon], { radius: radius, color: "#D4861C", weight: 1.5, fillOpacity: 0.06 }).addTo(layer);
+        L.circle([lat, lon], { radius: radius, color: "#3F5A6B", weight: 1.5, fillOpacity: 0.06 }).addTo(layer);
         L.marker([lat, lon], { icon: L.divIcon({ className: "", html: '<span class="pin-me"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).bindPopup(tt("Vos", "You")).addTo(layer);
         map.invalidateSize();
         map.fitBounds(L.latLng(lat, lon).toBounds(radius * 2), { padding: [20, 20] });
@@ -902,7 +902,7 @@
           var n = e.tags && e.tags.name;
           if (n && names.indexOf(n) < 0) names.push(n);
           setTimeout(function () {
-            var m = L.circleMarker([la, lo], { radius: 7, color: "#fff", weight: 2, fillColor: "#1D1D1F", fillOpacity: 1 });
+            var m = L.circleMarker([la, lo], { radius: 7, color: "#fff", weight: 2, fillColor: "#2B1E14", fillOpacity: 1 });
             m.bindPopup(document.createTextNode(n || tt("Sin nombre en el mapa", "Unnamed on the map")));
             m.addTo(layer);
           }, REDUCED ? 0 : Math.min(i, 120) * 22);
@@ -928,12 +928,12 @@
         var want = document.createElement("button");
         want.type = "button"; want.className = "cmp-want"; want.textContent = "Quiero destacarme →";
         want.addEventListener("click", function () {
-          openWa(tt("¡Hola, nowmad method! Busqué mi competencia en su página: hay ", "Hi nowmad method! I looked up my competition on your page: there are ") + els.length + " " + R[0] + tt(" a ", " within ") + km + tt(" km de ", " km of ") + label + tt(". Quiero destacarme.", ". I want to stand out."));
+          openWa(tt("¡Hola, Norvale Digital! Busqué mi competencia en su página: hay ", "Hi Norvale Digital! I looked up my competition on your page: there are ") + els.length + " " + R[0] + tt(" a ", " within ") + km + tt(" km de ", " km of ") + label + tt(". Quiero destacarme.", ". I want to stand out."));
         });
         out.appendChild(want);
         unlock("mapa");
       }).catch(function (err) {
-        console.warn("[nowmad method] competencia", err);
+        console.warn("[Norvale Digital] competencia", err);
         say(tt("El mapa no respondió. Probá de nuevo en un ratito.", "The map didn't respond. Try again in a moment."), "cmp-err");
       }).then(function () { go.disabled = false; go.textContent = tt("Buscar mi competencia", "Find my competition"); });
     }
@@ -1277,7 +1277,7 @@
       var plazoEl = $('input[name="plazo"]:checked', form), plazo = plazoEl ? plazoEl.value : "";
       var budgetEl = $('input[name="budget"]:checked', form), budget = budgetEl ? budgetEl.value : "";
       var amount = form.elements.amount ? form.elements.amount.value.trim() : "";
-      var text = tt("¡Hola, nowmad method!", "Hi nowmad method!");
+      var text = tt("¡Hola, Norvale Digital!", "Hi Norvale Digital!");
       if (idea) text += tt(" Quiero ", " I want ") + idea.charAt(0).toLowerCase() + idea.slice(1) + ".";
       if (services.length) text += tt(" Necesito ", " I need ") + list(services) + ".";
       if (!idea && !services.length) text += tt(" Quiero contarles un proyecto.", " I'd like to tell you about a project.");
@@ -1293,7 +1293,7 @@
       var d = new Date();
       if (nowEl) nowEl.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
       if (wa) { send.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(text); send.target = "_blank"; send.rel = "noopener"; }
-      else send.href = "mailto:" + mail + "?subject=" + encodeURIComponent(tt("Consulta nowmad method", "nowmad method inquiry")) + "&body=" + encodeURIComponent(text);
+      else send.href = "mailto:" + mail + "?subject=" + encodeURIComponent(tt("Consulta Norvale Digital", "Norvale Digital inquiry")) + "&body=" + encodeURIComponent(text);
     }
     if (wa) label.textContent = tt("Enviar por WhatsApp", "Send via WhatsApp");
     form.addEventListener("input", update);
@@ -1340,7 +1340,7 @@
 
     // Fondos de pantalla: el mismo diseño en cinco tonos, o según la hora de Buenos Aires
     var wall = $("[data-wall]"), tone = "bronce";
-    var TONES = [["bronce", tt("Natural", "Natural"), "#D4861C"], ["sepia", "Sepia", "#1D1D1F"], ["oliva", tt("Oliva", "Olive"), "#6B7A3A"], ["atardecer", tt("Atardecer", "Sunset"), "#D97757"], ["noche", tt("Noche", "Night"), "#0B0B0D"], ["auto", tt("Según la hora", "By time of day"), "conic-gradient(#EDB05A 0 33%, #D97757 0 66%, #0B0B0D 0)"]];
+    var TONES = [["bronce", tt("Natural", "Natural"), "#8B6A3E"], ["sepia", "Sepia", "#2B1E14"], ["oliva", tt("Oliva", "Olive"), "#5E6B45"], ["atardecer", tt("Atardecer", "Sunset"), "#B5582F"], ["noche", tt("Noche", "Night"), "#150F0A"], ["auto", tt("Según la hora", "By time of day"), "conic-gradient(#8B6A3E 0 33%, #B5582F 0 66%, #150F0A 0)"]];
     function autoTone() {
       var h = +new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
       return h >= 20 || h < 6 ? "noche" : h >= 17 ? "atardecer" : "bronce";
@@ -1394,7 +1394,7 @@
       wall: nextTone,
       tidy: tidy,
       logros: function () { var t = $("[data-trophy]"); if (t) t.click(); },
-      wa: function () { openWa(tt("¡Hola, nowmad method! Quiero contarles un proyecto.", "Hi nowmad method! I'd like to tell you about a project.")); }
+      wa: function () { openWa(tt("¡Hola, Norvale Digital! Quiero contarles un proyecto.", "Hi Norvale Digital! I'd like to tell you about a project.")); }
     };
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
@@ -1408,7 +1408,7 @@
       $$(".lights i", about).forEach(function (i) { i.addEventListener("click", function () { about.classList.remove("is-nope"); void about.offsetWidth; }); });
     }
 
-    // Menú de la app ("nowmad method" en la barra)
+    // Menú de la app ("Norvale Digital" en la barra)
     if (amBtn && amList) amBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = amList.hidden;
@@ -1420,7 +1420,7 @@
     // Clic derecho en el escritorio: el menú de siempre, con los fondos
     function ctxHtml() {
       return '<button type="button" data-act="spot">' + tt("Buscar…", "Search…") + ' <kbd>⌘K</kbd></button>' +
-        '<button type="button" data-act="about">' + tt("Acerca de nowmad method", "About nowmad method") + '</button><hr />' +
+        '<button type="button" data-act="about">' + tt("Acerca de Norvale Digital", "About Norvale Digital") + '</button><hr />' +
         '<p class="ctx-h">' + tt("Fondo de pantalla", "Wallpaper") + '</p><div class="ctx-tones">' +
         TONES.map(function (t) { return '<button type="button" data-tone-set="' + t[0] + '" title="' + t[1] + '" aria-label="' + tt("Fondo ", "Wallpaper ") + t[1] + '" style="--c:' + t[2] + ';background:' + t[2] + '"' + (t[0] === tone ? ' class="is-on"' : "") + "></button>"; }).join("") +
         '</div><hr /><button type="button" data-act="tidy">' + tt("Ordenar ventanas", "Tidy windows") + '</button>' +
@@ -1461,9 +1461,9 @@
       { t: tt("Escribinos por WhatsApp", "Message us on WhatsApp"), d: tt("Te respondemos en el día", "We reply the same day"), k: "whatsapp hablar escribir contacto mensaje whatsapp talk write contact message", i: I.chat, run: ACTS.wa },
       { t: tt("Cambiar fondo de pantalla", "Change wallpaper"), d: tt("Bronce, sepia, oliva, atardecer o noche", "Bronze, sepia, olive, sunset or night"), k: "fondo pantalla wallpaper color tema wallpaper background color theme", i: "◐", run: nextTone },
       { t: tt("Ordenar ventanas", "Tidy windows"), d: tt("Todas vuelven a su lugar", "All back in place"), k: "ordenar ventanas acomodar reset tidy windows arrange reset", i: "▦", run: tidy },
-      { t: tt("Acerca de nowmad method", "About nowmad method"), d: tt("Las especificaciones de la casa", "The house specs"), k: "acerca about version info", i: I.o, run: openAbout },
+      { t: tt("Acerca de Norvale Digital", "About Norvale Digital"), d: tt("Las especificaciones de la casa", "The house specs"), k: "acerca about version info", i: I.o, run: openAbout },
       { t: tt("Ver logros", "View achievements"), d: tt("Lo que descubriste en la página", "What you've discovered on the page"), k: "logros trofeos achievements achievements trophies", i: "★", run: ACTS.logros },
-      { t: "nowmad explorers", d: tt("La rama de viajes del grupo", "The group's travel branch"), k: "explorers viajes turismo grupo explorers travel tourism group", i: "↗", run: function () { location.href = tt("explorers-glass.html", "explorers-en.html"); } }
+      { t: "Norvale Travel", d: tt("La rama de viajes del grupo", "The group's travel branch"), k: "explorers viajes turismo grupo explorers travel tourism group", i: "↗", run: function () { location.href = tt("travel.html", "travel-en.html"); } }
     ];
     $$(".dock-app[data-open]").forEach(function (b) {
       var l = $(".dock-l", b).textContent;
@@ -1507,7 +1507,7 @@
           go("#preguntas");
           if (f) setTimeout(function () { var x = f.querySelector("input"); x.value = q.trim(); f.dispatchEvent(new Event("submit", { cancelable: true })); }, REDUCED ? 0 : 650);
         } });
-        out.push({ t: tt("Mandarnos «", "Send us «") + q.trim() + tt("» por WhatsApp", "» on WhatsApp"), d: tt("Directo a nuestro número", "Straight to our number"), i: I.chat, run: function () { openWa(tt("¡Hola, nowmad method! ", "Hi nowmad method! ") + q.trim()); } });
+        out.push({ t: tt("Mandarnos «", "Send us «") + q.trim() + tt("» por WhatsApp", "» on WhatsApp"), d: tt("Directo a nuestro número", "Straight to our number"), i: I.chat, run: function () { openWa(tt("¡Hola, Norvale Digital! ", "Hi Norvale Digital! ") + q.trim()); } });
       }
       return out;
     }

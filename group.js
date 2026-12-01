@@ -6,11 +6,11 @@
 
   // Para usar el número del grupo, completá WA_NUMBER (solo dígitos, con 549 adelante). Vacío abre WhatsApp para elegir el chat.
   var WA_NUMBER = "";
-  // Número de nowmad agency (el mismo que usa agency.html): las consultas de la rama agency van directo ahí.
+  // Número de Norvale Digital (el mismo que usa digital.html): las consultas de la rama agency van directo ahí.
   var WA_AGENCY = "5493795054206";
 
   function safe(fn, name) {
-    try { fn(); } catch (err) { console.warn("[nowmad] " + name, err); }
+    try { fn(); } catch (err) { console.warn("[Norvale] " + name, err); }
   }
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
 
@@ -259,11 +259,11 @@
     if (!btn) return;
     var text = btn.querySelector("[data-wa-text]");
     var ZONES = {
-      base: { t: "Escribinos", m: "Hola nowmad! Quiero hacer una consulta.", c: "" },
-      ex: { t: "Quiero viajar", m: "Hola nowmad explorers! Quiero armar un viaje.", c: "is-ex" },
-      ag: { t: "Necesito una web", m: "Hola nowmad method! Necesito una web.", c: "", n: WA_AGENCY },
-      light: { t: "Escribinos", m: "Hola nowmad! Quiero hacer una consulta.", c: "is-light" },
-      blue: { t: "Hablemos ahora", m: "Hola nowmad! Quiero hacer una consulta.", c: "is-blue" }
+      base: { t: "Escribinos", m: "Hola Norvale! Quiero hacer una consulta.", c: "" },
+      ex: { t: "Quiero viajar", m: "Hola Norvale Travel! Quiero armar un viaje.", c: "is-ex" },
+      ag: { t: "Necesito una web", m: "Hola Norvale Digital! Necesito una web.", c: "", n: WA_AGENCY },
+      light: { t: "Escribinos", m: "Hola Norvale! Quiero hacer una consulta.", c: "is-light" },
+      blue: { t: "Hablemos ahora", m: "Hola Norvale! Quiero hacer una consulta.", c: "is-blue" }
     };
     var current = "";
     function apply(zone) {

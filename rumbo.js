@@ -1,4 +1,4 @@
-/* Rumbo: la brújula mascota de nowmad explorers.
+/* Rumbo: la brújula mascota de Norvale Travel.
    Vive abajo a la izquierda, cambia de ánimo según la parte de la página que estás mirando
    y tira un consejo cuando lo tocás. Los dibujos están en assets/rumbo/ (uno por ánimo).
    Para cambiar lo que dice, editá FRASES y CONSEJOS. */
@@ -57,7 +57,7 @@
     root.innerHTML =
       '<div class="rumbo-bubble" role="status" aria-live="polite" hidden><p data-rumbo-text></p>' +
       '<button type="button" class="rumbo-hide" data-rumbo-hide>' + t("Ocultar a Rumbo", "Hide Rumbo") + "</button></div>" +
-      '<button type="button" class="rumbo-btn" data-rumbo-btn aria-label="' + t("Rumbo, la brújula de nowmad. Tocá para un consejo de viaje", "Rumbo, nowmad's compass. Tap for a travel tip") + '">' +
+      '<button type="button" class="rumbo-btn" data-rumbo-btn aria-label="' + t("Rumbo, la brújula de Norvale. Tocá para un consejo de viaje", "Rumbo, Norvale’s compass. Tap for a travel tip") + '">' +
       MOODS.map(function (m) { return '<img src="assets/rumbo/rumbo-' + m + '.svg" alt="" data-m="' + m + '" width="380" height="395" decoding="async" />'; }).join("") +
       "</button>" +
       '<button type="button" class="rumbo-back" data-rumbo-back aria-label="' + t("Mostrar a Rumbo", "Show Rumbo") + '"><img src="assets/rumbo/rumbo-tranquilo.svg" alt="" width="380" height="395" /></button>';

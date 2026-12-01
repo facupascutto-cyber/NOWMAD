@@ -1,4 +1,4 @@
-/* nowmad explorers EN · rutas, formulario corto (WhatsApp o mail) y medición de consultas.
+/* Norvale Travel EN · rutas, formulario corto (WhatsApp o mail) y medición de consultas.
    Se suma a explorers-glass.js sin modificarlo. */
 (function () {
   "use strict";
@@ -87,7 +87,7 @@
   function message() {
     var r = route.value || "Not sure yet, help me choose";
     var lines = [
-      "Hi nowmad explorers! I'd like to plan a trip to Argentina.",
+      "Hi Norvale Travel! I'd like to plan a trip to Argentina.",
       "",
       "Name: " + name.value.trim(),
       "Email: " + email.value.trim(),

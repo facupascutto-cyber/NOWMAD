@@ -45,7 +45,7 @@
         "The Devil's Throat doesn't fit in a photo. It's a horseshoe of falling water that throws up a cloud hiding the bottom. We stayed at the viewpoint for a long while, almost alone, until the groups started arriving around ten.",
         "In the afternoon we did the Lower Circuit, which puts you level with the falls, and ended up soaked on the boat that goes right under the cascades. What we took home: arriving early changes everything, and the Brazilian side is best left for the next day."
       ],
-      ruta_relacionada: { titulo: "Armá tu viaje a Iguazú", titulo_en: "Plan your trip to Iguazú", href: "explorers-glass.html#destinos", href_en: "explorers-en.html#destinos" }
+      ruta_relacionada: { titulo: "Armá tu viaje a Iguazú", titulo_en: "Plan your trip to Iguazú", href: "travel.html#destinos", href_en: "travel-en.html#destinos" }
     },
     {
       id: "esteros-del-ibera",
@@ -246,7 +246,7 @@
     render(false);
 
     jsonLd({
-      "@context": "https://schema.org", "@type": "Blog", name: t("Diario de ruta · nowmad explorers", "Travel journal · nowmad explorers"), inLanguage: EN ? "en" : "es-AR",
+      "@context": "https://schema.org", "@type": "Blog", name: t("Diario de ruta · Norvale Travel", "Travel journal · Norvale Travel"), inLanguage: EN ? "en" : "es-AR",
       blogPost: list.filter(function (e) { return !e.placeholder; }).map(function (e) { return { "@type": "BlogPosting", headline: field(e, "titulo"), datePublished: e.fecha, url: entryUrl(e) }; })
     });
   }
@@ -271,7 +271,7 @@
 
   function stamp(e) {
     var d = e.fecha.split("-");
-    var ring = "NOWMAD EXPLORERS · " + t("DIARIO DE RUTA", "TRAVEL JOURNAL") + " · " + field(e, "lugar").split(",")[0].toUpperCase() + " · ";
+    var ring = "NORVALE TRAVEL · " + t("DIARIO DE RUTA", "TRAVEL JOURNAL") + " · " + field(e, "lugar").split(",")[0].toUpperCase() + " · ";
     return '<svg class="dr-stamp" viewBox="0 0 200 200" role="img" aria-label="' + esc(t("Coordenadas: ", "Coordinates: ") + lat(e) + " " + lng(e)) + '">' +
       '<defs><path id="dr-arc" d="M100 100m-75 0a75 75 0 1 1 150 0a75 75 0 1 1-150 0" /></defs>' +
       '<circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="3.5" />' +
@@ -294,13 +294,13 @@
     Array.prototype.forEach.call(document.querySelectorAll(".lang"), function (a) { a.href = a.getAttribute("href").split("?")[0] + location.search; });
 
     if (!e) {
-      document.title = t("Historia no encontrada · Diario de ruta", "Story not found · Travel journal") + " · nowmad explorers";
+      document.title = t("Historia no encontrada · Diario de ruta", "Story not found · Travel journal") + " · Norvale Travel";
       box.innerHTML = '<div class="dr-missing"><p class="label">' + t("Diario de ruta", "Travel journal") + "</p><h1>" + t("No encontramos esa historia.", "We couldn't find that story.") + '</h1><a class="glass-btn liquid-glass" href="' + diaryUrl() + '">' + t("Ver todas las historias", "See all stories") + "</a></div>";
       return;
     }
 
     var title = field(e, "titulo");
-    document.title = title + " · " + t("Diario de ruta", "Travel journal") + " · nowmad explorers";
+    document.title = title + " · " + t("Diario de ruta", "Travel journal") + " · Norvale Travel";
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", field(e, "extracto"));
     if (e.placeholder) {
@@ -314,8 +314,8 @@
     var body = field(e, "cuerpo") || [];
     var route = e.ruta_relacionada;
     var others = list.filter(function (x) { return x !== e; }).slice(0, 2);
-    var msg = t("Hola nowmad explorers! Leí \"" + title + "\" en el Diario de ruta y quiero vivir algo así. ¿Me ayudan a armarlo?",
-      "Hi nowmad explorers! I read \"" + title + "\" in your travel journal and I'd love to do something like it. Can you help me plan it?");
+    var msg = t("Hola Norvale Travel! Leí \"" + title + "\" en el Diario de ruta y quiero vivir algo así. ¿Me ayudan a armarlo?",
+      "Hi Norvale Travel! I read \"" + title + "\" in your travel journal and I'd love to do something like it. Can you help me plan it?");
 
     box.innerHTML =
       '<header class="dr-entry-head">' +
@@ -346,7 +346,7 @@
     jsonLd({
       "@context": "https://schema.org", "@type": "BlogPosting", headline: title, description: field(e, "extracto"), datePublished: e.fecha, inLanguage: EN ? "en" : "es-AR",
       image: e.foto_grande || e.foto || undefined, wordCount: words(e),
-      author: { "@type": "Organization", name: "nowmad explorers" },
+      author: { "@type": "Organization", name: "Norvale Travel" },
       contentLocation: { "@type": "Place", name: field(e, "lugar"), geo: { "@type": "GeoCoordinates", latitude: e.coords[0], longitude: e.coords[1] } }
     });
   }

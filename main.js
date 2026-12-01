@@ -4,7 +4,7 @@
   var REST = 0; // la aguja descansa en su posición del logo: noreste
 
   function safe(fn, name) {
-    try { fn(); } catch (err) { console.warn("[nowmad] " + name, err); }
+    try { fn(); } catch (err) { console.warn("[Norvale] " + name, err); }
   }
 
   // Reloj de Buenos Aires: el "ahora" del logo

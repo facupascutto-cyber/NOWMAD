@@ -1,6 +1,6 @@
-/* Botón flotante de mensaje, con la paleta azul de nowmad group */
-.nm-cta { position: fixed; z-index: 50; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border: 1px solid rgba(223, 228, 251, .18); border-radius: 999px; background: var(--ink); color: var(--white); text-decoration: none; box-shadow: 0 10px 28px rgba(14, 20, 48, .28); transition: transform .4s var(--ease), box-shadow .4s; }
-.nm-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(14, 20, 48, .36); }
+/* Botón flotante de mensaje, con la paleta azul de Norvale */
+.nm-cta { position: fixed; z-index: 50; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border: 1px solid rgba(223, 228, 251, .18); border-radius: 999px; background: var(--ink); color: var(--white); text-decoration: none; box-shadow: 0 10px 28px rgba(43, 30, 20, .28); transition: transform .4s var(--ease), box-shadow .4s; }
+.nm-cta:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(43, 30, 20, .36); }
 .nm-cta-icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--cobalt); color: var(--white); transition: transform .4s var(--ease), background .3s; }
 .nm-cta:hover .nm-cta-icon { transform: rotate(-12deg) scale(1.06); background: var(--cobalt-2); }
 .nm-cta-icon svg { display: block; width: 24px; height: 24px; }

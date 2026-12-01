@@ -1,4 +1,20 @@
-# Netlify: POR AHORA la raíz (nowmadgroup.com/) lleva directo a nowmad method.
+# Netlify: POR AHORA la raíz lleva directo a Norvale Digital.
 # 302 = temporal. El "!" fuerza la regla aunque exista index.html. La portada del grupo sigue en /index.html.
 # Para volver a mostrar la portada: borrar esta línea (y el script marcado "POR AHORA" en index.html).
-/    /agency    302!
+/    /digital    302!
+
+# Rutas viejas (marca nowmad) -> rutas nuevas Norvale. 301 = definitivo.
+/agency                     /digital               301!
+/agency.html                /digital.html          301!
+/agency-en                  /digital-en            301!
+/agency-en.html             /digital-en.html       301!
+/explorers-glass            /travel                301!
+/explorers-glass.html       /travel.html           301!
+/explorers-en               /travel-en             301!
+/explorers-en.html          /travel-en.html        301!
+/explorers-preview          /travel-preview        301!
+/explorers-preview.html     /travel-preview.html   301!
+/explorers-preview-en       /travel-preview-en     301!
+/explorers-preview-en.html  /travel-preview-en.html 301!
+/explorers                  /travel                301!
+/explorers.html             /travel.html           301!

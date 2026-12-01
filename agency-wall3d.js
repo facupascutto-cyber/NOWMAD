@@ -1,5 +1,5 @@
-/* nowmad method: fondo de pantalla en 3D.
-   La brújula vintage del logo de nowmad, hecha objeto: caja de bronce oscuro con las cuatro asas
+/* Norvale Digital: fondo de pantalla en 3D.
+   La brújula vintage del logo de Norvale, hecha objeto: caja de bronce oscuro con las cuatro asas
    cuadradas, bisel estriado, esfera de pergamino con grados y números, tarjeta con la rosa de ocho
    puntas en relieve (caras crema y bronce, como el logo), domo de vidrio y dos anillos de astrolabio
    que giran alrededor. Luz cálida de estudio, polvo dorado que flota.
@@ -10,7 +10,7 @@ import * as THREE from "three";
 
 const canvas = document.querySelector("[data-wall3d]");
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const C = { paper: "#F3EADB", cream: "#E8DCC5", ink: "#4A3524", deep: "#2E2116", bronze: "#8A6A3F", brass: "#B08A4F", terra: "#D97757" };
+const C = { paper: "#F3EADC", cream: "#E6D8C3", ink: "#4A3524", deep: "#35261A", bronze: "#8B6A3E", brass: "#B08A4F", terra: "#B5582F" };
 
 // ---------- Texturas dibujadas: esfera fija (grados) y tarjeta que gira (rosa y cardinales) ----------
 function paper(ctx, S) {
@@ -46,7 +46,7 @@ function dialTexture() {
     ctx.lineWidth = big ? 6 : mid ? 4 : 2.2;
     line(ctx, a, r1, r2);
   }
-  ctx.font = "500 46px 'JetBrains Mono', monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "500 46px Manrope, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (let a = 0; a < 360; a += 30) {
     ctx.save(); ctx.rotate(a * Math.PI / 180); ctx.fillText(String(a), 0, -c * 0.8); ctx.restore();
   }
@@ -73,16 +73,16 @@ function cardTexture() {
   const L = [["N", 0], ["E", 90], ["S", 180], ["O", 270]];
   L.forEach(([t, a]) => {
     ctx.save(); ctx.rotate(a * Math.PI / 180);
-    ctx.font = "800 150px Unbounded, 'Arial Black', sans-serif";
+    ctx.font = "800 150px Sora, system-ui, sans-serif";
     ctx.fillStyle = t === "N" ? C.terra : C.ink;
     ctx.fillText(t, 0, -c * 0.76);
     ctx.restore();
   });
-  ctx.font = "600 64px Unbounded, 'Arial Black', sans-serif"; ctx.fillStyle = C.bronze;
+  ctx.font = "600 64px Sora, system-ui, sans-serif"; ctx.fillStyle = C.bronze;
   [["NE", 45], ["SE", 135], ["SO", 225], ["NO", 315]].forEach(([t, a]) => { ctx.save(); ctx.rotate(a * Math.PI / 180); ctx.fillText(t, 0, -c * 0.74); ctx.restore(); });
   // texto grabado en círculo
-  ctx.font = "500 40px 'JetBrains Mono', monospace"; ctx.fillStyle = C.ink;
-  const txt = "NOWMAD · BUENOS AIRES · NUEVA GENERACIÓN, EN MOVIMIENTO · ";
+  ctx.font = "500 40px Manrope, sans-serif"; ctx.fillStyle = C.ink;
+  const txt = "NORVALE · BUENOS AIRES · RUMBO Y DESTINO · ";
   const R = c * 0.53, step = (Math.PI * 2) / txt.length;
   for (let i = 0; i < txt.length; i++) { ctx.save(); ctx.rotate(Math.PI + i * step); ctx.fillText(txt[i], 0, R); ctx.restore(); }
   return new THREE.CanvasTexture(cv);

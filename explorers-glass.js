@@ -7,7 +7,7 @@
   function t(es, en) { return EN ? en : es; }
 
   function safe(fn, name) {
-    try { fn(); } catch (err) { console.warn("[nowmad] " + name, err); }
+    try { fn(); } catch (err) { console.warn("[Norvale] " + name, err); }
   }
 
   // Parte los títulos en palabras para que suban una detrás de otra
@@ -252,11 +252,11 @@
     var hero = document.querySelector(".hero");
     var places = Array.prototype.slice.call(document.querySelectorAll(".place"));
     var zones = [
-      { el: document.querySelector(".footer-cta"), theme: "is-warm", text: t("Escribinos ahora", "Message us now"), msg: t("Hola nowmad explorers! Quiero armar un viaje.", "Hi nowmad explorers! I'd like to plan a trip.") },
-      { el: document.querySelector(".places"), theme: "", text: t("Preguntá por un destino", "Ask about a destination"), msg: t("Hola nowmad explorers! Quiero info sobre sus destinos.", "Hi nowmad explorers! I'd like info about your destinations."), places: true },
-      { el: document.querySelector(".steps"), theme: "is-light", text: t("Empezá por el paso 1", "Start with step 1"), msg: t("Hola nowmad explorers! Les cuento a dónde quiero ir:", "Hi nowmad explorers! Here's where I'd like to go:") },
-      { el: document.querySelector(".quiz"), theme: "is-light", text: t("Contanos qué te salió", "Tell us your result"), msg: t("Hola nowmad explorers! Hice el test de viajero y quiero armar un viaje.", "Hi nowmad explorers! I took the traveler quiz and I'd like to plan a trip.") },
-      { el: document.querySelector(".about"), theme: "", text: t("Hablemos de tu viaje", "Let's talk about your trip"), msg: t("Hola nowmad explorers! Quiero armar un viaje.", "Hi nowmad explorers! I'd like to plan a trip.") }
+      { el: document.querySelector(".footer-cta"), theme: "is-warm", text: t("Escribinos ahora", "Message us now"), msg: t("Hola Norvale Travel! Quiero armar un viaje.", "Hi Norvale Travel! I'd like to plan a trip.") },
+      { el: document.querySelector(".places"), theme: "", text: t("Preguntá por un destino", "Ask about a destination"), msg: t("Hola Norvale Travel! Quiero info sobre sus destinos.", "Hi Norvale Travel! I'd like info about your destinations."), places: true },
+      { el: document.querySelector(".steps"), theme: "is-light", text: t("Empezá por el paso 1", "Start with step 1"), msg: t("Hola Norvale Travel! Les cuento a dónde quiero ir:", "Hi Norvale Travel! Here's where I'd like to go:") },
+      { el: document.querySelector(".quiz"), theme: "is-light", text: t("Contanos qué te salió", "Tell us your result"), msg: t("Hola Norvale Travel! Hice el test de viajero y quiero armar un viaje.", "Hi Norvale Travel! I took the traveler quiz and I'd like to plan a trip.") },
+      { el: document.querySelector(".about"), theme: "", text: t("Hablemos de tu viaje", "Let's talk about your trip"), msg: t("Hola Norvale Travel! Quiero armar un viaje.", "Hi Norvale Travel! I'd like to plan a trip.") }
     ];
     // Zonas extra marcadas en el HTML (Diario de ruta): data-wa-zone = frase, data-wa-zone-msg = mensaje, data-wa-theme = color
     var marked = Array.prototype.map.call(document.querySelectorAll("[data-wa-zone]"), function (el) {
@@ -288,9 +288,9 @@
       var text = zone.text, msg = zone.msg;
       if (place) {
         text = t("Preguntá por ", "Ask about ") + place;
-        msg = t("Hola nowmad explorers! Quiero info para viajar a " + place + ".", "Hi nowmad explorers! I'd like info about traveling to " + place + ".");
+        msg = t("Hola Norvale Travel! Quiero info para viajar a " + place + ".", "Hi Norvale Travel! I'd like info about traveling to " + place + ".");
       } else if (destination()) {
-        msg = t("Hola nowmad explorers! Quiero armar un viaje a " + destination() + ".", "Hi nowmad explorers! I'd like to plan a trip to " + destination() + ".");
+        msg = t("Hola Norvale Travel! Quiero armar un viaje a " + destination() + ".", "Hi Norvale Travel! I'd like to plan a trip to " + destination() + ".");
       }
       btn.classList.toggle("is-light", zone.theme === "is-light");
       btn.classList.toggle("is-warm", zone.theme === "is-warm");
@@ -474,8 +474,8 @@
       var looking = answers.map(function (a) { return LABEL[a]; }).join(", ");
       box.querySelector("[data-r-also]").innerHTML = t("También te puede gustar: <b>", "You might also like: <b>") + also.name.replace(/^(los|the) /i, "") + "</b>.";
       var msg = EN
-        ? "Hi nowmad explorers! I took the quiz and got " + top.type.toLowerCase() + " (" + top.name + "). I'm looking for " + looking + ". Can you help me plan it?"
-        : "Hola nowmad explorers! Hice el test y me salió " + top.type.toLowerCase() + " (" + top.name + "). Busco " + looking + ". ¿Me ayudan a armarlo?";
+        ? "Hi Norvale Travel! I took the quiz and got " + top.type.toLowerCase() + " (" + top.name + "). I'm looking for " + looking + ". Can you help me plan it?"
+        : "Hola Norvale Travel! Hice el test y me salió " + top.type.toLowerCase() + " (" + top.name + "). Busco " + looking + ". ¿Me ayudan a armarlo?";
       link = "https://" + "wa" + ".me/" + (typeof WA_NUMBER === "string" ? WA_NUMBER : "") + "?text=" + encodeURIComponent(msg);
       show(qs.length);
       result.hidden = false;

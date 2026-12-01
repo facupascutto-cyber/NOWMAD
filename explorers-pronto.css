@@ -1,20 +1,18 @@
-/* nowmad explorers · página "en construcción" (la usan explorers-glass.html y explorers-en.html mientras la rama está en pausa) */
-@font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-be36af.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-59f169.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-a14563.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-700-latin.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Norvale Travel · página "en construcción" (la usan travel.html y travel-en.html mientras la rama está en pausa) */
+@font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 
 :root {
-  --ink: #2A1A12;
-  --ink-2: #3A2418;
-  --terra: #B9482A;
-  --amber: #F2B33A;
-  --hielo: #F6E2D6;
-  --muted: rgba(246, 226, 214, .62);
-  --display: "Unbounded", "Arial Black", sans-serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --hand: "Caveat", "Segoe Print", cursive;
+  --ink: #2B1E14;
+  --ink-2: #3A2A1E;
+  --terra: #B5582F;
+  --amber: #C9A877;
+  --hielo: #E6D8C3;
+  --muted: rgba(230, 216, 195, .62);
+  --display: "Sora", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "Manrope", system-ui, sans-serif;
+  --hand: "Sora", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,8 +24,8 @@ body {
   display: grid;
   grid-template-rows: auto 1fr auto;
   background:
-    radial-gradient(60% 50% at 50% 38%, rgba(185, 72, 42, .28), transparent 70%),
-    radial-gradient(40% 40% at 85% 90%, rgba(242, 179, 58, .10), transparent 70%),
+    radial-gradient(60% 50% at 50% 38%, rgba(181, 88, 47, .28), transparent 70%),
+    radial-gradient(40% 40% at 85% 90%, rgba(201, 168, 119, .10), transparent 70%),
     var(--ink);
   color: var(--hielo);
   font: 400 17px/1.5 var(--sans);
@@ -58,8 +56,12 @@ a { color: inherit; }
 }
 .top a { text-decoration: none; }
 .top a:hover { color: var(--hielo); }
-.brand { font: 800 18px/1 var(--display); letter-spacing: -.03em; text-transform: none; color: var(--hielo); }
-.brand b { font-weight: 300; color: var(--amber); }
+.brand { display: inline-flex; align-items: baseline; gap: 8px; font: 600 22px/1 var(--display); letter-spacing: -.045em; text-transform: none; text-decoration: none; color: var(--hielo); }
+.brand b { font: 500 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--amber); }
+.logo { display: inline-block; white-space: nowrap; }
+.nv-u { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.nv-dot { display: inline-block; width: 0; position: relative; }
+.nv-dot::before { content: ""; position: absolute; left: -.08em; bottom: -.24em; width: .13em; height: .13em; border-radius: 50%; background: currentColor; }
 .lang { display: flex; gap: 10px; }
 .lang [aria-current] { color: var(--amber); }
 
@@ -80,9 +82,9 @@ a { color: inherit; }
   align-items: center;
   gap: 8px;
   padding: 8px 14px;
-  border: 1px solid rgba(242, 179, 58, .4);
+  border: 1px solid rgba(201, 168, 119, .4);
   border-radius: 99px;
-  background: rgba(242, 179, 58, .08);
+  background: rgba(201, 168, 119, .08);
   font: 600 11px/1 var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -119,7 +121,7 @@ a { color: inherit; }
 
 h1 {
   margin: 0;
-  font: 800 clamp(30px, 9.4vw, 112px)/.92 var(--display);
+  font: 700 clamp(30px, 9.4vw, 112px)/.92 var(--display);
   letter-spacing: -.05em;
 }
 h1 em { display: block; font-style: normal; font-weight: 300; font-size: .42em; letter-spacing: -.02em; color: var(--amber); margin-top: .35em; }
@@ -135,7 +137,7 @@ h1 em { display: block; font-style: normal; font-weight: 300; font-size: .42em; 
   position: relative;
   height: 10px;
   border-radius: 99px;
-  background: rgba(246, 226, 214, .1);
+  background: rgba(230, 216, 195, .1);
   overflow: hidden;
 }
 .bar i {
@@ -143,7 +145,7 @@ h1 em { display: block; font-style: normal; font-weight: 300; font-size: .42em; 
   inset: 0 auto 0 0;
   width: 0;
   border-radius: inherit;
-  background: repeating-linear-gradient(135deg, var(--amber) 0 12px, #e09a22 12px 24px);
+  background: repeating-linear-gradient(135deg, var(--amber) 0 12px, #B5582F 12px 24px);
   background-size: 34px 100%;
   animation: fill 6s cubic-bezier(.2, .7, .2, 1) forwards, stripes .8s linear infinite;
 }
@@ -166,7 +168,7 @@ h1 em { display: block; font-style: normal; font-weight: 300; font-size: .42em; 
   gap: 8px;
   padding: 14px 22px;
   border-radius: 99px;
-  border: 1px solid rgba(246, 226, 214, .25);
+  border: 1px solid rgba(230, 216, 195, .25);
   font: 600 15px/1 var(--sans);
   text-decoration: none;
   transition: background .2s, border-color .2s, transform .2s;

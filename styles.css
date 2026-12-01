@@ -1,20 +1,21 @@
-/* nowmad group — tokens tomados del manual de marca v1 */
-@font-face { font-family: "Unbounded"; src: url("assets/fonts/unbounded-be36af.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-59f169.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-a14563.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+/* Norvale — tokens tomados del manual de marca v1 */
+@font-face { font-family: "Sora"; src: url("assets/fonts/sora-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("assets/fonts/manrope-latin.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+
 
 :root {
-  --cobalt: #2B3BD8;
-  --cobalt-2: #3C4DE6;
-  --celeste: #9AA8F5;
-  --hielo: #DFE4FB;
-  --ink: #0E1430;
-  --ink-muted: #5B6280;
-  --surface: #F4F6FD;
+  --cobalt: #3F5A6B;
+  --cobalt-2: #4C6B7E;
+  --celeste: #A9BCC8;
+  --hielo: #E6D8C3;
+  --ink: #2B1E14;
+  --ink-muted: #7A6A58;
+  --surface: #F3EADC;
   --white: #fff;
-  --display: "Unbounded", "Arial Black", sans-serif;
-  --sans: "Hanken Grotesk", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display: "Sora", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "Manrope", system-ui, sans-serif;
   --gutter: clamp(20px, 4vw, 48px);
   --radius: 24px;
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -32,13 +33,17 @@ a { color: inherit; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 30; padding: 10px 16px; background: var(--ink); color: var(--surface); border-radius: 8px; }
 .skip:focus { top: 16px; }
 
-/* Logo: "nowmad" en minúscula, la "o" es la aguja */
-.logo { display: inline-flex; align-items: baseline; font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+/* Logo: "Norvale" en minúscula, la "o" es la aguja */
+/* Logo Norvale: "nor" subrayado (el rumbo) y un punto donde empieza "vale" (el destino). Sora SemiBold, -4,5%. */
+.logo { display: inline-block; font-family: var(--display); font-weight: 600; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+.nv-u { text-decoration: underline; text-decoration-thickness: .055em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.nv-dot { display: inline-block; width: 0; position: relative; }
+.nv-dot::before { content: ""; position: absolute; left: -.08em; bottom: -.24em; width: .13em; height: .13em; border-radius: 50%; background: currentColor; }
 .logo-o { flex: none; width: .64em; height: .64em; margin: 0 .035em -.01em; overflow: visible; }
 
 .label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt); }
 
-h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.03em; }
+h2 { font: 700 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.03em; }
 
 /* Nav */
 .nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px var(--gutter); color: var(--white); transition: background .3s, color .3s, box-shadow .3s; }
@@ -94,7 +99,7 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .card-body { align-self: end; display: grid; gap: 8px; }
 .card-body h3 { font: 700 clamp(19px, 2.2vw, 26px)/1.25 var(--display); letter-spacing: -.01em; }
 .ticket { align-self: end; justify-self: end; display: grid; gap: 4px; padding: 16px 20px; border-radius: 14px; background: var(--white); color: var(--ink); font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-2deg); transition: transform .4s var(--ease); }
-.ticket strong { font: 800 clamp(20px, 2.6vw, 28px)/1.1 var(--display); letter-spacing: -.02em; color: var(--cobalt); }
+.ticket strong { font: 700 clamp(20px, 2.6vw, 28px)/1.1 var(--display); letter-spacing: -.02em; color: var(--cobalt); }
 .postcard:hover .ticket { transform: rotate(0) translateY(-4px); }
 
 .card-explorers { background: var(--hielo); color: var(--ink); }
@@ -181,14 +186,14 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .steps p { color: var(--ink-muted); }
 
 .example { display: grid; gap: 8px; padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--cobalt); color: var(--white); text-decoration: none; }
-.example strong { font: 800 clamp(40px, 9vw, 112px)/1.05 var(--display); letter-spacing: -.03em; }
+.example strong { font: 700 clamp(40px, 9vw, 112px)/1.05 var(--display); letter-spacing: -.03em; }
 .example-text { font-size: clamp(18px, 2vw, 24px); }
 
 .cross { padding-block: clamp(60px, 9vw, 120px); }
 .cross-link { display: grid; gap: 8px; padding: clamp(24px, 4vw, 48px); border-radius: var(--radius); background: var(--white); text-decoration: none; transition: background .35s; }
 .cross-link:hover { background: var(--hielo); }
 .cross-link .tag { color: var(--cobalt); }
-.cross-link strong { font: 800 clamp(26px, 5vw, 56px)/1.1 var(--display); letter-spacing: -.03em; }
+.cross-link strong { font: 700 clamp(26px, 5vw, 56px)/1.1 var(--display); letter-spacing: -.03em; }
 .cross-link > span:last-child { color: var(--ink-muted); }
 
 @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -231,7 +236,7 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .pass-main, .pass-stub { position: relative; display: grid; gap: 12px; overflow: hidden; padding: clamp(24px, 4vw, 48px); background: var(--cobalt); }
 .pass-main { border-radius: var(--radius) 0 0 var(--radius); -webkit-mask: radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom; -webkit-mask-size: 100% 51%; -webkit-mask-repeat: no-repeat; mask: radial-gradient(circle 14px at 100% 0, #0000 98%, #000) top, radial-gradient(circle 14px at 100% 100%, #0000 98%, #000) bottom; mask-size: 100% 51%; mask-repeat: no-repeat; }
 .pass-stub { align-content: space-between; border-radius: 0 var(--radius) var(--radius) 0; border-left: 2px dashed var(--celeste); -webkit-mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) top, radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom; -webkit-mask-size: 100% 51%; -webkit-mask-repeat: no-repeat; mask: radial-gradient(circle 14px at 0 0, #0000 98%, #000) top, radial-gradient(circle 14px at 0 100%, #0000 98%, #000) bottom; mask-size: 100% 51%; mask-repeat: no-repeat; }
-.pass strong { position: relative; font: 800 clamp(38px, 8.4vw, 104px)/1.05 var(--display); letter-spacing: -.03em; }
+.pass strong { position: relative; font: 700 clamp(38px, 8.4vw, 104px)/1.05 var(--display); letter-spacing: -.03em; }
 .pass-stub strong { font-size: clamp(36px, 4.4vw, 60px); }
 .pass .tag, .pass-text { position: relative; }
 .pass-text { font-size: clamp(18px, 2vw, 24px); }
@@ -253,16 +258,16 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 }
 
 
-/* ---------- nowmad explorers: paleta propia de la rama ---------- */
+/* ---------- Norvale Travel: paleta propia de la rama ---------- */
 .page-explorers {
-  --ex-amber: #F2B33A;
-  --cobalt: #B9482A;
-  --cobalt-2: #CC5C3A;
-  --celeste: #F2B33A;
-  --hielo: #F6E2D6;
-  --ink: #2A1A12;
-  --ink-muted: #76584A;
-  --surface: #FBF3EC;
+  --ex-amber: #C9A877;
+  --cobalt: #B5582F;
+  --cobalt-2: #C46A42;
+  --celeste: #C9A877;
+  --hielo: #E6D8C3;
+  --ink: #2B1E14;
+  --ink-muted: #8B6A3E;
+  --surface: #F3EADC;
   --white: #fff;
   background: var(--surface);
   color: var(--ink);
@@ -275,11 +280,11 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .page-explorers .footer .logo-o { color: inherit; --needle: var(--cobalt); }
 
 /* Tarjeta de explorers en la home */
-.card-explorers { background: #2A1A12; color: #fff; }
-.card-explorers .logo-o { color: inherit; --needle: #F2B33A; }
-.card-explorers .lockup-word, .card-explorers .card-body p { color: #F6E2D6; }
-.card-explorers .card-link { color: #F2B33A; }
-.card-explorers .ticket strong { color: #B9482A; }
+.card-explorers { background: #2B1E14; color: #fff; }
+.card-explorers .logo-o { color: inherit; --needle: #C9A877; }
+.card-explorers .lockup-word, .card-explorers .card-body p { color: #E6D8C3; }
+.card-explorers .card-link { color: #C9A877; }
+.card-explorers .ticket strong { color: #B5582F; }
 
 /* Explorers: brújula de destinos */
 .destinos { padding-block: clamp(64px, 9vw, 120px); background: var(--ink); color: var(--white); }
@@ -294,7 +299,7 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .dest-needle-n { fill: var(--ex-amber); }
 .dest-needle-s { fill: var(--white); }
 
-.rumbo { position: absolute; display: grid; place-items: center; width: clamp(48px, 15%, 64px); aspect-ratio: 1; margin: 0; padding: 0; border: 2px solid var(--hielo); border-radius: 50%; background: var(--ink); color: var(--white); font: 800 clamp(15px, 1.6vw, 20px)/1 var(--display); cursor: pointer; transform: translate(-50%, -50%); transition: background .25s, border-color .25s, color .25s, transform .3s var(--ease); }
+.rumbo { position: absolute; display: grid; place-items: center; width: clamp(48px, 15%, 64px); aspect-ratio: 1; margin: 0; padding: 0; border: 2px solid var(--hielo); border-radius: 50%; background: var(--ink); color: var(--white); font: 700 clamp(15px, 1.6vw, 20px)/1 var(--display); cursor: pointer; transform: translate(-50%, -50%); transition: background .25s, border-color .25s, color .25s, transform .3s var(--ease); }
 .rumbo-n { left: 50%; top: 12.5%; }
 .rumbo-e { left: 87.5%; top: 50%; }
 .rumbo-s { left: 50%; top: 87.5%; }
@@ -306,9 +311,9 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .dest-panels { display: grid; gap: 40px; min-width: 0; }
 .dest-panel { display: grid; gap: 16px; }
 .dest-panel > .tag { color: var(--ex-amber); }
-.dest-panel h3 { font: 800 clamp(30px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.03em; }
+.dest-panel h3 { font: 700 clamp(30px, 4.4vw, 56px)/1.05 var(--display); letter-spacing: -.03em; }
 .dest-list { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
-.dest-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; padding-block: 16px; border-top: 1px solid rgba(246, 226, 214, .25); }
+.dest-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: baseline; padding-block: 16px; border-top: 1px solid rgba(230, 216, 195, .25); }
 .dest-list strong { font: 700 clamp(18px, 1.9vw, 22px)/1.2 var(--display); letter-spacing: -.01em; }
 .dest-list .tag { color: var(--hielo); }
 .dest-list p { grid-column: 1 / -1; color: var(--hielo); }
@@ -340,7 +345,7 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .scene.is-ready .scene-photos { display: block; }
 .scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scene-photo + .scene-photo { opacity: 0; }
-.scene-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(rgba(42, 26, 18, .5), transparent 22%, transparent 44%, rgba(42, 26, 18, .5) 70%, rgba(42, 26, 18, .88)); }
+.scene-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(rgba(43, 30, 20, .5), transparent 22%, transparent 44%, rgba(43, 30, 20, .5) 70%, rgba(43, 30, 20, .88)); }
 
 .scene-intro { position: relative; display: grid; justify-items: center; gap: clamp(28px, 5vh, 48px); padding: 96px var(--gutter); text-align: center; }
 .scene-logo { display: grid; justify-items: center; }
@@ -361,7 +366,7 @@ h2 { font: 800 clamp(34px, 6.4vw, 84px)/1.04 var(--display); letter-spacing: -.0
 .scene.is-ready .scene-stops { display: grid; }
 .scene-stops li { grid-area: 1 / 1; display: grid; gap: 8px; justify-items: start; opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
 .scene-stops li.is-active { opacity: 1; transform: none; }
-.scene-stops strong { font: 800 clamp(40px, 8.6vw, 124px)/1.02 var(--display); letter-spacing: -.03em; }
+.scene-stops strong { font: 700 clamp(40px, 8.6vw, 124px)/1.02 var(--display); letter-spacing: -.03em; }
 
 .scene-hud { position: absolute; right: var(--gutter); bottom: clamp(32px, 7vh, 72px); display: none; align-items: center; gap: 20px; opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s; }
 .scene.is-ready .scene-hud { display: flex; }
