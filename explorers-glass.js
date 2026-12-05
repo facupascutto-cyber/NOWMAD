@@ -412,14 +412,53 @@
     }).catch(function () {});
   }
 
-  // Cuándo conviene ir: marca el mes actual y escalona la animación de las barras
-  function initSeason() {
-    var now = new Date().getMonth();
-    Array.prototype.forEach.call(document.querySelectorAll(".season [data-m]"), function (el) {
-      var m = parseInt(el.getAttribute("data-m"), 10);
-      el.style.setProperty("--m", m);
-      if (m === now) el.classList.add("is-now");
+  // Cuándo conviene ir: elegís el mes y cada destino dice si es ideal, se puede o temporada baja
+  function initWhen() {
+    var box = document.querySelector("[data-when]");
+    if (!box) return;
+    var btns = Array.prototype.slice.call(box.querySelectorAll("[data-m]"));
+    var sum = box.querySelector(".when-sum");
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".place[data-place]"));
+    var MONTHS = EN ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+      : ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    var VERDICT = EN ? ["Low season in ", "Good in ", "Ideal in "] : ["Baja en ", "Se puede en ", "Ideal en "];
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function list(names) {
+      var and = EN ? " and " : " y ";
+      return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + and + names[names.length - 1];
+    }
+    function pick(m) {
+      btns.forEach(function (b) { b.setAttribute("aria-checked", String(+b.getAttribute("data-m") === m)); b.tabIndex = +b.getAttribute("data-m") === m ? 0 : -1; });
+      var best = [];
+      rows.forEach(function (r) {
+        var bars = r.querySelector(".place-bars");
+        if (!bars) return;
+        var lv = +bars.getAttribute("data-s").split(",")[m];
+        var name = r.querySelector(".place-name").textContent;
+        if (lv === 2) best.push(name);
+        var v = r.querySelector("[data-verdict]");
+        v.className = "place-verdict v-" + lv;
+        v.textContent = VERDICT[lv] + MONTHS[m];
+        r.classList.toggle("is-low", lv === 0);
+        Array.prototype.forEach.call(bars.children, function (b, i) { b.classList.toggle("is-sel", i === m); });
+        var pin = document.querySelector('[data-pin="' + r.getAttribute("data-place") + '"]');
+        if (pin) { pin.classList.toggle("is-ideal", lv === 2); pin.classList.toggle("is-low", lv === 0); }
+      });
+      sum.innerHTML = (EN ? "In <b>" : "En <b>") + esc(MONTHS[m]) + (EN ? "</b> go to: <em>" : "</b> conviene: <em>")
+        + esc(best.length ? list(best) : (EN ? "any of them, with caveats" : "cualquiera, con matices")) + "</em>";
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener("click", function () { pick(i); });
+      b.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % 12;
+        else if (k === "ArrowLeft" || k === "ArrowUp") n = (i + 11) % 12;
+        else if (k === "Home") n = 0; else if (k === "End") n = 11;
+        if (n === null) return;
+        e.preventDefault(); pick(n); btns[n].focus();
+      });
     });
+    pick(new Date().getMonth());
   }
 
   // ¿Qué viajero sos?: tres preguntas, un destino y el mensaje de WhatsApp ya escrito
@@ -572,7 +611,7 @@
     safe(initWhatsApp, "whatsapp");
     safe(initMap, "map");
     safe(initWeather, "weather");
-    safe(initSeason, "season");
+    safe(initWhen, "when");
     safe(initQuiz, "quiz");
     safe(initTrip, "trip");
     safe(initCompass, "compass");
