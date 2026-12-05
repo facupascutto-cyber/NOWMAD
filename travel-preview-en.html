@@ -21,7 +21,7 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon-explorers.svg?v=20261201a" />
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="explorers-glass.css?v=20261103t" />
+  <link rel="stylesheet" href="explorers-glass.css?v=20261204a" />
   <link rel="stylesheet" href="diario.css?v=20261104b" />
   <link rel="stylesheet" href="rumbo.css?v=20261104a" />
   <script>document.documentElement.classList.add("js");</script>
@@ -134,11 +134,50 @@
         <p class="label reveal">How it works</p>
         <h2 class="reveal" data-words>Three steps, <em>that's it</em>.</h2>
       </div>
-      <ol class="steps-list">
-        <li class="step reveal"><span class="step-n">01</span><h3>You tell us</h3><p>Where you want to go, when, and who's coming.</p></li>
-        <li class="step reveal"><span class="step-n">02</span><h3>We plan it</h3><p>We send you a day-by-day itinerary and fine-tune it until it's just right.</p></li>
-        <li class="step reveal"><span class="step-n">03</span><h3>You go</h3><p>We book everything and you're off.</p></li>
-      </ol>
+      <div class="steps-track reveal">
+        <svg class="steps-route" viewBox="0 0 1152 40" aria-hidden="true">
+          <path class="r-base" d="M24 20 C 200 -4, 380 44, 408 20 S 760 -4, 800 20 S 1080 44, 1128 20" />
+          <path class="r-draw" d="M24 20 C 200 -4, 380 44, 408 20 S 760 -4, 800 20 S 1080 44, 1128 20" />
+          <circle class="r-pin" cx="24" cy="20" r="9" style="--d:.2s" />
+          <circle class="r-pin" cx="408" cy="20" r="9" style="--d:.75s" />
+          <circle class="r-pin" cx="800" cy="20" r="9" style="--d:1.3s" />
+          <circle class="r-pin r-end" cx="1128" cy="20" r="11" style="--d:1.8s" />
+        </svg>
+        <ol class="steps-list">
+          <li class="step">
+            <div class="scene scene-chat sv" style="--d:.3s" aria-hidden="true">
+              <div class="chat-head"><span class="chat-ava">n</span><span><b>Norvale Travel</b><small>online</small></span></div>
+              <p class="bubble out sv" style="--d:.7s">We want to go to Patagonia in March. Two of us.</p>
+              <p class="bubble in sv" style="--d:1.3s">Great! More trekking or more relaxed?</p>
+              <span class="typing sv" style="--d:1.8s"><i></i><i></i><i></i></span>
+            </div>
+            <span class="step-n">01</span><h3>You tell us</h3><p>Where you want to go, when, and who's coming.</p>
+          </li>
+          <li class="step">
+            <div class="scene scene-plan sv" style="--d:.85s" aria-hidden="true">
+              <div class="plan-head"><b>Patagonia · your itinerary</b><span class="plan-ok sv" style="--d:2.7s">Adjusted</span></div>
+              <div class="plan-row sv" style="--d:1.2s"><span>Day 1</span><span>Arrival in El Calafate</span></div>
+              <div class="plan-row sv" style="--d:1.35s"><span>Day 2</span><span>Perito Moreno Glacier</span></div>
+              <div class="plan-row sv" style="--d:1.5s"><span>Day 3</span><span class="plan-swap"><s class="plan-old">Free day<i></i></s><b class="sv" style="--d:2.55s">Trekking in El Chaltén</b></span></div>
+              <div class="plan-row sv" style="--d:1.65s"><span>Day 4</span><span>Laguna de los Tres</span></div>
+            </div>
+            <span class="step-n">02</span><h3>We plan it</h3><p>We send you a day-by-day itinerary and fine-tune it until it's just right.</p>
+          </li>
+          <li class="step">
+            <div class="scene scene-ticket sv" style="--d:1.4s" aria-hidden="true">
+              <div class="tk-top"><span>Your trip</span><span>March</span></div>
+              <div class="tk-route"><b>BUE</b><svg viewBox="0 0 64 20"><path d="M2 10h56" stroke-dasharray="3 4" /><path d="M50 4l8 6-8 6" /></svg><b>FTE</b></div>
+              <ul class="tk-list">
+                <li class="sv" style="--d:2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>Flights</li>
+                <li class="sv" style="--d:2.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>Stays</li>
+                <li class="sv" style="--d:2.4s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg>Tours</li>
+              </ul>
+              <span class="tk-stamp">All booked</span>
+            </div>
+            <span class="step-n">03</span><h3>You go</h3><p>We book everything and you're off.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
     <section class="places" id="destinos">

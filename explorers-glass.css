@@ -151,8 +151,64 @@ main { overflow-x: clip; }
 .steps h2 em { color: var(--terracota); }
 .steps-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
 .step { position: relative; display: grid; align-content: start; gap: 10px; padding-top: 24px; }
-.step::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--terracota); transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease) .2s; }
-.step.is-visible::before, html:not(.js) .step::before { transform: none; }
+/* Cómo trabajamos: ruta + escenas (parte 1 del rediseño) */
+.steps-route { display: block; width: 100%; height: auto; overflow: visible; margin-bottom: 32px; fill: none; stroke-linecap: round; }
+.steps-route .r-base { stroke: rgba(43, 30, 20, .16); stroke-width: 2; stroke-dasharray: 6 8; }
+.steps-route .r-draw { stroke: var(--terracota); stroke-width: 2.5; }
+.steps-route .r-pin { fill: var(--terracota); stroke: none; transform-box: fill-box; transform-origin: center; }
+.steps-route .r-end { fill: var(--ink); }
+.step { gap: 8px; padding-top: 0; }
+.scene { box-sizing: border-box; height: 248px; margin-bottom: 16px; padding: 20px; border-radius: 20px; background: var(--white); box-shadow: 0 18px 40px -18px rgba(43, 30, 20, .28); display: flex; flex-direction: column; font: 400 14px/1.45 var(--sans); color: var(--ink); }
+.scene-chat { gap: 12px; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(43, 30, 20, .08); }
+.chat-head > span:last-child { display: grid; }
+.chat-head b { font-weight: 700; }
+.chat-head small { font-size: 12px; color: #6E5330; }
+.chat-ava { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center; font: 700 13px/1 var(--display); }
+.scene .bubble { margin: 0; max-width: 82%; padding: 10px 14px; color: var(--ink); font-size: 14px; line-height: 1.45; }
+.bubble.out { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--hielo); }
+.bubble.in { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: var(--surface); }
+.typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 10px 14px; border-radius: 16px; background: var(--surface); }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: nv-dot 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes nv-dot { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+.scene-plan { gap: 0; }
+.scene-plan .plan-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; max-width: none; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid rgba(43, 30, 20, .08); }
+.scene-plan .plan-head b { font: 600 15px/1.2 var(--display); }
+.scene-plan .plan-ok { flex: none; white-space: nowrap; }
+.plan-ok { padding: 4px 10px; border-radius: 999px; background: var(--terracota); color: var(--white); font-size: 12px; font-weight: 600; }
+.plan-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); padding: 8px 0; }
+.plan-row + .plan-row { border-top: 1px dashed rgba(43, 30, 20, .12); }
+.plan-row > span:first-child { color: #6E5330; font-weight: 600; }
+.plan-swap { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.plan-old { position: relative; color: var(--ink-muted); text-decoration: none; }
+.plan-old i { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background: var(--terracota); transform-origin: left; }
+.plan-swap b { color: var(--terracota); font-weight: 600; }
+.scene-ticket { position: relative; overflow: hidden; justify-content: space-between; background: var(--ink); color: var(--surface); box-shadow: 0 18px 40px -18px rgba(43, 30, 20, .5); }
+.tk-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--amber); }
+.tk-top span:first-child { letter-spacing: .12em; text-transform: uppercase; }
+.tk-route { display: flex; align-items: center; gap: 16px; }
+.tk-route b { font: 700 40px/1 var(--display); letter-spacing: -.02em; }
+.tk-route svg { flex: 1; height: 20px; fill: none; stroke: var(--amber); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tk-list { display: grid; gap: 6px; margin: 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed rgba(243, 234, 220, .25); }
+.tk-list li { display: flex; align-items: center; gap: 8px; }
+.tk-list svg { width: 16px; height: 16px; fill: none; stroke: var(--amber); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tk-stamp { position: absolute; right: 18px; bottom: 22px; padding: 8px 14px; border: 2px solid var(--terracota); border-radius: 10px; color: #E8875C; font: 700 13px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-8deg); }
+/* estados iniciales: solo con JS; se disparan cuando .steps-track recibe .is-visible */
+.js .steps-route .r-draw { stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 1.6s cubic-bezier(.65, 0, .35, 1) .2s; }
+.js .steps-route .r-pin { opacity: 0; transform: scale(.4); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) var(--d), opacity .2s ease-out var(--d); }
+.js .steps-track .sv { opacity: 0; transform: translateY(16px) scale(.97); filter: blur(4px); transition: opacity .7s var(--ease) var(--d, 0s), transform .7s var(--ease) var(--d, 0s), filter .7s var(--ease) var(--d, 0s); }
+.js .plan-old i { transform: scaleX(0); transition: transform .4s ease-out 2.3s; }
+.js .tk-stamp { opacity: 0; transform: rotate(-8deg) scale(1.5); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1) 2.9s, opacity .2s ease-out 2.9s; }
+.js .steps-track.is-visible .r-draw { stroke-dashoffset: 0; }
+.js .steps-track.is-visible .r-pin { opacity: 1; transform: none; }
+.js .steps-track.is-visible .sv { opacity: 1; transform: none; filter: none; }
+.js .steps-track.is-visible .plan-old i { transform: none; }
+.js .steps-track.is-visible .tk-stamp { opacity: 1; transform: rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) {
+  .js .steps-track *, .js .steps-route * { transition: none !important; }
+  .typing i { animation: none; opacity: .6; }
+}
 .step-n { color: var(--terracota); font: 500 13px/1 var(--mono); letter-spacing: .1em; }
 .step h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
 .step p { color: var(--ink-muted); font-size: 17px; line-height: 1.55; }
@@ -379,6 +435,8 @@ main { overflow-x: clip; }
   .nav-cta { padding: 9px 15px; font-size: 14px; }
   .desk { display: none; }
   .steps-list { grid-template-columns: minmax(0, 1fr); }
+  .steps-route { display: none; }
+  .steps-list { gap: 48px; }
   .places-grid { grid-template-columns: minmax(0, 1fr); }
   .places-map { position: relative; top: 0; width: 48%; max-width: 180px; margin-inline: auto; }
   .place { grid-template-columns: 76px minmax(0, 1fr) 36px; grid-template-areas: "pic main go" "pic meta go"; row-gap: 6px; column-gap: 14px; }
