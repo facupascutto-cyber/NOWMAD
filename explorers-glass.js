@@ -489,17 +489,34 @@
   var LABEL = EN
     ? { montana: "mountains", selva: "jungle and waterfalls", hielo: "ice and lakes", mar: "the sea and the end of the world", tranqui: "a relaxed pace", mitad: "a bit of both", aventura: "adventure", verano: "in summer", otono: "in autumn", invierno: "in winter", primavera: "in spring" }
     : { montana: "montaña", selva: "selva y agua", hielo: "hielo y lagos", mar: "mar y fin del mundo", tranqui: "tranqui", mitad: "mitad y mitad", aventura: "aventura", verano: "en verano", otono: "en otoño", invierno: "en invierno", primavera: "en primavera" };
+  var SEASON_LV = { iguazu: [1,1,2,2,2,1,1,2,2,2,2,1], mendoza: [1,1,2,2,1,1,1,1,1,2,2,1], glaciares: [2,2,2,1,0,0,0,0,0,1,2,2], ushuaia: [2,2,2,1,0,1,2,2,1,0,1,2] };
+  var SEASONS = { verano: [11, 0, 1], otono: [2, 3, 4], invierno: [5, 6, 7], primavera: [8, 9, 10] };
+  var SEASON_NAME = EN ? { verano: "summer", otono: "autumn", invierno: "winter", primavera: "spring" } : { verano: "verano", otono: "otoño", invierno: "invierno", primavera: "primavera" };
   function initQuiz() {
     var box = document.querySelector("[data-quiz]");
     if (!box) return;
     var qs = Array.prototype.slice.call(box.querySelectorAll(".quiz-q"));
     var dots = Array.prototype.slice.call(box.querySelectorAll(".quiz-steps li"));
     var result = box.querySelector("[data-result]");
-    var answers = [], step = 0, link = "";
+    var count = box.querySelector("[data-count]");
+    var backBtn = box.querySelector("[data-back]");
+    var answers = [], step = 0, link = "", busy = false;
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
     function show(i) {
       step = i;
+      var done = i >= qs.length;
       qs.forEach(function (q, n) { q.classList.toggle("is-on", n === i); });
-      dots.forEach(function (d, n) { d.classList.toggle("is-on", n === i); d.classList.toggle("is-done", n < i || i >= qs.length); });
+      dots.forEach(function (d, n) { d.classList.toggle("is-on", n === i); d.classList.toggle("is-done", n < i); });
+      if (count) count.textContent = done ? t("Resultado", "Your result") : t("Paso ", "Step ") + (i + 1) + t(" de ", " of ") + qs.length;
+      if (backBtn) backBtn.hidden = done || i === 0;
+      if (!done && qs[i]) {
+        var picked = answers[i];
+        Array.prototype.forEach.call(qs[i].querySelectorAll(".quiz-opt"), function (b) {
+          var on = b.getAttribute("data-v") === picked;
+          b.classList.toggle("is-picked", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+      }
     }
     function finish() {
       var score = { iguazu: 0, mendoza: 0, glaciares: 0, ushuaia: 0 };
@@ -508,10 +525,25 @@
       var top = QUIZ[order[0]], also = QUIZ[order[1]];
       box.querySelector("[data-r-img]").src = "assets/photos/" + top.photo + "-1100.webp";
       box.querySelector("[data-r-img]").alt = top.name;
-      box.querySelector("[data-r-type]").textContent = top.type + ".";
+      box.querySelector("[data-r-type]").textContent = top.type;
       box.querySelector("[data-r-why]").textContent = top.why;
+      box.querySelector("[data-r-chips]").innerHTML = answers.map(function (a) {
+        var b = box.querySelector('.quiz-opt[data-v="' + a + '"] b');
+        return "<span>" + esc(b ? b.textContent : LABEL[a]) + "</span>";
+      }).join("");
+      var lvls = SEASON_LV[order[0]], sea = answers[2], months = SEASONS[sea] || [];
+      var lv = Math.max.apply(null, months.map(function (m) { return lvls[m]; }).concat([0]));
+      var best = Object.keys(SEASONS).filter(function (k) { return SEASONS[k].some(function (m) { return lvls[m] === 2; }); })[0];
+      var name = SEASON_NAME[sea] || "";
+      var head = lv === 2 ? t("En " + name + " es temporada ideal.", name.charAt(0).toUpperCase() + name.slice(1) + " is peak season.")
+        : lv === 1 ? t("En " + name + " se puede ir.", name.charAt(0).toUpperCase() + name.slice(1) + " works fine.")
+        : t("En " + name + " es temporada baja.", name.charAt(0).toUpperCase() + name.slice(1) + " is low season.");
+      var tip = lv === 2 ? t("Elegiste el mejor momento: conviene reservar con tiempo.", "You picked the best time: book ahead.")
+        : lv === 1 ? t("No es la mejor época, pero lo armamos para que funcione.", "Not the best time, but we'll make it work.")
+        : t("Te conviene más " + (SEASON_NAME[best] || "otra época") + ", igual te contamos opciones.", (SEASON_NAME[best] ? SEASON_NAME[best].charAt(0).toUpperCase() + SEASON_NAME[best].slice(1) : "Another season") + " is a better fit, but we can still share options.");
+      box.querySelector("[data-r-season]").innerHTML = "<b>" + esc(head) + "</b> " + esc(tip);
+      box.querySelector("[data-r-also]").innerHTML = t("También te puede gustar <b>", "You might also like <b>") + esc(also.name.replace(/^(los|the) /i, "")) + "</b>.";
       var looking = answers.map(function (a) { return LABEL[a]; }).join(", ");
-      box.querySelector("[data-r-also]").innerHTML = t("También te puede gustar: <b>", "You might also like: <b>") + also.name.replace(/^(los|the) /i, "") + "</b>.";
       var msg = EN
         ? "Hi Norvale Travel! I took the quiz and got " + top.type.toLowerCase() + " (" + top.name + "). I'm looking for " + looking + ". Can you help me plan it?"
         : "Hola Norvale Travel! Hice el test y me salió " + top.type.toLowerCase() + " (" + top.name + "). Busco " + looking + ". ¿Me ayudan a armarlo?";
@@ -522,19 +554,23 @@
     }
     Array.prototype.forEach.call(box.querySelectorAll(".quiz-opt"), function (btn) {
       btn.addEventListener("click", function () {
+        if (busy) return;
         var q = btn.closest(".quiz-q");
-        Array.prototype.forEach.call(q.querySelectorAll(".quiz-opt"), function (b) { b.classList.toggle("is-picked", b === btn); });
+        Array.prototype.forEach.call(q.querySelectorAll(".quiz-opt"), function (b) { b.classList.toggle("is-picked", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
         answers[step] = btn.getAttribute("data-v");
-        setTimeout(function () { if (step + 1 < qs.length) show(step + 1); else finish(); }, 260);
+        answers.length = step + 1;
+        busy = true;
+        setTimeout(function () { busy = false; if (step + 1 < qs.length) show(step + 1); else finish(); }, 340);
       });
     });
+    if (backBtn) backBtn.addEventListener("click", function () { if (step > 0) show(step - 1); });
     box.querySelector("[data-r-go]").addEventListener("click", function () { if (link) window.open(link, "_blank", "noopener"); });
     box.querySelector("[data-r-again]").addEventListener("click", function () {
       answers = [];
       result.hidden = true;
-      Array.prototype.forEach.call(box.querySelectorAll(".quiz-opt.is-picked"), function (b) { b.classList.remove("is-picked"); });
       show(0);
     });
+    show(0);
   }
 
   // Cursor brújula: sigue al mouse con un poco de inercia y la aguja apunta hacia donde se mueve

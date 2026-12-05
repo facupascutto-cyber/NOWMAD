@@ -21,13 +21,13 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon-explorers.svg?v=20261201a" />
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="explorers-glass.css?v=20261204c" />
+  <link rel="stylesheet" href="explorers-glass.css?v=20261204d" />
   <link rel="stylesheet" href="diario.css?v=20261104b" />
   <link rel="stylesheet" href="rumbo.css?v=20261104a" />
   <script>document.documentElement.classList.add("js");</script>
   <script defer src="diario.js?v=20261104b"></script>
   <script defer src="rumbo.js?v=20261104a"></script>
-  <script defer src="explorers-glass.js?v=20261204b"></script>
+  <script defer src="explorers-glass.js?v=20261204d"></script>
   <link rel="stylesheet" href="explorers-us.css?v=20261104a" />
   <script defer src="explorers-us.js?v=20261104a"></script>
 </head>
@@ -295,47 +295,54 @@
 
     <section class="quiz" id="viajero">
       <div class="quiz-head">
-        <p class="label reveal">3-tap quiz</p>
-        <h2 class="reveal" data-words>What kind of traveler <em>are you</em>?</h2>
-        <p class="quiz-intro reveal">Pick one option per question and we'll tell you where to start.</p>
+        <div class="quiz-title">
+          <h2 class="reveal" data-words>What kind of traveler <em>are you</em>?</h2>
+          <p class="quiz-intro reveal">Three quick questions and we'll tell you where to start, and when to go.</p>
+        </div>
+        <p class="quiz-time reveal">Takes less than a minute</p>
       </div>
       <div class="quiz-card reveal" data-quiz>
-        <ol class="quiz-steps" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+        <div class="quiz-top">
+          <div class="quiz-bar"><span class="quiz-count" data-count aria-live="polite">Step 1 of 3</span><button type="button" class="quiz-back" data-back hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>Back</button></div>
+          <ol class="quiz-steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+        </div>
         <fieldset class="quiz-q is-on" data-q="0">
           <legend>Which landscape calls you?</legend>
-          <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-v="montana">Mountains</button>
-            <button type="button" class="quiz-opt" data-v="selva">Jungle and waterfalls</button>
-            <button type="button" class="quiz-opt" data-v="hielo">Ice and lakes</button>
-            <button type="button" class="quiz-opt" data-v="mar">Sea and the end of the world</button>
+          <div class="quiz-opts q-photos">
+            <button type="button" class="quiz-opt q-photo" data-v="montana" aria-pressed="false"><span class="q-pic"><img src="assets/photos/aconcagua-1100.webp" alt="" loading="lazy" /><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><span class="q-txt"><b>Mountains</b><small>Peaks and high-altitude roads</small></span></button>
+            <button type="button" class="quiz-opt q-photo" data-v="selva" aria-pressed="false"><span class="q-pic"><img src="assets/photos/iguazu-1100.webp" alt="" loading="lazy" /><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><span class="q-txt"><b>Jungle and waterfalls</b><small>Green and roaring water</small></span></button>
+            <button type="button" class="quiz-opt q-photo" data-v="hielo" aria-pressed="false"><span class="q-pic"><img src="assets/photos/glaciar-1100.webp" alt="" loading="lazy" /><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><span class="q-txt"><b>Ice and lakes</b><small>Glaciers and silence</small></span></button>
+            <button type="button" class="quiz-opt q-photo" data-v="mar" aria-pressed="false"><span class="q-pic"><img src="assets/photos/beagle-1100.webp" alt="" loading="lazy" /><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><span class="q-txt"><b>Sea and the end of the world</b><small>Channels and southern wind</small></span></button>
           </div>
         </fieldset>
         <fieldset class="quiz-q" data-q="1">
           <legend>What pace do you like?</legend>
-          <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-v="tranqui">Relaxed, with great food</button>
-            <button type="button" class="quiz-opt" data-v="mitad">A bit of both</button>
-            <button type="button" class="quiz-opt" data-v="aventura">All-out adventure</button>
+          <div class="quiz-opts q-cards">
+            <button type="button" class="quiz-opt q-card" data-v="tranqui" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9ZM16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3v3M12 3v3" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>Relaxed</b><small>Great food, short walks and free time.</small></button>
+            <button type="button" class="quiz-opt q-card" data-v="mitad" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18V3ZM12 3a9 9 0 0 1 0 18" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>A bit of both</b><small>One active day, one to rest.</small></button>
+            <button type="button" class="quiz-opt q-card" data-v="aventura" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9H3Z" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>All-out adventure</b><small>Treks, early starts and hard-earned views.</small></button>
           </div>
         </fieldset>
         <fieldset class="quiz-q" data-q="2">
           <legend>When are you thinking of going?</legend>
-          <div class="quiz-opts">
-            <button type="button" class="quiz-opt" data-v="verano">Summer (Dec–Mar)</button>
-            <button type="button" class="quiz-opt" data-v="otono">Autumn (Mar–Jun)</button>
-            <button type="button" class="quiz-opt" data-v="invierno">Winter (Jun–Sep)</button>
-            <button type="button" class="quiz-opt" data-v="primavera">Spring (Sep–Dec)</button>
+          <div class="quiz-opts q-cards">
+            <button type="button" class="quiz-opt q-card" data-v="verano" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>Summer</b><small>December to February</small></button>
+            <button type="button" class="quiz-opt q-card" data-v="otono" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-14 14-14 0 9-6 14-14 14ZM5 19l7-7" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>Autumn</b><small>March to May</small></button>
+            <button type="button" class="quiz-opt q-card" data-v="invierno" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6 4 18M9 4l3 2 3-2M9 20l3-2 3 2" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>Winter</b><small>June to August</small></button>
+            <button type="button" class="quiz-opt q-card" data-v="primavera" aria-pressed="false"><span class="q-top"><span class="q-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 3a3 3 0 0 1 0 6 3 3 0 0 1 0-6ZM12 15a3 3 0 0 1 0 6 3 3 0 0 1 0-6ZM6 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0ZM12 12a3 3 0 0 1 6 0 3 3 0 0 1-6 0" /></svg></span><i class="q-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg></i></span><b>Spring</b><small>September to November</small></button>
           </div>
         </fieldset>
         <div class="quiz-result" data-result hidden>
           <span class="quiz-pic"><img alt="" data-r-img /></span>
           <div class="quiz-text">
-            <p class="label">You're a</p>
+            <p class="quiz-got">You got</p>
             <h3 data-r-type></h3>
             <p data-r-why></p>
+            <p class="quiz-chips" data-r-chips></p>
+            <p class="quiz-season"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg><span data-r-season></span></p>
             <p class="quiz-also" data-r-also></p>
             <div class="quiz-actions">
-              <button type="button" class="quiz-go" data-r-go>Continue on WhatsApp <svg aria-hidden="true"><use href="#arrow-right" /></svg></button>
+              <button type="button" class="quiz-go" data-r-go><svg aria-hidden="true"><use href="#chat" /></svg>Let's plan it on WhatsApp</button>
               <button type="button" class="quiz-again" data-r-again>Take it again</button>
             </div>
           </div>
