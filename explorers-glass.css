@@ -392,38 +392,37 @@ html:not(.js) .when { display: none; }
 .compass-cursor.is-link { width: 52px; height: 52px; margin: -26px 0 0 -26px; border-color: var(--amber); }
 @media (hover: none), (pointer: coarse) { .compass-cursor { display: none; } }
 
-/* WhatsApp: botón flotante que cambia de color y de frase según la parte de la página */
-.nm-cta { position: fixed; z-index: 50; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); display: flex; align-items: center; gap: 12px; padding: 7px 20px 7px 7px; border-radius: 999px; background: rgba(43, 30, 20, .55); color: var(--white); text-decoration: none; transition: opacity .5s var(--ease), transform .5s var(--ease), background .5s, color .5s, padding .5s var(--ease), box-shadow .5s; }
+/* WhatsApp: talón de pasaje flotante que cambia de color y de frase según la parte de la página (parte 6 del rediseño) */
+.nm-cta { --tk-bg: var(--surface); --tk-stub: #E2C89A; --tk-fg: var(--ink); --tk-sub: #8B6A3E; --tk-line: rgba(43, 30, 20, .3);
+  position: fixed; z-index: 50; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); display: flex; align-items: stretch; color: var(--tk-fg); text-decoration: none; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .32)); transition: opacity .5s var(--ease), transform .5s var(--ease), color .4s; }
 .nm-cta.is-on { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
 .nm-cta.is-on.is-hero { transform: translateY(-104px); }
 @media (max-width: 760px) { .nm-cta.is-on.is-hero { transform: translateY(-64px); } }
-.nm-cta:hover { box-shadow: 0 10px 30px rgba(43, 30, 20, .35); }
-.nm-cta-icon { position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--amber); color: var(--ink); transition: background .5s, color .5s, transform .4s var(--ease); }
-.nm-cta:hover .nm-cta-icon { transform: rotate(-12deg) scale(1.06); }
-.nm-cta-icon svg { width: 24px; height: 24px; }
-.nm-cta-dot { position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: #3DDC84; transition: border-color .5s; }
-.nm-cta-dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: #3DDC84; animation: wa-ping 2.4s ease-out infinite; }
-@keyframes wa-ping { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(2.4); } }
-.nm-cta-text { display: grid; gap: 2px; max-width: 260px; overflow: hidden; white-space: nowrap; transition: max-width .5s var(--ease), opacity .4s; }
-.nm-cta-text small { color: var(--amber); font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; transition: color .5s; }
-.nm-cta-text span { font-size: 15px; font-weight: 600; line-height: 1.2; }
-.nm-cta-text span.is-new { animation: wa-swap .5s var(--ease); }
+.tk-main, .tk-stub { transition: background-color .4s, max-width .5s var(--ease), padding .5s var(--ease), opacity .4s; }
+.tk-main { display: grid; gap: 4px; max-width: 280px; overflow: hidden; padding: 13px 18px; border-radius: 12px 0 0 12px; background: var(--tk-bg); white-space: nowrap;
+  -webkit-mask: radial-gradient(circle 7px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 7px at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.nm-cta .tk-route { display: block; color: var(--tk-sub); font: 600 11px/1 var(--sans); letter-spacing: .14em; transition: color .4s; }
+.tk-text { font: 700 16px/1.15 var(--display); letter-spacing: -.01em; }
+.tk-text.is-new { animation: wa-swap .5s var(--ease); }
 @keyframes wa-swap { from { opacity: 0; transform: translateY(8px); } }
-/* Sobre la parte crema se invierte para no perderse */
-.nm-cta.is-light { background: var(--ink); }
-.nm-cta.is-light .nm-cta-icon { background: var(--terracota); color: var(--white); }
-/* Sobre el cierre terracota toma el crema */
-.nm-cta.is-warm { background: var(--surface); color: var(--ink); }
-.nm-cta.is-warm .nm-cta-text small { color: var(--terracota); }
-.nm-cta.is-warm .nm-cta-icon { background: var(--ink); color: var(--amber); }
-.nm-cta.is-warm .nm-cta-dot { border-color: var(--surface); }
+.tk-stub { display: grid; place-items: center; width: 58px; flex: none; border-left: 2px dashed var(--tk-line); border-radius: 0 12px 12px 0; background: var(--tk-stub);
+  -webkit-mask: radial-gradient(circle 7px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 7px at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 7px at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.tk-stub svg { width: 24px; height: 24px; }
+.nm-cta:active .tk-main, .nm-cta:active .tk-stub { transform: scale(.98); }
+.nm-cta:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; border-radius: 12px; }
+@media (hover: hover) and (pointer: fine) { .nm-cta.is-on:hover { transform: translateY(-3px) rotate(-1deg); } .nm-cta.is-on.is-hero:hover { transform: translateY(-107px) rotate(-1deg); } }
+/* Sobre las partes claras se invierte para no perderse */
+.nm-cta.is-light { --tk-bg: var(--ink); --tk-stub: #4A3524; --tk-fg: var(--surface); --tk-sub: var(--amber); --tk-line: rgba(243, 234, 220, .3); }
+.nm-cta.is-light .tk-stub svg { color: #E2C89A; }
 @media (max-width: 760px) {
-  .nm-cta { padding: 6px; gap: 0; }
-  .nm-cta .nm-cta-text { max-width: 0; opacity: 0; }
-  .nm-cta.is-open { padding-right: 18px; gap: 10px; }
-  .nm-cta.is-open .nm-cta-text { max-width: 220px; opacity: 1; }
-  .nm-cta-icon { width: 50px; height: 50px; }
+  .tk-main { max-width: 0; padding-inline: 0; opacity: 0; }
+  .tk-stub { width: 54px; height: 54px; border-left: 0; border-radius: 12px; -webkit-mask: none; mask: none; }
+  .nm-cta.is-open .tk-main { max-width: 230px; padding-inline: 16px; opacity: 1; }
+  .nm-cta.is-open .tk-stub { border-left: 2px dashed var(--tk-line); border-radius: 0 12px 12px 0; }
 }
+@media (prefers-reduced-motion: reduce) { .tk-main, .tk-stub { transition: none; } .tk-text.is-new { animation: none; } }
 
 /* Cierre */
 /* Contacto + footer (parte 5 del rediseño) */
