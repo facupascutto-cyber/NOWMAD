@@ -12,9 +12,15 @@
 /explorers-glass.html       /travel.html           301!
 /explorers-en               /travel-en             301!
 /explorers-en.html          /travel-en.html        301!
-/explorers-preview          /travel-preview        301!
-/explorers-preview.html     /travel-preview.html   301!
-/explorers-preview-en       /travel-preview-en     301!
-/explorers-preview-en.html  /travel-preview-en.html 301!
+/explorers-preview          /travel                301!
+/explorers-preview.html     /travel.html           301!
+/explorers-preview-en       /travel-en             301!
+/explorers-preview-en.html  /travel-en.html        301!
 /explorers                  /travel                301!
 /explorers.html             /travel.html           301!
+
+# Travel ya es oficial: la preview pasó a /travel.
+/travel-preview             /travel                301!
+/travel-preview.html        /travel.html           301!
+/travel-preview-en          /travel-en             301!
+/travel-preview-en.html     /travel-en.html        301!
