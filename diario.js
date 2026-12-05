@@ -197,7 +197,6 @@
         '<span class="dr-polaroid">' +
         '<span class="dr-feature-media">' + media(feat, true) + '<span class="dr-tag">' + esc(tag(feat)) + "</span>" + phBadge(feat) + "</span>" +
         '<span class="dr-polaroid-cap dr-hand" aria-hidden="true">' + esc(field(feat, "lugar").split(",")[0]) + ", " + date(feat, { month: "long", year: "numeric" }) + "</span>" +
-        '<img class="dr-sticker" src="assets/rumbo/rumbo-encontrado.svg" alt="" width="380" height="395" loading="lazy" decoding="async" />' +
         "</span>" +
         '<span class="dr-feature-body">' +
         '<span class="dr-kicker">' + t("Destacada", "Featured") + "</span>" +
