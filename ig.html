@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Landing de transición para el link de la bio de Instagram (etapa "crecer en seguidores").
+       El sitio de ventas sigue intacto en travel.html; _redirects lo manda acá POR AHORA. -->
+  <title>Norvale Travel · Viajeros, no expertos</title>
+  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no ✈️ Reels de humor sobre el viajero argentino, el test de qué turista sos y lo que el folleto no te dice. Seguinos en @norvaletravel." />
+  <meta name="theme-color" content="#0F1E33" />
+  <link rel="canonical" href="https://nowmadgroup.com/ig" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Norvale Travel" />
+  <meta property="og:url" content="https://nowmadgroup.com/ig" />
+  <meta property="og:title" content="Norvale Travel · Viajeros, no expertos" />
+  <meta property="og:description" content="Nos perdemos para que vos no ✈️ Series de humor sobre el viajero argentino y el test de qué turista sos. Seguinos en @norvaletravel." />
+  <meta property="og:image" content="https://nowmadgroup.com/assets/ig/og-norvale-travel.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Norvale Travel: Viajeros, no expertos. Nos perdemos para que vos no." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-explorers.svg?v=20261205b" />
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="ig.css?v=20261208" />
+  <script defer src="ig-datos.js?v=20261208"></script>
+  <script defer src="ig.js?v=20261208"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M9.2 7.6c.3 0 .5.1.6.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c.5 1.1 1.7 2.3 2.9 2.9l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.4.6-.1 1.3-1.1 2.1-2.3 2-3.4-.3-6.5-3.4-6.8-6.8-.1-1.2.7-2.3 1.9-2.4Z" fill="currentColor" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- a. Arriba: logo, bio y un solo botón principal -->
+  <header class="top" id="inicio">
+    <div class="top-glow" aria-hidden="true"></div>
+    <p class="brand"><span class="logo" aria-label="Norvale"><span class="nv-u">nor</span><i class="nv-dot"></i>vale</span><span class="brand-word">travel</span></p>
+    <p class="handle">@norvaletravel</p>
+    <h1 class="bio">Viajeros, no expertos. <em>Nos perdemos para que <span class="nw">vos no ✈️</span></em></h1>
+    <a class="btn-main" data-ig="hero" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos en Instagram
+    </a>
+    <nav class="jump" aria-label="En esta página">
+      <a href="#series">Series</a><a href="#test">El test</a><a href="#votar">Votá</a><a href="#folleto">Tips</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- b. Series tipo plataforma de streaming (se arman desde ig-datos.js) -->
+    <section class="sec" id="series" aria-labelledby="series-t">
+      <p class="label">Nuestras series</p>
+      <h2 id="series-t">Ahora en <em>Norvale</em></h2>
+      <div data-series></div>
+    </section>
+
+    <!-- c. El test -->
+    <section class="sec" id="test" aria-labelledby="test-t">
+      <p class="label">El test</p>
+      <h2 id="test-t">¿Qué turista argentino <em>sos</em>?</h2>
+      <div class="quiz" data-quiz>
+        <div class="quiz-start" data-step="start">
+          <p class="quiz-lead">Seis preguntas, cero respuestas correctas. Al final te damos una imagen para mandarle a quien ya sabés.</p>
+          <button type="button" class="btn-main btn-sm" data-start>Empezar el test</button>
+        </div>
+        <div class="quiz-q" data-step="q" hidden>
+          <div class="quiz-bar" aria-hidden="true"><i data-bar></i></div>
+          <p class="quiz-count" data-count></p>
+          <h3 class="quiz-question" data-question tabindex="-1"></h3>
+          <div class="quiz-opts" data-opts></div>
+          <button type="button" class="link-btn" data-back>← Atrás</button>
+        </div>
+        <div class="quiz-res" data-step="res" hidden>
+          <p class="quiz-count">Te salió</p>
+          <h3 class="res-name" data-res-name tabindex="-1"></h3>
+          <p class="res-desc sr" data-res-desc></p>
+          <figure class="res-img">
+            <img data-res-img alt="" width="1080" height="1920" />
+            <figcaption class="res-hint" data-res-hint hidden>¿Estás en Instagram? Mantené apretada la imagen para guardarla.</figcaption>
+          </figure>
+          <div class="res-actions">
+            <button type="button" class="btn-ghost" data-download><svg aria-hidden="true"><use href="#i-down" /></svg>Descargar</button>
+            <button type="button" class="btn-ghost" data-share><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</button>
+          </div>
+          <a class="btn-main" data-ig="test" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos para ver tu episodio
+          </a>
+          <button type="button" class="link-btn" data-restart>Hacerlo de nuevo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- d. ¿Qué destino comparamos? -->
+    <section class="sec" id="votar" aria-labelledby="votar-t">
+      <p class="label">Votá</p>
+      <h2 id="votar-t">¿Qué destino <em>comparamos</em>?</h2>
+      <p class="sec-lead">El próximo <b>Expectativa vs. realidad</b> lo eligen ustedes. Tocá uno y comentá su nombre en el último reel.</p>
+      <div class="dest" data-destinos></div>
+    </section>
+
+    <!-- e. Lo que el folleto no te dice -->
+    <section class="sec" id="folleto" aria-labelledby="folleto-t">
+      <p class="label">Datos útiles</p>
+      <h2 id="folleto-t">Lo que el folleto <em>no te dice</em></h2>
+      <div class="tips" data-tips></div>
+    </section>
+
+    <!-- f. Lista de espera (sin conectar: ver ig-datos.js → listaEspera) -->
+    <section class="sec wait" id="lista" aria-labelledby="lista-t">
+      <h2 id="lista-t">Algún día vamos a armar viajes. <em>¿Querés enterarte primero?</em></h2>
+      <form class="wait-form" data-wait novalidate>
+        <label class="sr" for="mail">Tu mail</label>
+        <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@mail.com" required />
+        <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit">Avisame</button>
+      </form>
+      <p class="wait-msg" data-wait-msg role="status" aria-live="polite"></p>
+      <p class="wait-note">Un solo mail, cuando arranquemos. Nada más.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="brand brand-sm"><span class="logo" aria-label="Norvale"><span class="nv-u">nor</span><i class="nv-dot"></i>vale</span><span class="brand-word">travel</span></p>
+    <p>Viajeros, no expertos.</p>
+    <a data-ig="footer" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">@norvaletravel</a>
+  </footer>
+
+  <a class="dock" data-dock data-ig="dock" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+    <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos
+  </a>
+</body>
+</html>

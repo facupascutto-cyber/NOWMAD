@@ -3,6 +3,14 @@
 # Para volver a mostrar la portada: borrar esta línea (y el script marcado "POR AHORA" en index.html).
 /    /digital    302!
 
+# POR AHORA (etapa "crecer en Instagram"): el sitio de ventas de Travel queda GUARDADO tal cual
+# (travel.html / travel-en.html no se tocan) y quien entre a /travel cae en la landing de la bio (/ig).
+# PARA VOLVER A LA WEB DE VENTAS: borrar estas 4 líneas y subir. 302 = temporal, el navegador no lo recuerda.
+/travel             /ig   302!
+/travel.html        /ig   302!
+/travel-en          /ig   302!
+/travel-en.html     /ig   302!
+
 # Rutas viejas (marca nowmad) -> rutas nuevas Norvale. 301 = definitivo.
 /agency                     /digital               301!
 /agency.html                /digital.html          301!

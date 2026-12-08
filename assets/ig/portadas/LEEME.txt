@@ -1,0 +1,8 @@
+PORTADAS DE LOS EPISODIOS (landing /ig)
+
+- Formato: vertical 9:16, 720 x 1280 px, en .webp (o .jpg) y de menos de 80 KB cada una.
+  (En squoosh.app se convierten y achican gratis.)
+- Nombre sugerido: serie-ep.webp  →  documental-1.webp, expectativa-2.webp ...
+- Después, en ig-datos.js, completar la portada del episodio:
+    portada: "assets/ig/portadas/documental-1.webp"
+- Si la dejás vacía ("") se muestra una portada de diseño con el título.
