@@ -21,7 +21,7 @@
       var n = 0;
       function walk(node) {
         Array.prototype.slice.call(node.childNodes).forEach(function (child) {
-          if (child.nodeType === 1) { if (child.tagName !== "BR") walk(child); return; }
+          if (child.nodeType === 1) { if (child.tagName !== "BR" && !child.hasAttribute("data-nosplit")) walk(child); return; }
           if (child.nodeType !== 3) return;
           var frag = document.createDocumentFragment();
           child.textContent.split(/(\s+)/).forEach(function (part) {
@@ -64,7 +64,8 @@
   // Scroll: barra de progreso, título que se enciende, curvas de nivel y fotos que se desplazan
   function initScroll() {
     var bar = document.querySelector(".progress");
-    var scrub = document.querySelector("[data-scrub]") || document.querySelector(".about .h2");
+    var scrub = document.querySelector("[data-scrub]");
+    var scrubs = all("[data-scrub]");
     var about = document.querySelector(".about");
     var frames = all("[data-parallax]");
     var ticking = false;
@@ -76,7 +77,8 @@
         bar.style.setProperty("--scroll", max > 0 ? clamp(window.scrollY / max).toFixed(4) : "0");
       }
       if (scrub) {
-        var words = scrub.classList.contains("is-split") ? scrub.querySelectorAll(".wi") : [];
+        // todos los [data-scrub] se encienden como una sola frase, en orden
+        var words = []; scrubs.forEach(function (el) { if (el.classList.contains("is-split")) words = words.concat(Array.prototype.slice.call(el.querySelectorAll(".wi"))); });
         var r = scrub.getBoundingClientRect();
         var prog = clamp((vh * 0.9 - r.top) / (vh * 0.7));
         var t = prog * (words.length + 2);

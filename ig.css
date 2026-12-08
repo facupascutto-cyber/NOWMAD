@@ -162,25 +162,6 @@ html:not(.js) .ni-ahi { opacity: 1; translate: 0 0; }
   .abanico:hover .pc-3 { transform: translate(-50%, -50%) translateY(-12px) rotate(0deg); }
 }
 .about-sub { margin-top: 80px; margin-bottom: 24px; }
-/* "De qué hablamos": temas sueltos, recortados como el título de arriba, que pasan en dos tiras.
-   Abierto a propósito: no es una lista de formatos, es todo lo que pasa cuando viajás. */
-.temas-t { max-width: 26ch; font: 700 clamp(24px, 2.6vw, 34px)/1.2 var(--display); letter-spacing: -.02em; color: #fff; }
-.temas-t .mano { display: block; margin-top: 6px; font: 400 1.25em/1 "Reenie Beanie", cursive; letter-spacing: 0; color: var(--amber); rotate: -2deg; transform-origin: left; }
-.temas { display: grid; gap: 18px; margin-top: 40px; width: 100vw; margin-left: calc(50% - 50vw); padding-block: 10px; }
-.temas-fila { display: flex; width: max-content; }
-.temas-pista { display: flex; flex-shrink: 0; gap: 16px; padding-right: 16px; animation: temas 60s linear infinite; }
-.temas-rev .temas-pista { animation-direction: reverse; animation-duration: 70s; }
-.temas:hover .temas-pista { animation-play-state: paused; }
-@keyframes temas { to { transform: translateX(-100%); } }
-.tema { padding: .32em .6em .38em; white-space: nowrap; font: 400 clamp(20px, 2vw, 28px)/1 "Abril Fatface", Georgia, serif; box-shadow: 2px 8px 16px rgba(0, 0, 0, .35); }
-.tema:nth-child(odd) { rotate: -1.5deg; } .tema:nth-child(3n) { rotate: 1.2deg; }
-.tema:nth-child(4n) { font-family: "Bebas Neue", Impact, sans-serif; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: .02em; }
-.t-crema { background: #F6F2E8; color: var(--ink-2); }
-.t-arena { background: var(--arena); color: var(--ink-2); }
-.t-blanco { background: #fff; color: var(--ink-2); }
-.t-azul { background: var(--azul-2); color: #fff; }
-.t-rojo { background: var(--rojo); color: #F6F2E8; }
-.t-marino { background: #0A1526; color: #F1E9D8; outline: 1px solid rgba(233, 196, 106, .35); }
 
 /* ---------- 3. Cómo participás ---------- */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
@@ -507,10 +488,6 @@ html:not(.js) em.marcado::after { clip-path: none; }
 
 /* Movimiento reducido: todo aparece en su lugar, sin desplazamientos ni parpadeos (igual que travel) */
 @media (prefers-reduced-motion: reduce) {
-  .temas-pista { animation: none; }
-  .temas-fila { width: auto; flex-wrap: wrap; justify-content: center; }
-  .temas-pista[aria-hidden] { display: none; }
-  .temas-pista { flex-wrap: wrap; justify-content: center; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js [data-words][data-scrub].is-split .wi { opacity: 1; }
@@ -538,3 +515,10 @@ html:not(.js) em.marcado::after { clip-path: none; }
 .fo-n { font: 44px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .02em; color: var(--rojo); }
 .forma b { font: 700 22px/1.2 var(--display); letter-spacing: -.01em; }
 .forma span:last-child { color: var(--muted-2); font-size: 16px; line-height: 1.5; }
+
+/* Logo oficial: tal cual es, sin papel ni cinta */
+.marca { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: #2B1E14; }
+.marca img { display: block; width: auto; height: 40px; align-self: center; }
+.marca-tr { font: 500 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.marca-pie { color: #F3EADC; }
+@media (max-width: 700px) { .marca img { height: 32px; } .marca-tr { font-size: 11px; } }

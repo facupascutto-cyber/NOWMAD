@@ -31,12 +31,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Reenie+Beanie&family=Special+Elite&display=swap" />
-  <link rel="stylesheet" href="ig.css?v=20261208n" />
+  <link rel="stylesheet" href="ig.css?v=20261208p" />
   <script>document.documentElement.classList.add("js");</script>
-  <script defer src="ig-datos.js?v=20261208n"></script>
-  <script defer src="ig.js?v=20261208n"></script>
+  <script defer src="ig-datos.js?v=20261208p"></script>
+  <script defer src="ig.js?v=20261208p"></script>
   <!-- Animaciones: las mismas de travel.html (explorers-glass.js) -->
-  <script defer src="ig-anim.js?v=20261208n"></script>
+  <script defer src="ig-anim.js?v=20261208p"></script>
 </head>
 <body>
   <a class="skip" href="#votar">Ir a la votación</a>
@@ -59,9 +59,8 @@
   <!-- 1. Arriba: el diario de viaje (papel, cinta y letras recortadas) -->
   <header class="top" id="inicio">
     <div class="wrap top-bar">
-      <a class="logo-pegado" href="#inicio" aria-label="Norvale Travel, inicio">
-        <span class="lp-nor">norvale</span><span class="lp-tr">TRAVEL</span>
-        <span class="cinta cinta-1" aria-hidden="true"></span>
+      <a class="marca" href="#inicio" aria-label="Norvale Travel, inicio">
+        <img src="assets/brand/norvale-logo.svg" alt="" width="138" height="40" /><span class="marca-tr" aria-hidden="true">travel</span>
       </a>
       <a class="btn-seguir" data-ig="cabecera" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-ig" /></svg>seguinos · @norvaletravel
@@ -111,8 +110,8 @@
         <div class="about-top">
           <div class="about-txt">
             <p class="label label-linea" data-line>Quiénes somos</p>
-            <h2 id="nos-t" class="h2 h2-tacha reveal">Somos <span class="tachado">expertos<svg class="tacha" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 24 C 50 16, 110 26, 196 15" /><path pathLength="1" d="M8 30 C 70 21, 130 29, 192 22" /></svg><span class="ni-ahi">ni ahí.</span></span></h2>
-            <p class="lado-b reveal">Contamos el <em class="marcado">lado B</em> de viajar.</p>
+            <h2 id="nos-t" class="h2 h2-tacha reveal" data-words data-scrub>Somos <span class="tachado">expertos<svg class="tacha" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 24 C 50 16, 110 26, 196 15" /><path pathLength="1" d="M8 30 C 70 21, 130 29, 192 22" /></svg><span class="ni-ahi" data-nosplit>ni ahí.</span></span></h2>
+            <p class="lado-b reveal" data-words data-scrub>Contamos el <em class="marcado">lado B</em> de viajar.</p>
             <p class="lead reveal">Lo que no sale en las fotos: el que llega a Ezeiza tres horas antes, el que no suelta el termo ni arriba del avión. Si te viste reflejado, ya sos parte.</p>
           </div>
           <div class="abanico reveal" role="group" aria-label="Lugares de los reels">
@@ -121,12 +120,6 @@
             <figure class="pc pc-3"><img src="assets/photos/glaciar-1100.webp" alt="Frente del glaciar Perito Moreno" loading="lazy" decoding="async" width="448" height="560" /><figcaption><b>Perito Moreno</b><span>50°29′S</span></figcaption><span class="cinta cinta-2 pc-cinta" aria-hidden="true"></span></figure>
             <p class="nota nota-fan reveal" aria-hidden="true">de acá salen los reels</p>
           </div>
-        </div>
-        <p class="label about-sub reveal">De qué hablamos</p>
-        <h3 class="temas-t reveal">De todo lo que pasa cuando viajás. <span class="mano">Y de lo que ustedes pidan.</span></h3>
-        <div class="temas reveal">
-          <div class="temas-fila "><ul class="temas-pista"><li class="tema t-crema">aeropuertos a las 6 de la mañana</li><li class="tema t-arena">el mate arriba del avión</li><li class="tema t-blanco">viajar con dos mangos</li><li class="tema t-azul">rutas eternas</li><li class="tema t-rojo">el primo que vive allá</li><li class="tema t-marino">hostels</li><li class="tema t-crema">valijas imposibles</li><li class="tema t-arena">lugares que nadie conoce</li></ul><ul class="temas-pista" aria-hidden="true"><li class="tema t-crema">aeropuertos a las 6 de la mañana</li><li class="tema t-arena">el mate arriba del avión</li><li class="tema t-blanco">viajar con dos mangos</li><li class="tema t-azul">rutas eternas</li><li class="tema t-rojo">el primo que vive allá</li><li class="tema t-marino">hostels</li><li class="tema t-crema">valijas imposibles</li><li class="tema t-arena">lugares que nadie conoce</li></ul></div>
-          <div class="temas-fila temas-rev"><ul class="temas-pista"><li class="tema t-azul">colectivos de 20 horas</li><li class="tema t-rojo">comida de ruta</li><li class="tema t-marino">viajar solo</li><li class="tema t-crema">vacaciones en familia</li><li class="tema t-arena">el clima que nadie avisó</li><li class="tema t-blanco">souvenirs horribles</li><li class="tema t-azul">lo que no sale en el folleto</li><li class="tema t-rojo">la vuelta a casa</li></ul><ul class="temas-pista" aria-hidden="true"><li class="tema t-azul">colectivos de 20 horas</li><li class="tema t-rojo">comida de ruta</li><li class="tema t-marino">viajar solo</li><li class="tema t-crema">vacaciones en familia</li><li class="tema t-arena">el clima que nadie avisó</li><li class="tema t-blanco">souvenirs horribles</li><li class="tema t-azul">lo que no sale en el folleto</li><li class="tema t-rojo">la vuelta a casa</li></ul></div>
         </div>
       </div>
     </section>
@@ -257,7 +250,7 @@
     <div class="wrap pie-abajo">
       <div class="pie-fila">
         <div class="pie-marca">
-          <span class="logo-pegado wm-pegado"><span class="lp-nor">norvale</span><span class="lp-tr">TRAVEL</span><span class="cinta cinta-1" aria-hidden="true"></span></span>
+          <span class="marca marca-pie" role="img" aria-label="Norvale Travel"><img src="assets/brand/norvale-logo-crema.svg" alt="" width="138" height="40" /><span class="marca-tr" aria-hidden="true">travel</span></span>
           <p>Viajeros, no expertos. Seguinos en <a data-ig="pie" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">@norvaletravel</a>.</p>
         </div>
       </div>
