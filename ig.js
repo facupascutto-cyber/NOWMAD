@@ -106,70 +106,86 @@
     });
   })();
 
-  /* ---------- 4. Votación: lista de destinos ---------- */
+  /* ---------- 4. Datos de viajero: cada destino se abre y muestra sus datos ---------- */
   (function () {
     var box = $("[data-destinos]");
     if (!box) return;
-    var url = utm(reel(D.ultimoReel, "Último reel (votación de destinos)"), "votar_destino");
-    box.innerHTML = D.destinos.slice(0, 4).map(function (d) {
-      var libre = !d.foto;
-      var pill = '<span class="pill">' + (d.comentario ? "Comentá " + esc(d.comentario) : "Escribilo") + "</span>";
-      return '<li><a class="lugar reveal" href="' + esc(url) + '" target="_blank" rel="noopener" data-destino="' + esc(d.nombre) + '">' +
-        (libre ? '<span class="lugar-foto lugar-libre" aria-hidden="true">?</span>' : '<span class="lugar-foto wipe"><img src="' + esc(d.foto) + '" alt="' + esc(d.alt || "") + '" loading="lazy" decoding="async" width="256" height="192" /></span>') +
-        '<span class="lugar-txt"><span class="lugar-nom">' + esc(d.nombre) + '</span><span class="lugar-zona">' + esc(d.zona) + "</span>" + pill + "</span>" +
-        '<span class="lugar-acc">' + pill + '<span class="ir"><svg aria-hidden="true"><use href="#i-sale" /></svg></span></span>' +
-        '<span class="sr">. Abre el último reel en Instagram</span></a></li>';
+    var flecha = '<span class="ir"><svg aria-hidden="true"><use href="#i-abajo" /></svg></span>';
+    box.innerHTML = D.destinos.map(function (d) {
+      if (!d.foto) {
+        return '<li><a class="lugar lugar-pregunta reveal" href="https://ig.me/m/' + esc(D.instagram) + '" target="_blank" rel="noopener" data-track="pregunta_click" data-lugar="datos">' +
+          '<span class="lugar-foto lugar-libre" aria-hidden="true">?</span>' +
+          '<span class="lugar-txt"><span class="lugar-nom">' + esc(d.nombre) + '</span><span class="lugar-zona">' + esc(d.zona) + '</span></span>' +
+          '<span class="lugar-acc"><span class="pill">Preguntanos</span><span class="ir"><svg aria-hidden="true"><use href="#i-sale" /></svg></span></span>' +
+          '<span class="sr">. Abre un mensaje en Instagram</span></a></li>';
+      }
+      return '<li><details class="dato-lugar"><summary class="lugar reveal" data-destino="' + esc(d.nombre) + '">' +
+        '<span class="lugar-foto wipe"><img src="' + esc(d.foto) + '" alt="' + esc(d.alt || "") + '" loading="lazy" decoding="async" width="256" height="192" /></span>' +
+        '<span class="lugar-txt"><span class="lugar-nom">' + esc(d.nombre) + '</span><span class="lugar-zona">' + esc(d.zona) + '</span></span>' +
+        '<span class="lugar-acc"><span class="pill">' + (d.datos || []).length + ' datos</span>' + flecha + '</span></summary>' +
+        '<ul class="lugar-datos">' + (d.datos || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul></details></li>';
     }).join("");
-    box.addEventListener("click", function (ev) {
-      var a = ev.target.closest(".lugar");
-      if (a) track("destino_click", { destino: a.getAttribute("data-destino") });
-    });
+    box.addEventListener("toggle", function (ev) {
+      var det = ev.target;
+      if (det.open) track("destino_click", { destino: det.querySelector(".lugar").getAttribute("data-destino") });
+    }, true);
   })();
 
   if (faltan.length) console.warn("[ig] Faltan URLs de reels (por ahora llevan al perfil):\n- " + faltan.join("\n- "));
 
-  /* ---------- c. Test "¿Qué turista argentino sos?" ----------
-     5 resultados: org (la organizadora), san (el del sánguche), eze (llegó 4 h antes), viv (se quiere quedar), cel (celu en alto).
-     Cada respuesta suma un punto a un personaje. Empate: gana el de la respuesta más reciente. */
+  /* ---------- c. Test "¿Qué viajero sos?" (página test.html) ----------
+     5 resultados: pla (planifica todo), exp (explora sin mapa), doc (lo documenta todo), loc (se quiere quedar), ant (llega con mucha anticipación).
+     Cada respuesta suma un punto a un perfil. Empate: gana el de la respuesta más reciente.
+     Cada resultado trae un "dato de viajero": algo para que el próximo viaje salga mejor. */
   var RES = {
-    org: { emoji: "🗂️", nombre: "La organizadora de las 3 de la mañana", desc: "Mientras todos duermen, vos comparás horarios en tres pestañas. Gracias a vos el grupo llega a todos lados. Aunque nadie haya leído el Excel." },
-    san: { emoji: "🥪", nombre: "El del sánguche", desc: "Mientras todos buscan dónde comer, vos ya abriste el táper. Tenés un sánguche para cada etapa del viaje y siempre convidás. Por eso te queremos." },
-    eze: { emoji: "⏰", nombre: "El que llegó 4 horas antes a Ezeiza", desc: "Para vos, «llegar con tiempo» es llegar antes de que abra el check-in. Nunca perdiste un vuelo. Y nunca lo vas a perder." },
-    viv: { emoji: "🏡", nombre: "El que se quiere quedar a vivir", desc: "Al segundo día ya estás mirando alquileres. Cada lugar que conocés es «el lugar para vivir». Y cada vez lo decís en serio." },
-    cel: { emoji: "📱", nombre: "El del celu en alto", desc: "Ves cada lugar dos veces: una en vivo y otra en la galería. Gracias a vos hay pruebas del viaje. Tenés 2.000 fotos y no salís en ninguna." }
+    pla: { emoji: "🗂️", nombre: "El que tiene todo planeado", desc: "Mientras todos duermen, vos comparás horarios en tres pestañas. Gracias a vos el grupo llega a todos lados, aunque nadie haya leído la planilla.",
+      tip: "Dejá una tarde entera sin plan. Lo que pase ahí probablemente sea lo que más vas a contar." },
+    exp: { emoji: "🧭", nombre: "El explorador sin mapa", desc: "Doblás donde nadie dobla y preguntás lo que nadie pregunta. A veces te perdés, pero siempre volvés con la mejor historia.",
+      tip: "Bajate el mapa sin conexión antes de salir. Perderse está buenísimo; quedarse sin batería y sin señal, no tanto." },
+    doc: { emoji: "📸", nombre: "El que lo documenta todo", desc: "Ves cada lugar dos veces: una en vivo y otra en la galería. Gracias a vos hay pruebas del viaje, aunque no salgas en ninguna foto.",
+      tip: "En cada lugar, primero mirá cinco minutos sin el celular. Después sacá la foto: te va a salir mejor." },
+    loc: { emoji: "🏡", nombre: "El que se quiere quedar a vivir", desc: "Al segundo día ya estás mirando alquileres. Cada lugar es «el lugar para vivir», y cada vez lo decís en serio.",
+      tip: "Comé donde comen los que viven ahí: alejate dos cuadras de lo turístico y preguntá. Ahí empieza el viaje de verdad." },
+    ant: { emoji: "⏰", nombre: "El que llega con cuatro horas de anticipación", desc: "Para vos, «llegar con tiempo» es llegar antes de que abra el check-in. Nunca perdiste un vuelo, y nunca lo vas a perder.",
+      tip: "Usá ese tiempo de sobra: el aeropuerto también es parte del viaje. Llevá un libro, o hablá con quien tengas al lado." }
   };
   var PREG = [
     { q: "Faltan dos semanas para el viaje. ¿Qué estás haciendo?", o: [
-      ["org", "Armo un Excel con una pestaña por día. Y otra por si llueve."],
-      ["san", "Pienso qué sánguches llevo para el micro."],
-      ["eze", "Calculo a qué hora salir para el aeropuerto. Ya voy por la tercera versión."],
-      ["viv", "Miro cuánto sale alquilar allá. Por curiosidad, nada más."]] },
+      ["pla", "Armo una planilla con una pestaña por día. Y otra por si llueve."],
+      ["exp", "Nada. Saqué el pasaje y el resto se ve allá."],
+      ["ant", "Calculo a qué hora salir para el aeropuerto. Ya voy por la tercera versión."],
+      ["loc", "Miro cuánto sale alquilar allá. Por curiosidad, nada más."]] },
     { q: "Llegás al aeropuerto. ¿Cómo viene la cosa?", o: [
-      ["san", "Ya me comí la mitad de lo que traje en la mochila."],
-      ["eze", "Abrieron el check-in y ya estaba primero en la fila."],
-      ["viv", "Miro el cartel de salidas y pienso: «¿y si me voy a otro lado?»"],
-      ["cel", "Historia del cartel de embarque. Y de la ventanilla. Y del ala."]] },
+      ["ant", "Todavía no abrió el check-in, pero ya estoy primero en la fila."],
+      ["doc", "Historia del cartel de embarque. Y de la ventanilla. Y del ala."],
+      ["exp", "Miro el cartel de salidas y pienso: «¿y si me voy a otro lado?»"],
+      ["pla", "Tengo todo impreso en una carpeta. Por si se cae internet. O el mundo."]] },
     { q: "Primer día en el destino y llueve. ¿Qué hacés?", o: [
-      ["org", "Tranqui: activo el plan B. Está en la pestaña 7."],
-      ["eze", "Llego al museo dos horas antes de que abra, por las dudas."],
-      ["viv", "Hasta con lluvia es hermoso. Le pregunto al del kiosco si alquila algo."],
-      ["cel", "La lluvia queda bárbara en cámara lenta."]] },
+      ["pla", "Tranqui: activo el plan B. Está en la pestaña 7."],
+      ["exp", "Salgo igual. Con lluvia se encuentran los mejores bares."],
+      ["loc", "Hasta con lluvia es hermoso. Le pregunto al del kiosco si alquila algo."],
+      ["doc", "La lluvia queda bárbara en cámara lenta."]] },
     { q: "Estás frente a un paisaje increíble. ¿Qué hacés?", o: [
-      ["org", "Chequeo que estemos en horario para lo que sigue."],
-      ["san", "Saco el termo y unos bizcochitos. Momento perfecto."],
-      ["viv", "Me imagino viviendo acá. Ya le puse nombre al perro."],
-      ["cel", "Brazo arriba: 47 fotos, 3 videos y una panorámica torcida."]] },
+      ["pla", "Chequeo que estemos en horario para lo que sigue."],
+      ["doc", "Brazo arriba: 47 fotos, 3 videos y una panorámica torcida."],
+      ["loc", "Me imagino viviendo acá. Ya le puse nombre al perro."],
+      ["exp", "Busco el caminito que no sale en el folleto para verlo desde otro lado."]] },
+    { q: "Hora de comer en un lugar que no conocés. ¿Dónde terminás?", o: [
+      ["pla", "En el que reservé hace un mes, con las mejores reseñas."],
+      ["exp", "Donde haya más gente del lugar y ningún menú en inglés."],
+      ["loc", "En el mismo bodegón de ayer. Ya me saludan por el nombre."],
+      ["ant", "En el primero que encuentro, así llego temprano a lo que sigue."]] },
     { q: "¿Qué no puede faltar en tu valija?", o: [
-      ["org", "Una carpeta con todo impreso. Por si se cae internet. O el mundo."],
-      ["san", "Un táper. Mejor dos."],
-      ["eze", "Nada que me demore en el control. Viajo liviano para llegar antes."],
-      ["cel", "Cargador, batería externa y otra batería externa."]] },
+      ["pla", "Una lista de lo que tiene que haber en la valija. Tachada."],
+      ["doc", "Cargador, batería externa y otra batería externa."],
+      ["ant", "Nada que me demore en el control. Viajo liviano para llegar antes."],
+      ["exp", "Lugar libre. Siempre vuelvo con algo que no pensaba traer."]] },
     { q: "Último día del viaje. ¿Qué pensás?", o: [
-      ["org", "Salió todo según el plan. Bueno, casi todo."],
-      ["san", "¿Me sobró algo para el viaje de vuelta?"],
-      ["eze", "El vuelo sale a las 18. Salgo del hotel a las 9."],
-      ["viv", "¿Y si no vuelvo? Pregunto, nomás."],
-      ["cel", "Tengo que elegir 10 fotos de 2.000 para el carrusel."]] }
+      ["pla", "Salió todo según el plan. Bueno, casi todo."],
+      ["ant", "El vuelo sale a las 18. Salgo del hotel a las 9."],
+      ["loc", "¿Y si no vuelvo? Pregunto, nomás."],
+      ["doc", "Tengo que elegir 10 fotos de 2.000 para el carrusel."],
+      ["exp", "Ya estoy pensando a dónde voy después."]] }
   ];
 
   var quiz = $("[data-quiz]");
@@ -200,13 +216,14 @@
       var pts = {}, max = 0;
       resp.forEach(function (k) { pts[k] = (pts[k] || 0) + 1; if (pts[k] > max) max = pts[k]; });
       for (var i = resp.length - 1; i >= 0; i--) if (pts[resp[i]] === max) return resp[i];
-      return "org";
+      return "pla";
     };
     var terminar = function () {
       var k = calcular();
       actual = Object.assign({ id: k }, RES[k]);
       $("[data-res-name]", quiz).textContent = actual.nombre; // el emoji va solo en la imagen
       $("[data-res-desc]", quiz).textContent = actual.desc;
+      var tipEl = $("[data-res-tip]", quiz); if (tipEl) tipEl.textContent = actual.tip || "";
       $("[data-res-hint]", quiz).hidden = !enInstagram;
       $("[data-download]", quiz).hidden = enInstagram; // en Instagram no se puede descargar: queda el aviso
       var img = $("[data-res-img]", quiz);
@@ -221,7 +238,7 @@
       dibujar(actual).then(function (blob) {
         if (blobUrl) URL.revokeObjectURL(blobUrl);
         blobUrl = URL.createObjectURL(blob);
-        archivo = new File([blob], "norvale-turista-" + k + ".png", { type: "image/png" });
+        archivo = new File([blob], "norvale-viajero-" + k + ".png", { type: "image/png" });
         img.src = blobUrl;
       }).catch(function (e) { console.warn("[ig] no se pudo generar la imagen", e); });
     };
@@ -250,8 +267,8 @@
     });
     $("[data-share]", quiz).addEventListener("click", function () {
       if (!actual) return;
-      var link = D.sitio + "?utm_source=whatsapp&utm_medium=compartido&utm_campaign=test_turista#test";
-      var texto = "¿Sos vos? 👀 " + actual.emoji + " " + actual.nombre + ".\nHacé el test y fijate qué turista argentino sos: " + link;
+      var link = (D.sitioTest || D.sitio) + "?utm_source=whatsapp&utm_medium=compartido&utm_campaign=test_viajero";
+      var texto = "¿Sos vos? 👀 " + actual.emoji + " " + actual.nombre + ".\nHacé el test y fijate qué viajero sos: " + link;
       var wa = function () {
         track("resultado_compartido", { resultado: actual.id, metodo: "whatsapp_link" });
         location.href = "https://wa.me/?text=" + encodeURIComponent(texto);
@@ -291,7 +308,7 @@
       x.textAlign = "center"; x.textBaseline = "alphabetic";
       // Pregunta
       x.fillStyle = "#E9C46A"; x.font = '700 30px "Manrope", sans-serif'; spacing("5px");
-      x.fillText("¿QUÉ TURISTA ARGENTINO SOS?", W / 2, 300);
+      x.fillText("¿QUÉ VIAJERO SOS?", W / 2, 300);
       spacing("0px");
       x.fillStyle = "rgba(238,241,245,.8)"; x.font = '500 42px "Manrope", sans-serif';
       x.fillText("Me salió:", W / 2, 400);
@@ -316,7 +333,7 @@
       x.fillStyle = "#E9C46A";
       redondo(x, (W - bw) / 2, by, bw, bh, 60); x.fill();
       x.fillStyle = "#0F1E33"; x.font = '700 42px "Sora", sans-serif'; spacing("-1px"); x.textBaseline = "middle";
-      x.fillText("Seguinos para ver tu episodio", W / 2, by + bh / 2 + 2);
+      x.fillText("Hacé el test: @" + D.instagram, W / 2, by + bh / 2 + 2);
       x.textBaseline = "alphabetic"; spacing("0px");
 
       // Marca chiquita

@@ -437,7 +437,7 @@ html:not(.js) em.marcado::after { clip-path: none; }
 .js .nota.reveal { transform: translateY(10px) rotate(-3deg); }
 .js .nota.reveal.is-visible { transform: rotate(-3deg); transition-delay: .9s; }
 .nota-flecha { display: inline-block; width: 46px; height: 30px; margin-right: 6px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform: scaleY(-1) rotate(-10deg); }
-.nota-votar { justify-self: start; margin-top: -6px; margin-left: clamp(120px, 22vw, 300px); }
+.nota-votar { justify-self: start; margin-top: 6px; margin-left: clamp(120px, 22vw, 300px); }
 .nota-fan { position: absolute; left: 50%; bottom: -14px; translate: -50% 0; white-space: nowrap; z-index: 2; }
 .test-notas { display: grid; justify-items: end; gap: 10px; }
 .nota-test { font-size: 40px; }
@@ -506,12 +506,13 @@ html:not(.js) em.marcado::after { clip-path: none; }
 }
 
 /* ---------- Cómo vemos el viaje (manifiesto) ---------- */
-.creemos { display: grid; gap: 0; border-top: 1px solid rgba(15, 30, 51, .14); }
-.creemos li { position: relative; display: grid; grid-template-columns: 64px 1fr; align-items: baseline; gap: 8px 24px; padding: 32px 0; border-bottom: 1px solid rgba(15, 30, 51, .14); }
-.cr-n { font: 16px/1 "Special Elite", "Courier New", monospace; color: var(--rojo); }
-.creemos p { max-width: 24ch; font: 700 clamp(26px, 3.6vw, 48px)/1.08 var(--display); letter-spacing: -.03em; color: var(--ink-2); }
-.cr-nota { grid-column: 2; justify-self: start; font-size: 30px; }
-@media (min-width: 900px) { .creemos li { grid-template-columns: 64px 1fr 260px; align-items: center; } .cr-nota { grid-column: 3; justify-self: end; text-align: right; } }
+.creemos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); column-gap: 56px; }
+.creemos li { position: relative; display: grid; grid-template-columns: 44px 1fr; align-content: start; gap: 6px 16px; padding: 24px 0; border-top: 1px solid rgba(15, 30, 51, .14); }
+.cr-n { padding-top: .45em; font: 14px/1 "Special Elite", "Courier New", monospace; color: var(--rojo); }
+.creemos p { font: 700 clamp(22px, 2.1vw, 28px)/1.15 var(--display); letter-spacing: -.02em; color: var(--ink-2); text-wrap: balance; }
+.cr-nota { grid-column: 2; justify-self: start; font-size: 26px; }
+.manifiesto > .wrap { padding-top: 96px; padding-bottom: 96px; }
+.manifiesto .sec-head { margin-bottom: 32px; }
 
 /* ---------- Participá: tres formas de sumarse ---------- */
 .formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
@@ -529,3 +530,36 @@ html:not(.js) em.marcado::after { clip-path: none; }
 .marca-tr { font: 500 13px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 .marca-pie { color: #F3EADC; }
 @media (max-width: 700px) { .marca img { height: 32px; } .marca-tr { font-size: 11px; } }
+
+/* ---------- Series: el propósito ---------- */
+.proposito { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 24px 64px; align-items: start; margin: -16px 0 56px; padding: 32px 0; border-top: 1px solid rgba(238, 241, 245, .16); border-bottom: 1px solid rgba(238, 241, 245, .16); }
+.proposito-t { font: 700 clamp(26px, 3vw, 40px)/1.12 var(--display); letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.proposito-txt { display: grid; gap: 14px; }
+.proposito-txt > p:first-child { color: var(--hielo); font-size: 18px; line-height: 1.6; }
+.proposito-nota { justify-self: start; font-size: 32px; }
+
+/* ---------- Datos de viajero: el destino se abre ---------- */
+.dato-lugar > summary { list-style: none; cursor: pointer; }
+.dato-lugar > summary::-webkit-details-marker { display: none; }
+.dato-lugar .ir svg { transition: transform .35s var(--ease); }
+.dato-lugar[open] .ir svg { transform: rotate(180deg); }
+.dato-lugar[open] .lugar-nom { color: var(--amber); }
+.dato-lugar:hover .ir, .dato-lugar[open] .ir { transform: none; }
+.lugar-datos { display: grid; gap: 10px; padding: 6px 0 28px 156px; border-bottom: 1px solid rgba(238, 241, 245, .16); }
+.lugar-datos li { position: relative; max-width: 60ch; padding-left: 26px; color: var(--hielo); font-size: 17px; line-height: 1.55; }
+.lugar-datos li::before { content: "→"; position: absolute; left: 0; color: var(--amber); }
+.dato-lugar[open] .lugar { border-bottom-color: transparent; }
+.dato-lugar[open] .lugar-datos { animation: rise .5s var(--ease) both; }
+@media (max-width: 700px) { .lugar-datos { padding-left: 0; } }
+
+/* ---------- Barra de arriba: acceso al test ---------- */
+.top-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.nav-test { font: 15px/1.2 "Special Elite", "Courier New", monospace; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--rojo); text-underline-offset: 4px; }
+.nav-test:hover { color: var(--rojo); }
+
+/* ---------- Test en su propia página ---------- */
+.test-pagina > .wrap { padding-top: 150px; }
+.res-tip { display: grid; gap: 6px; max-width: 46ch; padding: 16px 18px; background: #FBF8F1; border-left: 3px solid var(--rojo); }
+.res-tip-t { font: 13px/1 "Special Elite", "Courier New", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--rojo); }
+.res-tip p:last-child { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+@media (max-width: 700px) { .test-pagina > .wrap { padding-top: 200px; } }

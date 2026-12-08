@@ -30,6 +30,7 @@ window.NORVALE_IG = {
 
   // Dirección pública de esta página (se usa en el mensaje de WhatsApp y en Open Graph).
   sitio: "https://nowmadgroup.com/ig",
+  sitioTest: "https://nowmadgroup.com/test",
 
   // Lista de espera: SIN CONECTAR a propósito. Cuando elijan servicio, poner acá su dirección
   // de envío (por ejemplo la de Formspree, "https://formspree.io/f/xxxxxxx").
@@ -50,13 +51,18 @@ window.NORVALE_IG = {
     { serie: "expectativa", ep: 2, titulo: "Cataratas del Iguazú", portada: "", url: "PEGAR_URL_DEL_REEL" }
   ],
 
-  // "¿Qué destino comparamos?": de 3 a 4. Todos llevan al último reel (ultimoReel).
-  // "foto" vacía = tarjeta sin foto (sirve para el comodín).
+  // "Antes de ir, leé esto": datos de viajero por destino. Se abren al tocar el destino.
+  // "datos": de 2 a 4 frases cortas. El último bloque (sin foto) invita a preguntar por mensaje.
   destinos: [
-    { nombre: "Ushuaia", zona: "Tierra del Fuego · El fin del mapa", comentario: "USHUAIA", foto: "assets/photos/beagle-1100.webp", alt: "Canal Beagle y las montañas de Ushuaia" },
-    { nombre: "Mendoza", zona: "Cuyo · Cordillera y bodegas", comentario: "MENDOZA", foto: "assets/photos/aconcagua-1100.webp", alt: "Cerro Aconcagua, en Mendoza" },
-    // Comodín: sin foto. "comentario" vacío = la pastilla dice "Escribilo".
-    { nombre: "Otro destino", zona: "Proponelo vos en los comentarios", comentario: "", foto: "", alt: "" }
+    { nombre: "Cataratas del Iguazú", zona: "Misiones · Selva y agua", foto: "assets/photos/iguazu-1100.webp", alt: "Garganta del Diablo, en las cataratas del Iguazú",
+      datos: ["Andá temprano a la Garganta del Diablo: al mediodía se llena.", "Cuidá tu comida de los coatíes, y no les des nada: no se los alimenta.", "Llevá ropa que se pueda mojar. Hay miradores donde salís empapado."] },
+    { nombre: "Perito Moreno", zona: "Santa Cruz · El glaciar que se escucha", foto: "assets/photos/glaciar-1100.webp", alt: "Frente del glaciar Perito Moreno",
+      datos: ["Abrigo en capas y anteojos de sol: el hielo refleja muchísimo.", "Quedate un rato quieto en las pasarelas. Los desprendimientos se escuchan antes de verse."] },
+    { nombre: "Ushuaia", zona: "Tierra del Fuego · El fin del mapa", foto: "assets/photos/beagle-1100.webp", alt: "Canal Beagle y las montañas de Ushuaia",
+      datos: ["El clima cambia en minutos: llevá capas aunque sea verano.", "En temporada alta, reservá con tiempo la navegación por el Canal Beagle."] },
+    { nombre: "Mendoza", zona: "Cuyo · Cordillera y bodegas", foto: "assets/photos/aconcagua-1100.webp", alt: "Cerro Aconcagua, en Mendoza",
+      datos: ["Casi todas las bodegas se visitan con reserva previa.", "Si subís a alta montaña, tomate el día con calma: la altura se siente."] },
+    { nombre: "¿Tu destino no está?", zona: "Escribinos y te pasamos lo que sabemos", foto: "", alt: "" }
   ],
 
   // "Lo que el folleto no te dice": datos reales que salen de los reels (tarjeta "Datos reales", se muestran hasta 3).

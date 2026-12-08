@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Landing de la bio de Instagram (etapa "crecer en seguidores").
+       Arriba: diario de viaje (papel, cinta, letras recortadas). Abajo: la forma de travel.html.
+       El sitio de ventas sigue intacto en travel.html; _redirects lo manda acá POR AHORA.
+       Textos que cambian seguido (reels, destinos, tips, día de estreno): ig-datos.js -->
+  <title>¿Qué viajero sos? · Norvale Travel</title>
+  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no. Reels sobre la parte del viaje que no sale en las fotos, datos de viajero y el test de qué viajero sos. Seguinos en @norvaletravel." />
+  <meta name="theme-color" content="#0F1E33" />
+  <link rel="canonical" href="https://nowmadgroup.com/test" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Norvale Travel" />
+  <meta property="og:url" content="https://nowmadgroup.com/test" />
+  <meta property="og:title" content="Norvale Travel · Viajeros, no expertos" />
+  <meta property="og:description" content="Nos perdemos para que vos no. Datos de viajero, el test de qué viajero sos y reels sobre el lado B de viajar. Seguinos en @norvaletravel." />
+  <meta property="og:image" content="https://nowmadgroup.com/assets/ig/og-norvale-travel.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Norvale Travel: Viajeros, no expertos. Nos perdemos para que vos no." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-explorers.svg?v=20261205b" />
+  <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Letras del recorte (solo el comienzo): se cargan de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Reenie+Beanie&family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="ig.css?v=20261208v" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script defer src="ig-datos.js?v=20261208v"></script>
+  <script defer src="ig.js?v=20261208v"></script>
+  <!-- Animaciones: las mismas de travel.html (explorers-glass.js) -->
+  <script defer src="ig-anim.js?v=20261208v"></script>
+</head>
+<body>
+  <a class="skip" href="#votar">Ir a la votación</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="compass-cursor" aria-hidden="true"><i></i></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter>
+    <defs>
+      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" /></symbol>
+      <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-sale" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M9.2 7.6c.3 0 .5.1.6.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c.5 1.1 1.7 2.3 2.9 2.9l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.4.6-.1 1.3-1.1 2.1-2.3 2-3.4-.3-6.5-3.4-6.8-6.8-.1-1.2.7-2.3 1.9-2.4Z" fill="currentColor" /></symbol>
+    </defs>
+  </svg>
+
+  <!-- 1. Arriba: el diario de viaje (papel, cinta y letras recortadas) -->
+  <header class="top" id="inicio">
+    <div class="wrap top-bar">
+      <a class="marca" href="ig.html" aria-label="Norvale Travel, inicio">
+        <img src="assets/brand/norvale-logo.svg" alt="" width="138" height="40" /><span class="marca-tr" aria-hidden="true">travel</span>
+      </a>
+      <nav class="top-acc" aria-label="Secciones">
+      <a class="nav-test nav-volver" href="ig.html">← Volver a Norvale</a>
+      <a class="nav-test" href="test.html" aria-current="page" hidden>Test: ¿qué viajero sos?</a>
+      <a class="btn-seguir" data-ig="cabecera" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-ig" /></svg>seguinos · @norvaletravel
+      </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- El test, en su propia página -->
+    <section class="sec claro test test-pagina" id="test" aria-labelledby="test-t">
+      <div class="wrap">
+        <div class="test-head">
+          <div>
+            <h2 id="test-t" class="h2 h2-test reveal" data-words>¿Qué viajero <em class="marcado">sos</em>?</h2>
+            <p class="sec-lead reveal">Siete preguntas, un resultado y un dato para que tu próximo viaje salga mejor. Al final te llevás tu imagen para las historias.</p>
+          </div>
+          <div class="test-notas"><p class="nota nota-test reveal" aria-hidden="true">no hay respuestas correctas</p><p class="test-dura reveal">Tarda menos de un minuto</p></div>
+        </div>
+        <div class="quiz reveal" data-quiz>
+          <span class="cinta cinta-2 quiz-cinta quiz-cinta-1" aria-hidden="true"></span><span class="cinta cinta-1 quiz-cinta quiz-cinta-2" aria-hidden="true"></span>
+          <div class="quiz-q" data-step="q">
+            <p class="quiz-count" data-count>Pregunta 1 de 7</p>
+            <ol class="quiz-bar" aria-hidden="true" data-bar></ol>
+            <h3 class="quiz-question" data-question tabindex="-1">Faltan dos semanas para el viaje. ¿Qué estás haciendo?</h3>
+            <div class="quiz-opts" data-opts></div>
+            <button type="button" class="link-btn" data-back>← Atrás</button>
+          </div>
+          <div class="quiz-res" data-step="res" hidden>
+            <p class="quiz-count">Te salió</p>
+            <h3 class="res-name" data-res-name tabindex="-1"></h3>
+            <p class="res-desc" data-res-desc></p>
+            <div class="res-tip"><p class="res-tip-t">Tu dato de viajero</p><p data-res-tip></p></div>
+            <figure class="res-img">
+              <img data-res-img alt="" width="1080" height="1920" />
+              <figcaption class="res-hint" data-res-hint hidden>¿Estás en Instagram? Mantené apretada la imagen para guardarla.</figcaption>
+            </figure>
+            <div class="res-actions">
+              <button type="button" class="btn-borde" data-download><svg aria-hidden="true"><use href="#i-down" /></svg>Descargar</button>
+              <button type="button" class="btn-borde" data-share><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</button>
+            </div>
+            <a class="btn-azul" data-ig="test" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos en @norvaletravel
+            </a>
+            <button type="button" class="link-btn" data-restart>Hacerlo de nuevo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Cierre (forma de "footer-cta" de travel.html) + lista de espera -->
+  <footer class="pie">
+    <div class="pie-cta">
+      <img class="pie-bg" src="assets/video/trekking-poster.webp" alt="" loading="lazy" decoding="async" />
+      <div class="wrap pie-cta-in">
+        <div class="pie-txt">
+          <h2 class="pie-h reveal" data-words>Algún día vamos a armar <em class="marcado">viajes</em>.</h2>
+          <p class="reveal">Cuando pase, los primeros en enterarse van a ser los que estén acá. Dejá tu mail: te escribimos solo para eso.</p>
+        </div>
+        <form class="wait-form reveal" id="lista" data-wait novalidate>
+          <label for="mail">Tu mail</label>
+          <div class="wait-fila">
+            <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@mail.com" required />
+            <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit">Avisame</button>
+          </div>
+          <p class="wait-msg" data-wait-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="pie-papel">
+    <div class="wrap pie-abajo">
+      <div class="pie-fila">
+        <div class="pie-marca">
+          <span class="marca marca-pie" role="img" aria-label="Norvale Travel"><img src="assets/brand/norvale-logo-crema.svg" alt="" width="138" height="40" /><span class="marca-tr" aria-hidden="true">travel</span></span>
+          <p>Viajeros, no expertos. Seguinos en <a data-ig="pie" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">@norvaletravel</a>.</p>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© 2026 Norvale. Viajeros, no expertos.</span>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+      <p class="creditos">Fotos vía Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:J31_189_Garganta_del_Diablo,_Fallkante_Ostseite.jpg">Falk2</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Glaciar_Perito_Moreno2_-_Argentina.JPG">Diego Delso</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Aconcagua,_2019.jpg">Draceane</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Beagle_Channel_-l.jpg">RAYANDBEE</a> (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Patagonia: video de <a href="https://www.pexels.com/video/trekking-in-patagonia-s-misty-mountains-30240552/">Florian Delée</a> en Pexels.</p>
+    </div>
+    </div>
+  </footer>
+
+  <a class="dock" data-dock data-ig="dock" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+    <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos
+  </a>
+</body>
+</html>

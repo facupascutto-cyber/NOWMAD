@@ -8,7 +8,7 @@
        El sitio de ventas sigue intacto en travel.html; _redirects lo manda acá POR AHORA.
        Textos que cambian seguido (reels, destinos, tips, día de estreno): ig-datos.js -->
   <title>Norvale Travel · Viajeros, no expertos</title>
-  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no. Reels de humor sobre el viajero argentino, el test de qué turista sos y el próximo destino lo eligen ustedes. Seguinos en @norvaletravel." />
+  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no. Reels sobre la parte del viaje que no sale en las fotos, datos de viajero y el test de qué viajero sos. Seguinos en @norvaletravel." />
   <meta name="theme-color" content="#0F1E33" />
   <link rel="canonical" href="https://nowmadgroup.com/ig" />
 
@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="Norvale Travel" />
   <meta property="og:url" content="https://nowmadgroup.com/ig" />
   <meta property="og:title" content="Norvale Travel · Viajeros, no expertos" />
-  <meta property="og:description" content="Nos perdemos para que vos no. Votá el próximo destino, hacé el test de qué turista argentino sos y seguinos en @norvaletravel." />
+  <meta property="og:description" content="Nos perdemos para que vos no. Datos de viajero, el test de qué viajero sos y reels sobre el lado B de viajar. Seguinos en @norvaletravel." />
   <meta property="og:image" content="https://nowmadgroup.com/assets/ig/og-norvale-travel.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,12 +31,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Reenie+Beanie&family=Special+Elite&display=swap" />
-  <link rel="stylesheet" href="ig.css?v=20261208q" />
+  <link rel="stylesheet" href="ig.css?v=20261208v" />
   <script>document.documentElement.classList.add("js");</script>
-  <script defer src="ig-datos.js?v=20261208q"></script>
-  <script defer src="ig.js?v=20261208q"></script>
+  <script defer src="ig-datos.js?v=20261208v"></script>
+  <script defer src="ig.js?v=20261208v"></script>
   <!-- Animaciones: las mismas de travel.html (explorers-glass.js) -->
-  <script defer src="ig-anim.js?v=20261208q"></script>
+  <script defer src="ig-anim.js?v=20261208v"></script>
 </head>
 <body>
   <a class="skip" href="#votar">Ir a la votación</a>
@@ -62,9 +62,12 @@
       <a class="marca" href="#inicio" aria-label="Norvale Travel, inicio">
         <img src="assets/brand/norvale-logo.svg" alt="" width="138" height="40" /><span class="marca-tr" aria-hidden="true">travel</span>
       </a>
+      <nav class="top-acc" aria-label="Secciones">
+      <a class="nav-test" href="test.html">Test: ¿qué viajero sos?</a>
       <a class="btn-seguir" data-ig="cabecera" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
         <svg aria-hidden="true"><use href="#i-ig" /></svg>seguinos · @norvaletravel
       </a>
+      </nav>
     </div>
   </header>
 
@@ -135,10 +138,10 @@
         </div>
         <ol class="creemos">
           <li class="reveal"><span class="cr-n">01</span><p>El mejor recuerdo casi nunca estaba en el itinerario.</p><span class="nota cr-nota">el colectivo que se rompió, por ejemplo</span></li>
-          <li class="reveal"><span class="cr-n">02</span><p>Preferimos contarte lo que sale mal.</p><span class="nota cr-nota">lo que sale bien ya está en todas las fotos</span></li>
+          <li class="reveal"><span class="cr-n">02</span><p>Los mejores datos los da alguien que ya fue.</p><span class="nota cr-nota">por eso escuchamos a la comunidad</span></li>
           <li class="reveal"><span class="cr-n">03</span><p>Viajar no es de expertos. Es de curiosos.</p></li>
           <li class="reveal"><span class="cr-n">04</span><p>Un viaje no se mide en lugares tachados de una lista.</p><span class="nota cr-nota">se mide en anécdotas</span></li>
-          <li class="reveal"><span class="cr-n">05</span><p>Lo argentino viaja con vos. Y está buenísimo.</p><span class="nota cr-nota">el termo incluido</span></li>
+          <li class="reveal"><span class="cr-n">05</span><p>Volver con una historia vale más que volver con fotos.</p><span class="nota cr-nota">las fotos también, eh</span></li>
         </ol>
       </div>
     </section>
@@ -153,6 +156,13 @@
           </div>
           <a class="btn-vidrio reveal" data-ig="series" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">Ver todo en Instagram<svg aria-hidden="true"><use href="#i-flecha" /></svg></a>
         </div>
+        <div class="proposito reveal">
+          <p class="proposito-t">Queremos que viajes <em class="marcado">mejor</em>. No más caro, no más lejos: mejor.</p>
+          <div class="proposito-txt">
+            <p>No somos guías ni expertos. Contamos lo que pasa en el camino para que la próxima vez sepas mirar, preguntar y animarte un poco más.</p>
+            <p class="nota proposito-nota" aria-hidden="true">cada reel es una clase de viajero, disfrazada de chiste</p>
+          </div>
+        </div>
         <div class="series" data-series></div>
       </div>
     </section>
@@ -165,63 +175,23 @@
           <h2 id="par-t" class="h2 reveal" data-words>Esto se arma <em class="marcado">entre todos</em>.</h2>
         </div>
         <ul class="formas">
-          <li class="reveal"><a class="forma" href="#votar"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Votá</span><b>El próximo destino</b><span>Comentalo en el último reel. El más votado es el próximo capítulo.</span></a></li>
+          <li class="reveal"><a class="forma" data-track="pregunta_click" data-lugar="participa" href="https://ig.me/m/norvaletravel" target="_blank" rel="noopener"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Preguntá</span><b>Antes de tu viaje</b><span>Escribinos a dónde vas y te pasamos lo que sabemos. Y lo que nos contó la comunidad.</span></a></li>
           <li class="reveal"><a class="forma" data-track="historia_click" data-lugar="participa" href="https://ig.me/m/norvaletravel" target="_blank" rel="noopener"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Contá</span><b>Tu historia viajando</b><span>Mandanosla por Instagram. Las mejores se vuelven reel, con tu permiso.</span></a></li>
-          <li class="reveal"><a class="forma" href="#test"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Descubrí</span><b>Qué viajero sos</b><span>Un test de un minuto. No hay respuestas correctas.</span></a></li>
+          <li class="reveal"><a class="forma" href="test.html"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Descubrí</span><b>Qué viajero sos</b><span>Un test de un minuto. No hay respuestas correctas.</span></a></li>
         </ul>
       </div>
     </section>
 
-    <!-- 4. Votación (forma de "places" de travel.html). Se arma desde ig-datos.js → destinos -->
-    <section class="sec" id="votar" aria-labelledby="votar-t">
+    <!-- 4. Datos de viajero (antes: votación) (forma de "places" de travel.html). Se arma desde ig-datos.js → destinos -->
+    <section class="sec" id="datos" aria-labelledby="datos-t">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label reveal">Votación abierta</p>
-          <h2 id="votar-t" class="h2 reveal" data-words>¿Qué destino <em class="marcado">contamos</em>?</h2>
-          <p class="nota nota-votar reveal" aria-hidden="true"><svg class="nota-flecha" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 8 C 20 4, 40 10, 50 30 M42 26 L50 31 L53 22" /></svg>uno por persona, eh</p>
-          <p class="sec-lead reveal">Tocá un destino y comentalo en el último reel. El más comentado es el próximo capítulo.</p>
+          <p class="label reveal">Datos de viajero</p>
+          <h2 id="datos-t" class="h2 reveal" data-words>Antes de ir, <em class="marcado">leé esto</em>.</h2>
+          <p class="nota nota-votar reveal" aria-hidden="true"><svg class="nota-flecha" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 8 C 20 4, 40 10, 50 30 M42 26 L50 31 L53 22" /></svg>gratis, eh</p>
+          <p class="sec-lead reveal">Lo que nos contaron los que ya fueron, y lo que nadie te dice antes de ir. Tocá un destino.</p>
         </div>
         <ul class="lugares" data-destinos></ul>
-      </div>
-    </section>
-
-    <!-- 5. El test (forma de "quiz" de travel.html) -->
-    <section class="sec claro test" id="test" aria-labelledby="test-t">
-      <div class="wrap">
-        <div class="test-head">
-          <div>
-            <h2 id="test-t" class="h2 h2-test reveal" data-words>¿Qué turista argentino <em class="marcado">sos</em>?</h2>
-            <p class="sec-lead reveal">Seis preguntas y te llevás tu imagen para las historias. Etiquetá a quien sabés que es igual.</p>
-          </div>
-          <div class="test-notas"><p class="nota nota-test reveal" aria-hidden="true">no hay respuestas correctas</p><p class="test-dura reveal">Tarda menos de un minuto</p></div>
-        </div>
-        <div class="quiz reveal" data-quiz>
-          <span class="cinta cinta-2 quiz-cinta quiz-cinta-1" aria-hidden="true"></span><span class="cinta cinta-1 quiz-cinta quiz-cinta-2" aria-hidden="true"></span>
-          <div class="quiz-q" data-step="q">
-            <p class="quiz-count" data-count>Pregunta 1 de 6</p>
-            <ol class="quiz-bar" aria-hidden="true" data-bar></ol>
-            <h3 class="quiz-question" data-question tabindex="-1">Faltan dos semanas para el viaje. ¿Qué estás haciendo?</h3>
-            <div class="quiz-opts" data-opts></div>
-            <button type="button" class="link-btn" data-back>← Atrás</button>
-          </div>
-          <div class="quiz-res" data-step="res" hidden>
-            <p class="quiz-count">Te salió</p>
-            <h3 class="res-name" data-res-name tabindex="-1"></h3>
-            <p class="res-desc" data-res-desc></p>
-            <figure class="res-img">
-              <img data-res-img alt="" width="1080" height="1920" />
-              <figcaption class="res-hint" data-res-hint hidden>¿Estás en Instagram? Mantené apretada la imagen para guardarla.</figcaption>
-            </figure>
-            <div class="res-actions">
-              <button type="button" class="btn-borde" data-download><svg aria-hidden="true"><use href="#i-down" /></svg>Descargar</button>
-              <button type="button" class="btn-borde" data-share><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</button>
-            </div>
-            <a class="btn-azul" data-ig="test" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
-              <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos para ver tu episodio
-            </a>
-            <button type="button" class="link-btn" data-restart>Hacerlo de nuevo</button>
-          </div>
-        </div>
       </div>
     </section>
 
