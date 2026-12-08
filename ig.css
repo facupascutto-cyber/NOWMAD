@@ -513,6 +513,14 @@ html:not(.js) em.marcado::after { clip-path: none; }
 .cr-nota { grid-column: 2; justify-self: start; font-size: 26px; }
 .manifiesto > .wrap { padding-top: 96px; padding-bottom: 96px; }
 .manifiesto .sec-head { margin-bottom: 32px; }
+/* Simétrico: la primera frase va destacada a lo ancho y las otras cuatro en dos por dos */
+@media (min-width: 900px) {
+  .creemos { grid-template-columns: 1fr 1fr; }
+  .creemos li { min-height: 140px; }
+  .creemos li:first-child { grid-column: 1 / -1; grid-template-columns: 44px 1fr auto; align-items: center; min-height: 0; padding: 32px 0; }
+  .creemos li:first-child p { font-size: clamp(30px, 3.4vw, 44px); max-width: 22ch; }
+  .creemos li:first-child .cr-nota { grid-column: 3; justify-self: end; text-align: right; }
+}
 
 /* ---------- Participá: tres formas de sumarse ---------- */
 .formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
