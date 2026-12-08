@@ -1399,7 +1399,7 @@ html.is-showdesk .foot { background: none; }
   --filete: rgba(201, 168, 119, .24);     /* filete de bronce claro */
   --hair: rgba(243, 234, 220, .11);       /* divisores internos */
   /* acento de unidad (Digital = pizarra, según el manual): solo como relleno, con su texto encima y un filete crema para que se note sobre la ciudad */
-  --acc: #3F5A6B; --acc-ink: #F3EADC;     /* pizarra de Norvale Digital; crema encima 6,1:1 */
+  --acc: #9CAB86; --acc-ink: #2B1E14;     /* verde salvia (pedido de Joaquín, más suave que el oliva del manual); texto sepia encima 6,6:1 */
   --acc-fill: var(--acc); --acc-on: var(--acc-ink);   /* alias: .ic/.site/.nw usan --acc local; esto lee el de <html> */
   --acc-edge: 0 0 0 1px rgba(243, 234, 220, .45);
   --mbh: 48px;                            /* alto de la barra */
