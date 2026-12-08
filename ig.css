@@ -605,3 +605,40 @@ html:not(.js) em.marcado::after { clip-path: none; }
   .manifiesto .h2:hover em.marcado::after { animation: none; }
   .creemos li:hover p { translate: 0 0; }
 }
+
+/* ---------- Toque premium (celular) ---------- */
+/* al tocar: se hunde rápido y vuelve con un rebote suave. Uso "scale" para no pisar los giros (rotate/transform) que ya tienen */
+:root { --resorte: cubic-bezier(.34, 1.56, .64, 1); }
+.btn-votar, .btn-seguir, .forma, .btn-pill, .wait-fila button { transition: transform .3s var(--ease), scale .5s var(--resorte); }
+.btn-vidrio { transition: transform .3s var(--ease), background .25s, scale .5s var(--resorte); }
+.js .btn-vidrio.reveal { transition: opacity .8s var(--ease), transform .8s var(--ease), background .25s, scale .5s var(--resorte); }
+.dock { transition: transform .35s var(--ease), scale .5s var(--resorte); }
+.nav-test, .link-lista, .eps a, .polaroid-hero, .pc img { transition-property: scale, color, filter; transition-duration: .5s; transition-timing-function: var(--resorte); }
+.lugar { transition: scale .5s var(--resorte), background .4s ease; }
+.js .lugar.reveal { transition: opacity .8s var(--ease), transform .8s var(--ease), scale .5s var(--resorte), background .4s ease; }
+.btn-votar:active, .btn-seguir:active, .btn-vidrio:active, .btn-pill:active, .dock:active, .wait-fila button:active { scale: .94; transition-duration: .1s; }
+.forma:active, .polaroid-hero:active { scale: .97; transition-duration: .12s; }
+.nav-test:active, .link-lista:active, .eps a:active { scale: .96; transition-duration: .1s; }
+.lugar:active { scale: .985; background: rgba(233, 196, 106, .06); transition-duration: .12s; }
+@media (hover: none) {
+  /* en el celular el hover queda "pegado" después de tocar: lo apagamos para que no quede todo corrido */
+  .lugar:hover .lugar-nom { transform: none; }
+  .lugar:hover .lugar-foto img { scale: 1.08; }
+  .forma:hover, .btn-votar:hover, .btn-pill:hover, .btn-vidrio:hover, .wait-fila button:hover { transform: none; }
+  .btn-votar:hover { transform: rotate(-.8deg); }
+  .btn-seguir:hover { transform: rotate(1deg); }
+  .dato-lugar[open] .lugar-nom { color: var(--amber); }
+}
+
+/* ---------- Fotos que se revelan ---------- */
+/* las polaroids aparecen como recién sacadas: lavadas y fuera de foco, y se van revelando */
+@keyframes revelar { from { filter: blur(8px) saturate(.15) brightness(1.55) sepia(.3); } 60% { filter: blur(0) saturate(.7) brightness(1.15) sepia(.15); } to { filter: none; } }
+.polaroid-hero .ph-media img { animation: revelar 2.4s var(--ease) 1.2s both; }
+.js .abanico:not(.is-visible) .pc img { filter: blur(8px) saturate(.15) brightness(1.55) sepia(.3); }
+.js .abanico.is-visible .pc img { animation: revelar 2.2s var(--ease) .35s both; }
+.js .abanico.is-visible .pc-3 img { animation-delay: .45s; }
+.js .abanico.is-visible .pc-2 img { animation-delay: .6s; }
+@media (prefers-reduced-motion: reduce) {
+  .js .abanico:not(.is-visible) .pc img { filter: none; }
+  .btn-votar:active, .btn-seguir:active, .btn-vidrio:active, .btn-pill:active, .dock:active, .wait-fila button:active, .forma:active, .polaroid-hero:active, .nav-test:active, .link-lista:active, .eps a:active, .lugar:active { scale: 1; }
+}

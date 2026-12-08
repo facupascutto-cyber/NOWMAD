@@ -159,12 +159,35 @@
     }, { once: true });
   }
 
+  // La barra del navegador del celular toma el color de la sección que está arriba
+  function initThemeColor() {
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) return;
+    var secs = all(".hero, .sec, .pie"), hero = document.querySelector(".hero"), actual = "";
+    if (!secs.length) return;
+    function colorDe(el) {
+      if (el === hero) return window.scrollY < 40 ? "#EFE8DA" : "#0F1E33";
+      return el.classList.contains("claro") ? "#FBFAF7" : "#0F1E33";
+    }
+    function upd() {
+      var c = "#0F1E33";
+      for (var i = 0; i < secs.length; i++) {
+        var r = secs[i].getBoundingClientRect();
+        if (r.top <= 1 && r.bottom > 1) { c = colorDe(secs[i]); break; }
+      }
+      if (c !== actual) { actual = c; meta.setAttribute("content", c); }
+    }
+    window.addEventListener("scroll", upd, { passive: true });
+    upd();
+  }
+
   function boot() {
     safe(initWords, "palabras");
     safe(initReveal, "aparición");
     safe(initScroll, "scroll");
     safe(initCompass, "brújula");
     safe(initTipeo, "tipeo");
+    safe(initThemeColor, "color barra");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
