@@ -1869,3 +1869,30 @@ html.fondo-live.fondo-mine body { cursor: text; }
 .city-type { position: fixed; z-index: -1; width: 2px; height: 2px; padding: 0; border: 0; opacity: 0; font-size: 16px; pointer-events: none; }
 /* "Cómo trabajamos": encabezado chico del tablero (ancla #como) */
 .board-sub { margin: 6px 0 0; padding: 0 28px; color: var(--bronce-cl); font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- Rendimiento: lo que está fuera de pantalla no se arma hasta acercarse ----------
+   content-visibility evita shapear y medir el texto de toda la página en la carga (el costo grande en celular).
+   Va en cada sección (no en el envoltorio .sheet): el fondo mide la caja de la sección como ancla y así no fuerza a armar su contenido.
+   #contacto y el pie no: el fondo mide .say adentro, y el crédito de OSM es position: fixed (la contención lo atraparía).
+   El tamaño reservado es el real medido (390 / 768 / 1440); "auto" recuerda el verdadero una vez visto. */
+main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+/* ojo: es el alto del contenido, sin el padding (el navegador lo suma aparte) */
+#nosotros { contain-intrinsic-size: auto 630px; }
+#servicios { contain-intrinsic-size: auto 720px; }
+#competencia { contain-intrinsic-size: auto 685px; }
+#propuesta { contain-intrinsic-size: auto 665px; }
+#preguntas { contain-intrinsic-size: auto 545px; }
+@media (max-width: 1024px) {
+  #nosotros { contain-intrinsic-size: auto 665px; }
+  #servicios { contain-intrinsic-size: auto 1135px; }
+  #competencia { contain-intrinsic-size: auto 865px; }
+  #propuesta { contain-intrinsic-size: auto 660px; }
+  #preguntas { contain-intrinsic-size: auto 505px; }
+}
+@media (max-width: 600px) {
+  #nosotros { contain-intrinsic-size: auto 945px; }
+  #servicios { contain-intrinsic-size: auto 1155px; }
+  #competencia { contain-intrinsic-size: auto 965px; }
+  #propuesta { contain-intrinsic-size: auto 935px; }
+  #preguntas { contain-intrinsic-size: auto 610px; }
+}

@@ -523,7 +523,7 @@
       return { x: board.offsetLeft + col.offsetLeft + 14, y: board.offsetTop + col.offsetTop + col.offsetHeight - card.offsetHeight - 14, w: col.offsetWidth - 28 };
     }
     function place(k, celebrate) {
-      cur = k;
+      cur = k; placed = true;
       // primero se marca la columna (en celular reserva lugar para la tarjeta) y después se mide
       sec.style.setProperty("--card-h", card.offsetHeight + "px");
       cols.forEach(function (c, i) { c.classList.toggle("is-on", i === k); c.classList.toggle("is-done", k === 3 && i <= 3); });
@@ -573,9 +573,16 @@
       card.addEventListener("pointerup", up);
       card.addEventListener("pointercancel", up);
     });
-    place(0, false);
-    addEventListener("resize", function () { place(cur, false); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(cur, false); });
+    // la tarjeta se ubica recién cuando el tablero se acerca: medirla al arrancar forzaba el layout de toda la página
+    var placed = false;
+    function placeNow() { if (!placed) { placed = true; place(0, false); } }
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); placeNow(); } }, { rootMargin: "600px 0px" });
+      io.observe(sec);
+    } else placeNow();
+    card.addEventListener("pointerdown", placeNow, true);
+    addEventListener("resize", function () { if (placed) place(cur, false); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (placed) place(cur, false); });
   }
 
   // ---------- Escáner: tu web real, auditada en vivo ----------
