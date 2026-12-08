@@ -8,7 +8,12 @@
   var EN = /^en/i.test(document.documentElement.lang || "");
   function tt(es, en) { return EN ? en : es; }
 
-  var REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // reduced-motion se sigue en vivo: si cambia con la página abierta, lo que se decide al momento lo respeta
+  var MQ_RM = matchMedia("(prefers-reduced-motion: reduce)");
+  var REDUCED = MQ_RM.matches;
+  function onRM(e) { REDUCED = e.matches; }
+  if (MQ_RM.addEventListener) MQ_RM.addEventListener("change", onRM); else if (MQ_RM.addListener) MQ_RM.addListener(onRM);
   var FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var DESKTOP = matchMedia("(min-width: 901px)");
 
@@ -46,7 +51,7 @@
   function confetti(x, y, n) {
     var box = $("[data-confetti]");
     if (!box || REDUCED || !box.animate) return;
-    var colors = ["#3F5A6B", "#6F8A9B", "#E6D8C3", "#B5582F", "#2B1E14", "#FFFFFF"];
+    var colors = ["#8B6A3E", "#C9A877", "#F3EADC", "#E6D8C3", "#2B1E14", "#FFFFFF"];
     for (var i = 0; i < (n || 60); i++) {
       var c = document.createElement("i");
       c.style.background = colors[i % colors.length];
@@ -99,11 +104,19 @@
     var btn = $("[data-trophy]"), panel = $("[data-trophies]");
     renderTrophies();
     if (!btn || !panel) return;
-    function close() { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+    function close() {
+      if (panel.hidden) return;
+      var inside = panel.contains(document.activeElement);
+      panel.hidden = true; btn.setAttribute("aria-expanded", "false");
+      // el botón de la barra puede estar oculto: entonces el foco vuelve al menú de la app
+      if (inside) { var back = btn.offsetParent ? btn : $("[data-appmenu]"); if (back) back.focus(); }
+    }
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
-      panel.hidden = !panel.hidden;
-      btn.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+      if (!panel.hidden) { close(); return; }
+      panel.hidden = false;
+      btn.setAttribute("aria-expanded", "true");
+      panel.focus();
     });
     document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) close(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
@@ -177,6 +190,8 @@
         if (!DESKTOP.matches || e.target.closest("input, button, a, form")) return;
         var desk = win.offsetParent, sx = e.clientX, sy = e.clientY, ox = win.offsetLeft, oy = win.offsetTop;
         document.documentElement.classList.add("is-dragging");
+        win.classList.add("is-dragged");   // agency-fondo.js frena los autos que pasan por debajo
+        document.dispatchEvent(new CustomEvent("norvale:block", { detail: win }));
         try { bar.setPointerCapture(e.pointerId); } catch (err) {}
         unlock("ventana");
         function move(ev) {
@@ -187,11 +202,14 @@
         }
         function up() {
           document.documentElement.classList.remove("is-dragging");
+          win.classList.remove("is-dragged");
           bar.removeEventListener("pointermove", move);
           bar.removeEventListener("pointerup", up);
+          bar.removeEventListener("pointercancel", up);
         }
         bar.addEventListener("pointermove", move);
         bar.addEventListener("pointerup", up);
+        bar.addEventListener("pointercancel", up);
       });
     });
   }
@@ -202,7 +220,7 @@
       var bar = $(".win-bar", win), sec = win.closest("section"), dx = 0, dy = 0, t = 0;
       if (!bar) return;
       bar.setAttribute("data-drag", "");
-      var hint = document.createElement("span"); hint.className = "win-hint"; hint.textContent = "arrastrame";
+      var hint = document.createElement("span"); hint.className = "win-hint"; hint.textContent = tt("arrastrame", "drag me");
       bar.appendChild(hint);
       function place(rot) { win.style.translate = dx + "px " + dy + "px"; win.style.rotate = (rot || 0) + "deg"; }
       function settle() { win.classList.add("is-settle"); clearTimeout(t); t = setTimeout(function () { win.classList.remove("is-settle"); }, 600); }
@@ -211,6 +229,7 @@
         if (!DESKTOP.matches || e.button || e.target.closest("input, button, a, select, i")) return;
         var sx = e.clientX - dx, sy = e.clientY - dy, lx = e.clientX;
         win.classList.add("is-held"); win.classList.remove("is-settle");
+        document.dispatchEvent(new CustomEvent("norvale:block", { detail: win }));
         if (sec) sec.style.zIndex = ++z;
         document.documentElement.classList.add("is-dragging");
         try { bar.setPointerCapture(e.pointerId); } catch (err) {}
@@ -263,7 +282,7 @@
     for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].k.test(t)) return PRESETS[i];
     var m = t.match(/(?:para (?:mi|mis|un|una|el|la|los|las|nuestro|nuestra)\s+)(.+)$/i);
     var thing = (m ? m[1] : t).replace(/[.!?]+$/, "").slice(0, 32), name = cap(thing);
-    return { name: name, kicker: tt("Hecho a medida", "Made to measure"), title: name + tt(", en línea", ", online"), cta: tt("Empezar", "Get started"), slug: slugify(thing), acc: "#3F5A6B", n: 57 };
+    return { name: name, kicker: tt("Hecho a medida", "Made to measure"), title: name + tt(", en línea", ", online"), cta: tt("Empezar", "Get started"), slug: slugify(thing), acc: "#D4861C", n: 57 };
   }
 
   function initMock() {
@@ -316,7 +335,7 @@
     function setPhase(i) {
       phase = i; start = performance.now();
       desk.setAttribute("data-phase", String(i));
-      tabs.forEach(function (c, n) { c.classList.toggle("is-on", n === i); c.style.setProperty("--p", n < i ? "1" : "0"); });
+      tabs.forEach(function (c, n) { c.classList.toggle("is-on", n === i); c.setAttribute("aria-pressed", String(n === i)); c.style.setProperty("--p", n < i ? "1" : "0"); });
       fields.url.textContent = i >= 2 ? preset.slug + ".com.ar" : "vista-previa/" + preset.slug;
       if (i === 0) build(0);
       if (i === 1) typeTo(0);
@@ -432,11 +451,15 @@
       $$(".file").forEach(function (f) { f.classList.toggle("is-on", f.getAttribute("data-open") === key); });
       clearInterval(timer);
       if (!REDUCED) timer = setInterval(function () { if (!ql.hidden) replay(d); }, 8000);
+      $("[data-ql-close]", ql).focus();   // el foco entra a la vista previa (el botón que la abrió puede quedar oculto)
     }
     function close() {
       ql.hidden = true; current = null; clearInterval(timer);
       $$(".dock-app, .file").forEach(function (a) { a.classList.remove("is-open", "is-on"); });
-      if (opener) opener.focus();
+      // si el que la abrió ya no se ve (el dock del celular se pliega), el foco vuelve a "Probá una demo"
+      var back = opener && opener.offsetParent ? opener : $("[data-dock-more]");
+      if (back && back.offsetParent) back.focus();
+      else if (opener) opener.focus();
     }
     $$("[data-open]").forEach(function (b) { b.addEventListener("click", function () { open(b.getAttribute("data-open"), b); }); });
     $("[data-ql-close]", ql).addEventListener("click", close);
@@ -574,6 +597,15 @@
     if (desc) { var d = desc.split(/[.!?]\s/)[0].trim(); if (d.length > 8) return d.length > 62 ? d.slice(0, 60).replace(/\s\S*$/, "") + "…" : d; }
     return name + tt(", más rápida y en tu celular", ", faster and mobile-ready");
   }
+  // El fondo (agency-fondo.js) escribe el nombre de la web escaneada arriba de "tu edificio".
+  // agency.js carga antes que el fondo: se deja en window.__norvaleOwner y en un evento, y el fondo lo lee al arrancar.
+  function fondoOwner(name) {
+    try {
+      window.__norvaleOwner = name;
+      if (window.norvaleFondo) window.norvaleFondo.setOwner(name);
+      document.dispatchEvent(new CustomEvent("norvale:owner", { detail: name }));
+    } catch (e) {}
+  }
   function initScanner() {
     var form = $("[data-hero-form]"), input = $("[data-mock-input]"), browser = $("[data-stage]"), scan = $("[data-scan]");
     if (!form || !scan) return;
@@ -588,7 +620,10 @@
     // Un escaneo gratis por persona (se recuerda en este navegador); el siguiente se pide por WhatsApp
     function usedScan() { try { return localStorage.getItem("nowmad-escaneo"); } catch (e) { return null; } }
     function markScan(h) { try { localStorage.setItem("nowmad-escaneo", h); } catch (e) {} }
+    // quien vuelve: su web ya escaneada vuelve a estar sobre su edificio
+    var scanned = usedScan(); if (scanned) fondoOwner(scanned);
     function locked(host, prev) {
+      fondoOwner(host);
       run++; SCAN.on = true; lockHost = host;
       scan.hidden = false; tabsA.hidden = true; tabsB.hidden = true;
       view("shot");
@@ -611,7 +646,7 @@
       if (!SCAN.on) return;
       SCAN.on = false; run++;
       scan.hidden = true; tabsB.hidden = true; tabsA.hidden = false;
-      stats.classList.remove("is-score"); stK.textContent = "Consultas este mes";
+      stats.classList.remove("is-score"); stK.textContent = tt("Consultas este mes", "Inquiries this month");
       SCAN.resume();
     }
     function ring(label, v) {
@@ -630,13 +665,14 @@
       var my = ++run;
       SCAN.on = true; lock.hidden = true;
       report = { host: host, url: u };
+      fondoOwner(host);
       scan.hidden = false; tabsA.hidden = true; tabsB.hidden = false;
       view("shot");
       img.classList.remove("is-on"); img.removeAttribute("src");
       load.hidden = false; msg.textContent = tt("Abriendo ", "Opening ") + host + "…";
       scan.classList.add("is-scanning"); scan.style.setProperty("--h", scan.clientHeight + "px");
       urlEl.textContent = host;
-      stats.classList.add("is-score"); stK.textContent = "Velocidad en celular"; stV.textContent = "…";
+      stats.classList.add("is-score"); stK.textContent = tt("Velocidad en celular", "Mobile speed"); stV.textContent = "…";
       rings.innerHTML = ""; findings.innerHTML = "";
       li(tt("Google está auditando tu web: tarda unos segundos…", "Google is auditing your site: it takes a few seconds…"), "note");
       lines = [tt("$ escanear ", "$ scan ") + esc(host), tt("› abriendo tu web…", "› opening your site…"), tt("› auditando con Google…", "› auditing with Google…")]; log();
@@ -658,7 +694,7 @@
           nwName.textContent = report.name;
           nwTitle.textContent = makeTitle(d.description, report.name);
           if (d.logo && d.logo.url && /^https:\/\//.test(d.logo.url)) nwLogo.src = d.logo.url; else nwLogo.removeAttribute("src");
-          var a1 = pickAccent(pal) || "#3F5A6B", a2 = pickAccent(pal.filter(function (h) { return h !== a1; })) || "#6F8A9B";
+          var a1 = pickAccent(pal) || "#D4861C", a2 = pickAccent(pal.filter(function (h) { return h !== a1; })) || "#EDB05A";
           nw.style.setProperty("--acc", a1); nw.style.setProperty("--acc2", a2);
           log(dots(tt("captura", "screenshot"), "ok"));
           log(dots(tt("marca", "brand"), esc(report.name)));
@@ -727,7 +763,7 @@
       if (report.scores) t += tt(": velocidad en celular ", ": mobile speed ") + report.scores.perf + "/100, SEO " + report.scores.seo + tt("/100, accesibilidad ", "/100, accessibility ") + report.scores.acc + "/100";
       t += tt(". Quiero que me pasen el informe y mejorarla.", ". I'd like the full report and help improving it.");
       var b = $("[data-builder]");
-      if (b) { b.elements.idea.value = "mejorar mi web " + report.host; b.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (b) { b.elements.idea.value = tt("mejorar mi web ", "improve my site ") + report.host; b.dispatchEvent(new Event("change", { bubbles: true })); }
       openWa(t);
     });
     $("[data-scan-lock-btn]").addEventListener("click", function () {
@@ -891,7 +927,7 @@
         }
         if (layer) layer.remove();
         layer = L.layerGroup().addTo(map);
-        L.circle([lat, lon], { radius: radius, color: "#3F5A6B", weight: 1.5, fillOpacity: 0.06 }).addTo(layer);
+        L.circle([lat, lon], { radius: radius, color: "#D4861C", weight: 1.5, fillOpacity: 0.06 }).addTo(layer);
         L.marker([lat, lon], { icon: L.divIcon({ className: "", html: '<span class="pin-me"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).bindPopup(tt("Vos", "You")).addTo(layer);
         map.invalidateSize();
         map.fitBounds(L.latLng(lat, lon).toBounds(radius * 2), { padding: [20, 20] });
@@ -902,7 +938,7 @@
           var n = e.tags && e.tags.name;
           if (n && names.indexOf(n) < 0) names.push(n);
           setTimeout(function () {
-            var m = L.circleMarker([la, lo], { radius: 7, color: "#fff", weight: 2, fillColor: "#2B1E14", fillOpacity: 1 });
+            var m = L.circleMarker([la, lo], { radius: 7, color: "#fff", weight: 2, fillColor: "#1D1D1F", fillOpacity: 1 });
             m.bindPopup(document.createTextNode(n || tt("Sin nombre en el mapa", "Unnamed on the map")));
             m.addTo(layer);
           }, REDUCED ? 0 : Math.min(i, 120) * 22);
@@ -922,11 +958,11 @@
         if (names.length) {
           var ul = document.createElement("ul"); ul.className = "cmp-names";
           names.slice(0, 10).forEach(function (n) { var x = document.createElement("li"); x.textContent = n; ul.appendChild(x); });
-          if (names.length > 10) { var more = document.createElement("li"); more.textContent = "+" + (names.length - 10) + " más"; ul.appendChild(more); }
+          if (names.length > 10) { var more = document.createElement("li"); more.textContent = "+" + (names.length - 10) + tt(" más", " more"); ul.appendChild(more); }
           out.appendChild(ul);
         }
         var want = document.createElement("button");
-        want.type = "button"; want.className = "cmp-want"; want.textContent = "Quiero destacarme →";
+        want.type = "button"; want.className = "cmp-want"; want.textContent = tt("Quiero destacarme →", "I want to stand out →");
         want.addEventListener("click", function () {
           openWa(tt("¡Hola, Norvale Digital! Busqué mi competencia en su página: hay ", "Hi Norvale Digital! I looked up my competition on your page: there are ") + els.length + " " + R[0] + tt(" a ", " within ") + km + tt(" km de ", " km of ") + label + tt(". Quiero destacarme.", ". I want to stand out."));
         });
@@ -996,6 +1032,12 @@
     var back = $("[data-wiz-back]", form), next = $("[data-wiz-next]", form), count = $("[data-wiz-count]", form);
     var planEl = $("[data-wiz-plan]", form), summary = $("[data-wiz-summary]", form);
     var cur = 0, last = [];
+    var navBar = $(".wiz-nav", form);
+    form.addEventListener("focusin", function (e) {
+      if (!navBar || navBar.contains(e.target)) return;
+      var r = (e.target.closest(".opt, .wiz-amount") || e.target).getBoundingClientRect(), top = navBar.getBoundingClientRect().top;
+      if (r.bottom > top - 8) scrollBy({ top: r.bottom - top + 24, behavior: REDUCED ? "auto" : "smooth" });
+    });
     function values() {
       return {
         goals: $$('input[name="goal"]:checked', form).map(function (i) { return i.value; }),
@@ -1011,7 +1053,7 @@
         s.classList.toggle("is-on", on);
         if (s.classList.contains("wiz-result")) s.hidden = !on;
       });
-      side.forEach(function (li, n) { li.classList.toggle("is-on", n === i); li.classList.toggle("is-done", n < i); });
+      side.forEach(function (li, n) { li.classList.toggle("is-on", n === i); li.classList.toggle("is-done", n < i); if (n === i) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
       back.hidden = i === 0;
       next.hidden = i === 3;
       next.textContent = i === 2 ? tt("Ver mi propuesta", "See my proposal") : tt("Siguiente", "Next");
@@ -1238,6 +1280,7 @@
       if (i === seq.length) {
         i = 0;
         document.documentElement.classList.add("is-party");
+        if (window.norvaleFondo) window.norvaleFondo.party(12000);
         setTimeout(function () { document.documentElement.classList.remove("is-party"); }, 12000);
         toast(tt("Modo fiesta", "Party mode"), tt("Encontraste el secreto. Mirá el fondo.", "You found the secret. Look at the background."));
         confetti(innerWidth / 2, innerHeight / 2, 160);
@@ -1292,7 +1335,7 @@
       msgEl.textContent = text;
       var d = new Date();
       if (nowEl) nowEl.textContent = ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
-      if (wa) { send.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(text); send.target = "_blank"; send.rel = "noopener"; }
+      if (wa) { send.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent(text); send.target = "_blank"; send.rel = "noopener"; send.setAttribute("aria-label", tt("Enviar por WhatsApp (se abre en otra pestaña)", "Send via WhatsApp (opens in a new tab)")); }
       else send.href = "mailto:" + mail + "?subject=" + encodeURIComponent(tt("Consulta Norvale Digital", "Norvale Digital inquiry")) + "&body=" + encodeURIComponent(text);
     }
     if (wa) label.textContent = tt("Enviar por WhatsApp", "Send via WhatsApp");
@@ -1320,6 +1363,74 @@
     function tick() { var s = fmt.format(new Date()); els.forEach(function (el) { el.textContent = s; }); }
     tick(); setInterval(tick, 15000);
   }
+  // Crédito del mapa (fijo abajo a la izquierda): se esconde cuando el pie, que tiene el mismo crédito, está a la vista
+  // ---------- El trayecto: el avance del scroll como el motivo de la marca ----------
+  // Arranca en la portada (borde izquierdo), pasa por las escalas (las pausas: puntos huecos) y termina en un solo
+  // punto lleno, "Todo encendido". Lee las mismas anclas que el fondo (data-fondo-name); el fondo no se toca.
+  function initTrayecto() {
+    var box = $("[data-trayecto]");
+    if (!box) return;
+    var line = $(".tr-line", box), fill = $("[data-tr-fill]", box), nEl = $("[data-tr-n]", box), nameEl = $("[data-tr-name]", box);
+    var start = $(".desk[data-fondo-name]"), marks = $$(".lull-mark[data-fondo-name], .scene-end[data-fondo-name]");
+    var N = marks.length;
+    if (!N || !line) return;
+    var names = [start ? start.getAttribute("data-fondo-name") : ""].concat(marks.map(function (m) { return m.getAttribute("data-fondo-name"); }));
+    var dots = marks.map(function (m, i) {
+      var d = document.createElement("i");
+      d.className = "tr-stop" + (i === N - 1 ? " tr-end" : "");
+      d.style.left = ((i + 1) / N * 100).toFixed(3) + "%";
+      line.appendChild(d);
+      return d;
+    });
+    var Y = [], cur = -1, ticking = false;
+    function measure() {
+      Y = [innerHeight / 2].concat(marks.map(function (m) { return m.getBoundingClientRect().top + scrollY; }));
+      update();
+    }
+    function update() {
+      ticking = false;
+      var y = scrollY + innerHeight / 2, k = 0;
+      for (var i = 1; i <= N; i++) if (y >= Y[i]) k = i;
+      var p = k >= N ? 1 : (k + clamp((y - Y[k]) / Math.max(1, Y[k + 1] - Y[k]))) / N;
+      fill.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      if (k === cur) return;
+      cur = k;
+      dots.forEach(function (d, i) { d.classList.toggle("is-on", i < k); });
+      box.classList.toggle("is-end", k >= N);
+      nEl.textContent = (k + 1 < 10 ? "0" : "") + (k + 1);
+      nameEl.textContent = names[k];
+    }
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener("resize", measure);
+    document.addEventListener("norvale:layout", measure);
+    // la primera medición la hace el ResizeObserver al observar (evita un layout forzado en el arranque)
+    if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); }).observe(document.body);
+    else { measure(); addEventListener("load", measure); }
+  }
+
+  // ---------- Dock en el celular: "Probá una demo" despliega las siete; WhatsApp queda siempre a la vista ----------
+  function initDockMore() {
+    var dock = $(".dock"), more = $("[data-dock-more]");
+    if (!dock || !more) return;
+    function set(on) { dock.classList.toggle("is-more", on); more.setAttribute("aria-expanded", String(on)); }
+    more.addEventListener("click", function (e) { e.stopPropagation(); set(!dock.classList.contains("is-more")); });
+    $$("[data-open]", dock).forEach(function (b) { b.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("click", function (e) { if (!dock.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || !dock.classList.contains("is-more")) return;
+      var inside = dock.contains(document.activeElement);
+      set(false);
+      if (inside) more.focus();
+    });
+    // si el foco sale del dock, se pliega
+    dock.addEventListener("focusout", function (e) { if (dock.classList.contains("is-more") && e.relatedTarget && !dock.contains(e.relatedTarget)) set(false); });
+  }
+
+  function initCredit() {
+    var credit = $("[data-ba-credit]"), foot = $(".foot");
+    if (!credit || !foot || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (es) { credit.classList.toggle("is-off", es[es.length - 1].isIntersecting); }).observe(foot);
+  }
   function initYear() { $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); }); }
 
   function boot() {
@@ -1338,29 +1449,35 @@
       }, 1300);
     } else if (boot) boot.remove();
 
-    // Fondos de pantalla: el mismo diseño en cinco tonos, o según la hora de Buenos Aires
-    var wall = $("[data-wall]"), tone = "bronce";
-    var TONES = [["bronce", tt("Natural", "Natural"), "#8B6A3E"], ["sepia", "Sepia", "#2B1E14"], ["oliva", tt("Oliva", "Olive"), "#5E6B45"], ["atardecer", tt("Atardecer", "Sunset"), "#B5582F"], ["noche", tt("Noche", "Night"), "#150F0A"], ["auto", tt("Según la hora", "By time of day"), "conic-gradient(#8B6A3E 0 33%, #B5582F 0 66%, #150F0A 0)"]];
+    // Fondos de pantalla: el mismo diseño en seis tonos, o según la hora de Buenos Aires. "marca" (la paleta de Norvale) va primero y es el de siempre.
+    var wall = $("[data-wall]"), tone = "marca";
+    var TONES = [["marca", tt("Marca", "Brand"), "#C9A877"], ["bronce", tt("Natural", "Natural"), "#EDB05A"], ["sepia", "Sepia", "#C4AC8A"], ["oliva", tt("Oliva", "Olive"), "#A9B860"], ["atardecer", tt("Atardecer", "Sunset"), "#F08A5D"], ["noche", tt("Noche", "Night"), "#4A5F80"], ["auto", tt("Según la hora", "By time of day"), "conic-gradient(#EDB05A 0 33%, #F08A5D 0 66%, #4A5F80 0)"]];
     function autoTone() {
       var h = +new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
-      return h >= 20 || h < 6 ? "noche" : h >= 17 ? "atardecer" : "bronce";
+      return h >= 20 || h < 6 ? "noche" : h >= 17 ? "atardecer" : "marca";
     }
     function toneName(t) { for (var i = 0; i < TONES.length; i++) if (TONES[i][0] === t) return TONES[i][1]; return t; }
     function setTone(t, save) {
       tone = t;
-      if (wall) wall.setAttribute("data-tone", t === "auto" ? autoTone() : t);
+      var resolved = t === "auto" ? autoTone() : t;
+      if (wall) wall.setAttribute("data-tone", resolved);
+      // el fondo (agency-fondo.js) cambia la paleta del shader; si todavía no cargó, lee data-tone al arrancar
+      try {
+        if (window.norvaleFondo) window.norvaleFondo.setTone(resolved);
+        document.dispatchEvent(new CustomEvent("norvale:tone", { detail: resolved }));
+      } catch (e) {}
       if (!save) return;
       try { localStorage.setItem("nowmad-fondo", t); } catch (e) {}
       toast(tt("Fondo de pantalla", "Wallpaper"), toneName(t) + ".");
       unlock("fondo");
     }
-    try { tone = localStorage.getItem("nowmad-fondo") || "bronce"; } catch (e) {}
-    if (!TONES.some(function (x) { return x[0] === tone; })) tone = "bronce";
+    try { tone = localStorage.getItem("nowmad-fondo") || "marca"; } catch (e) {}
+    if (!TONES.some(function (x) { return x[0] === tone; })) tone = "marca";
     setTone(tone);
     function nextTone() {
-      var i = 0;
-      for (var k = 0; k < 5; k++) if (TONES[k][0] === tone) i = k + 1;
-      setTone(TONES[i % 5][0], true);
+      var i = 0, n = TONES.length - 1;   // sin "auto"
+      for (var k = 0; k < n; k++) if (TONES[k][0] === tone) i = k + 1;
+      setTone(TONES[i % n][0], true);
     }
 
     // Batería real del dispositivo si el navegador la da
@@ -1378,8 +1495,12 @@
     // Acciones que comparten el menú de la app, el clic derecho y Spotlight
     var about = $("[data-about]"), spot = $("[data-spot]"), ctx = $("[data-ctx]");
     var amBtn = $("[data-appmenu]"), amList = $("[data-appmenu-list]");
-    function closeMenus() {
-      if (amList) { amList.hidden = true; amBtn.setAttribute("aria-expanded", "false"); }
+    function closeMenus(refocus) {
+      if (amList) {
+        var inside = !amList.hidden && amList.contains(document.activeElement);
+        amList.hidden = true; amBtn.setAttribute("aria-expanded", "false");
+        if (refocus && inside) amBtn.focus();
+      }
       if (ctx) ctx.hidden = true;
     }
     function tidy() {
@@ -1387,24 +1508,102 @@
       $$(".desk [data-win]").forEach(function (w) { w.style.removeProperty("--x"); w.style.removeProperty("--y"); });
       toast(tt("Ventanas ordenadas", "Windows tidied"), tt("Todo volvió a su lugar.", "Everything's back in place."));
     }
-    function openAbout() { if (!about) return; about.hidden = false; $("[data-about-close]", about).focus(); }
+    var aboutOpener = null;
+    function openAbout() { if (!about) return; aboutOpener = document.activeElement; about.hidden = false; $("[data-about-close]", about).focus(); }
+    function closeAbout() {
+      if (!about || about.hidden) return;
+      about.hidden = true;
+      var back = aboutOpener && aboutOpener.offsetParent ? aboutOpener : amBtn;
+      if (back) back.focus();
+      aboutOpener = null;
+    }
+    // Pausar el fondo animado (WCAG 2.2.2): queda guardado y agency-fondo.js lo lee al arrancar
+    var fondoPaused = false;
+    try { fondoPaused = localStorage.getItem("nowmad-fondo-pausa") === "1"; } catch (e) {}
+    function pauseLabel() { return fondoPaused ? tt("Reanudar fondo", "Resume background") : tt("Pausar fondo", "Pause background"); }
+    function syncPause() {
+      $$("[data-pausa]").forEach(function (b) {
+        b.textContent = pauseLabel();
+        b.setAttribute("aria-pressed", String(fondoPaused));
+      });
+    }
+    function togglePause() {
+      fondoPaused = !fondoPaused;
+      try { if (fondoPaused) localStorage.setItem("nowmad-fondo-pausa", "1"); else localStorage.removeItem("nowmad-fondo-pausa"); } catch (e) {}
+      try {
+        if (window.norvaleFondo && window.norvaleFondo.setPaused) window.norvaleFondo.setPaused(fondoPaused);
+        else document.dispatchEvent(new CustomEvent("norvale:pause", { detail: fondoPaused }));
+      } catch (e) {}
+      syncPause();
+      toast(tt("Fondo de pantalla", "Wallpaper"), fondoPaused ? tt("En pausa.", "Paused.") : tt("En movimiento.", "Moving again."));
+    }
+    syncPause();
+    // Mostrar escritorio: las ventanas y los bloques se corren hacia el costado más cercano (con reduced-motion
+    // solo se desvanecen) y queda la ciudad entera. Otra vez, o Esc, y vuelven. El pie conserva el crédito del mapa.
+    var SD_SEL = ".desk-copy, .desk-icons, .desk > .win, main > section, main > .lull, .sheet > section, .sheet > .lull, .foot > p:not(.ba-credit)";
+    var deskShown = false, sdTimer = 0;
+    function syncDesk() {
+      $$("[data-showdesk]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(deskShown));
+      });
+    }
+    function showDesk(on) {
+      on = !!on;
+      if (on === deskShown) return;
+      deskShown = on;
+      if (on) {
+        // cada bloque sale por el costado donde está (los centrados alternan), lo justo para dejar la pantalla
+        var vw = innerWidth, k = 0;
+        $$(SD_SEL).forEach(function (el) {
+          var r = (el.matches("section, .lull") && el.firstElementChild ? el.firstElementChild : el).getBoundingClientRect();
+          var c = (r.left + r.right) / 2, dir = c < vw * 0.45 ? -1 : c > vw * 0.55 ? 1 : (k++ % 2 ? 1 : -1);
+          el.style.setProperty("--sd", (dir < 0 ? -(Math.max(0, r.right) + 48) : vw - Math.min(vw, r.left) + 48) + "px");
+        });
+      }
+      root.classList.add("sd-anim");
+      root.classList.toggle("is-showdesk", on);
+      $$(".desk, main").forEach(function (el) { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
+      clearTimeout(sdTimer);
+      sdTimer = setTimeout(function () {
+        root.classList.remove("sd-anim");
+        if (!deskShown) $$(SD_SEL).forEach(function (el) { el.style.removeProperty("--sd"); });
+        // el fondo vuelve a medir las zonas de texto (ya no hay texto que proteger, o volvió)
+        document.dispatchEvent(new CustomEvent("norvale:layout"));
+      }, REDUCED ? 260 : 680);
+      syncDesk();
+      // el foco no se pierde adentro de lo que quedó inerte: va al botón de la barra
+      var a = document.activeElement, btn = $(".mb-desk");
+      if (!btn || !btn.offsetParent) btn = amBtn;   // la barra ya no muestra el botón: el foco va al menú de la app
+      if (on && btn && (!a || a === document.body || a.closest(".desk, main, [hidden]"))) btn.focus();
+      if (on) toast(tt("Mostrar escritorio", "Show desktop"), tt("Tocá el botón de nuevo o Esc para volver.", "Press the button again or Esc to bring everything back."));
+    }
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && deskShown && !e.defaultPrevented) showDesk(false); });
     var ACTS = {
+      desk: function () { showDesk(!deskShown); },
       about: openAbout,
       spot: function () { openSpot(); },
       wall: nextTone,
+      pausa: togglePause,
       tidy: tidy,
       logros: function () { var t = $("[data-trophy]"); if (t) t.click(); },
       wa: function () { openWa(tt("¡Hola, Norvale Digital! Quiero contarles un proyecto.", "Hi Norvale Digital! I'd like to tell you about a project.")); }
     };
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
-      if (b && ACTS[b.getAttribute("data-act")]) { closeMenus(); ACTS[b.getAttribute("data-act")](); return; }
+      if (b && ACTS[b.getAttribute("data-act")]) {
+        // desde el menú de la app: el foco vuelve al botón antes de actuar (Spotlight y Acerca de lo toman como origen)
+        var fromMenu = amList && amList.contains(b);
+        closeMenus();
+        if (fromMenu) amBtn.focus();
+        ACTS[b.getAttribute("data-act")]();
+        return;
+      }
       var t = b ? null : e.target.closest("[data-tone-set]");
       if (t) { closeMenus(); setTone(t.getAttribute("data-tone-set"), true); return; }
       if (!e.target.closest(".mb-am, .ctx")) closeMenus();
     });
     if (about) {
-      $("[data-about-close]", about).addEventListener("click", function () { about.hidden = true; });
+      $("[data-about-close]", about).addEventListener("click", closeAbout);
       $$(".lights i", about).forEach(function (i) { i.addEventListener("click", function () { about.classList.remove("is-nope"); void about.offsetWidth; }); });
     }
 
@@ -1414,8 +1613,10 @@
       var open = amList.hidden;
       closeMenus();
       amList.hidden = !open; amBtn.setAttribute("aria-expanded", String(open));
-      if (open) $("button", amList).focus();
+      if (open) { var first = $$("a, button", amList).filter(function (x) { return x.offsetParent; })[0]; if (first) first.focus(); }
     });
+    // las secciones del menú (en celular): al tocar una, el menú se cierra
+    if (amList) $$("a", amList).forEach(function (a) { a.addEventListener("click", closeMenus); });
 
     // Clic derecho en el escritorio: el menú de siempre, con los fondos
     function ctxHtml() {
@@ -1423,7 +1624,9 @@
         '<button type="button" data-act="about">' + tt("Acerca de Norvale Digital", "About Norvale Digital") + '</button><hr />' +
         '<p class="ctx-h">' + tt("Fondo de pantalla", "Wallpaper") + '</p><div class="ctx-tones">' +
         TONES.map(function (t) { return '<button type="button" data-tone-set="' + t[0] + '" title="' + t[1] + '" aria-label="' + tt("Fondo ", "Wallpaper ") + t[1] + '" style="--c:' + t[2] + ';background:' + t[2] + '"' + (t[0] === tone ? ' class="is-on"' : "") + "></button>"; }).join("") +
-        '</div><hr /><button type="button" data-act="tidy">' + tt("Ordenar ventanas", "Tidy windows") + '</button>' +
+        '</div><button type="button" data-act="pausa" data-pausa aria-pressed="' + fondoPaused + '">' + pauseLabel() + '</button>' +
+        '<hr /><button type="button" data-act="tidy">' + tt("Ordenar ventanas", "Tidy windows") + '</button>' +
+        '<button type="button" data-act="desk" data-showdesk aria-pressed="' + deskShown + '">' + tt("Mostrar escritorio", "Show desktop") + '</button>' +
         '<button type="button" data-act="logros">' + tt("Ver logros", "View achievements") + '</button><hr />' +
         '<button type="button" data-act="wa">' + tt("Escribinos por WhatsApp", "Message us on WhatsApp") + '</button>';
     }
@@ -1438,8 +1641,8 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key !== "Escape") return;
-      closeMenus();
-      if (about && !about.hidden) about.hidden = true;
+      closeMenus(true);
+      closeAbout();
     });
     addEventListener("scroll", function () { if (ctx && !ctx.hidden) ctx.hidden = true; }, { passive: true });
 
@@ -1460,6 +1663,7 @@
       { t: tt("Contacto", "Contact"), d: tt("WhatsApp y mail", "WhatsApp and email"), k: "contacto whatsapp mail email telefono escribir contact whatsapp email phone write", i: I.chat, run: function () { go("#contacto"); } },
       { t: tt("Escribinos por WhatsApp", "Message us on WhatsApp"), d: tt("Te respondemos en el día", "We reply the same day"), k: "whatsapp hablar escribir contacto mensaje whatsapp talk write contact message", i: I.chat, run: ACTS.wa },
       { t: tt("Cambiar fondo de pantalla", "Change wallpaper"), d: tt("Bronce, sepia, oliva, atardecer o noche", "Bronze, sepia, olive, sunset or night"), k: "fondo pantalla wallpaper color tema wallpaper background color theme", i: "◐", run: nextTone },
+      { t: tt("Mostrar escritorio", "Show desktop"), d: tt("Corre las ventanas y deja ver la ciudad entera", "Moves the windows aside to reveal the whole city"), k: "mostrar escritorio ciudad fondo ver ventanas esconder show desktop city background hide windows", i: "▭", run: function () { showDesk(!deskShown); } },
       { t: tt("Ordenar ventanas", "Tidy windows"), d: tt("Todas vuelven a su lugar", "All back in place"), k: "ordenar ventanas acomodar reset tidy windows arrange reset", i: "▦", run: tidy },
       { t: tt("Acerca de Norvale Digital", "About Norvale Digital"), d: tt("Las especificaciones de la casa", "The house specs"), k: "acerca about version info", i: I.o, run: openAbout },
       { t: tt("Ver logros", "View achievements"), d: tt("Lo que descubriste en la página", "What you've discovered on the page"), k: "logros trofeos achievements achievements trophies", i: "★", run: ACTS.logros },
@@ -1621,6 +1825,9 @@
     safe(initBuilder, "builder");
     safe(initClock, "clock");
     safe(initYear, "year");
+    safe(initCredit, "credit");
+    safe(initTrayecto, "trayecto");
+    safe(initDockMore, "dock-more");
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

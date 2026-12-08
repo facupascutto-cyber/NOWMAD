@@ -1,0 +1,54 @@
+/* Norvale Digital · fondo de pantalla "Buenos Aires en código" (agency-fondo.js).
+   El poster quieto (sin WebGL2, equipo flojo o mientras carga) es el fondo de .wall, en agency.css. */
+.ba-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .9s ease; touch-action: pan-y; }
+.ba-cv.on { opacity: 1; }
+/* Degradé de lectura a la izquierda (el motor lo afloja según la escena) */
+.ba-read { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(10, 9, 8, .8) 0%, rgba(10, 9, 8, .55) 32%, rgba(10, 9, 8, 0) 56%); transition: opacity .6s; }
+@media (max-width: 760px) { .ba-read { background: linear-gradient(180deg, rgba(10, 9, 8, .8) 0%, rgba(10, 9, 8, .5) 40%, rgba(10, 9, 8, 0) 62%); } }
+
+/* Claqueta: número de escena, avance y nombre (abajo a la derecha, arriba del rincón oscuro) */
+.wall::after { content: ""; position: absolute; right: 0; bottom: 0; width: 520px; height: 150px; pointer-events: none;
+  background: radial-gradient(100% 100% at 100% 100%, rgba(10, 9, 8, .82), rgba(10, 9, 8, 0) 70%); }
+.ba-slate { position: absolute; z-index: 1; right: 28px; bottom: 26px; display: flex; align-items: center; gap: 14px;
+  font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(245, 240, 230, .66); }
+.ba-slate b { font-weight: 500; color: var(--a-mid, #EDB05A); font-variant-numeric: tabular-nums; }
+.ba-bar { position: relative; width: 72px; height: 1px; background: rgba(245, 240, 230, .18); }
+.ba-bar i { position: absolute; inset: 0; background: var(--a-mid, #EDB05A); transform-origin: 0 50%; transform: scaleX(0); }
+.wall.is-static .ba-slate { display: none; }
+
+/* Lectura de coordenadas que acompaña a la lupa */
+.ba-probe { position: absolute; left: 0; top: 0; pointer-events: none; font: 400 10.5px/1.45 var(--mono); color: rgba(244, 239, 230, .82);
+  white-space: pre; letter-spacing: .02em; opacity: 0; transition: opacity .3s; text-shadow: 0 0 6px #0a0908, 0 0 2px #0a0908; }
+.ba-probe b { color: var(--a-mid, #EDB05A); font-weight: 500; }
+.ba-probe.on { opacity: 1; }
+
+/* Atribución obligatoria (ODbL), siempre a la vista. Va al final del <footer> (fuera de .wall para que el enlace se
+   pueda tocar; para el teclado y los lectores de pantalla cuenta el del pie) y se esconde cuando el pie está a la vista. */
+.ba-credit { position: fixed; z-index: 60; left: 14px; bottom: 10px; margin: 0; padding: 3px 8px; border-radius: 6px; pointer-events: auto;
+  background: rgba(10, 9, 8, .75); font: 400 12px/1.35 var(--mono); color: #BDB7AD; text-shadow: none; text-align: left;
+  transition: opacity .3s, visibility .3s; }
+.ba-credit a { color: inherit; }
+.ba-credit a:hover { color: #fff; }
+.ba-credit.is-off { opacity: 0; visibility: hidden; }
+@media (max-width: 900px) { .ba-slate, .wall::after { display: none; } }
+/* hasta 1240 px el dock llega a la esquina: el crédito sube por encima */
+@media (max-width: 1240px) { .ba-credit { bottom: calc(98px + env(safe-area-inset-bottom)); } }
+@media (max-width: 900px) { .ba-credit { left: 12px; font-size: 11px; } }
+@media (max-width: 600px) { .ba-credit { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
+/* #fondo-debug */
+.ba-fps { position: fixed; z-index: 95; right: 10px; top: 44px; padding: 8px 10px; border-radius: 8px; background: rgba(10, 9, 8, .82);
+  font: 400 11px/1.5 var(--mono); color: #F4EFE6; white-space: pre; pointer-events: none; box-shadow: 0 0 0 1px rgba(237, 176, 90, .3); }
+
+/* Con la ciudad animada, el desenfoque de fondo (backdrop-filter) se recalcula en cada cuadro: se saca donde hay
+   muchas superficies y se baja en la barra y el dock. Las barras quedan casi opacas. */
+html.has-fondo :where(.win-bar) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(245, 245, 247, .97); }
+html.has-fondo :where(.win-ql, .w-term, .about) .win-bar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.has-fondo .ab-cols li { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(16, 14, 12, .78); }
+html.has-fondo .app-tile { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(28, 28, 30, .88); }
+/* sin desenfoque: con los fondos casi opacos de la marca (.84/.88) no se notaba y costaba GPU en cada cuadro */
+html.has-fondo .menubar { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.has-fondo .dock { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+@media (prefers-reduced-motion: reduce) { .ba-cv, .ba-probe, .ba-read, .ba-credit { transition: none; } }
