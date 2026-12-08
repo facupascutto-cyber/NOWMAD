@@ -64,6 +64,8 @@
   // Scroll: barra de progreso, título que se enciende, curvas de nivel y fotos que se desplazan
   function initScroll() {
     var bar = document.querySelector(".progress");
+    var hero = document.querySelector(".hero"), content = document.querySelector("[data-hero-content]");
+    var reel = document.querySelector("[data-reel]"), top = document.querySelector(".top");
     var scrub = document.querySelector("[data-scrub]");
     var scrubs = all("[data-scrub]");
     var about = document.querySelector(".about");
@@ -75,6 +77,17 @@
       if (bar) {
         var max = document.documentElement.scrollHeight - vh;
         bar.style.setProperty("--scroll", max > 0 ? clamp(window.scrollY / max).toFixed(4) : "0");
+      }
+      // Inicio: el contenido se va y la hoja de papel se cierra como una ventana (como el video de travel)
+      if (hero && !REDUCIR) {
+        var s = clamp(window.scrollY / vh);
+        if (content) { content.style.opacity = (1 - s * 1.5).toFixed(3); content.style.transform = "translate3d(0," + (s * -60).toFixed(1) + "px,0)"; }
+        if (top) top.style.opacity = clamp(1 - s * 2.5).toFixed(3);
+        if (reel) {
+          var e = s * s * (3 - 2 * s);
+          reel.style.clipPath = "inset(" + (e * 5).toFixed(2) + "% " + (e * 6).toFixed(2) + "% " + (e * 12).toFixed(2) + "% round " + (e * 36).toFixed(1) + "px)";
+          reel.style.setProperty("--zoom", (1 + e * 0.14).toFixed(4));
+        }
       }
       if (scrub) {
         // todos los [data-scrub] se encienden como una sola frase, en orden

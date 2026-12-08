@@ -60,7 +60,14 @@ em { font-style: normal; font-weight: 300; color: var(--amber); }
 /* El inicio es una hoja de papel (textura con el doblez al medio) que termina en un borde rasgado
    sobre el azul de "Quiénes somos". Los recortes, la cinta y la foto pegada quedan apoyados encima. */
 .top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; }
-.top, .hero { color: var(--ink-2); background: #EFE8DA url("assets/ig/papel.jpg") top center / 100% auto repeat-y; }
+.top, .hero { color: var(--ink-2); }
+.hero { background: var(--ink); }
+/* La hoja de papel va en su propia capa: al bajar se cierra como una ventana y se acerca
+   (la misma transición del video de travel.html), y deja ver el azul de "Quiénes somos". */
+.hero-papel { position: absolute; inset: 0; z-index: 0; overflow: hidden; will-change: clip-path; }
+.hero-papel::before { content: ""; position: absolute; inset: 0; background: #EFE8DA url("assets/ig/papel.jpg") top center / 100% auto repeat-y; transform: scale(var(--zoom, 1)); transform-origin: 50% 30%; }
+.hero-in { position: relative; z-index: 1; }
+.rasgado { z-index: 1; }
 .top { background: transparent; }
 .hero { padding-top: 96px; --sombra-claro: 2px 8px 16px rgba(15, 30, 51, .24); }
 .top { --sombra-claro: 2px 8px 16px rgba(15, 30, 51, .24); }
