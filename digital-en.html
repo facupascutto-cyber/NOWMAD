@@ -20,11 +20,11 @@
   <!-- Tipografías de marca: Sora (títulos y logo) + Manrope (textos). JetBrains Mono (local) queda para rótulos. -->
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="agency.css?v=20261207m" />
-  <link rel="stylesheet" href="agency-fondo.css?v=20261207m" />
+  <link rel="stylesheet" href="agency.css?v=20261208a" />
+  <link rel="stylesheet" href="agency-fondo.css?v=20261208a" />
   <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("nowmad-boot")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-booting");}catch(e){}</script>
-  <script defer src="agency.js?v=20261207m"></script>
-  <script defer src="agency-fondo.js?v=20261207m"></script>
+  <script defer src="agency.js?v=20261208a"></script>
+  <script defer src="agency-fondo.js?v=20261208a"></script>
 </head>
 <body>
   <!-- Norvale Digital como un sistema operativo: fondo de pantalla vivo (la brújula del logo en píxeles),
@@ -67,7 +67,7 @@
       <button type="button" class="mb-app" data-appmenu aria-expanded="false" aria-controls="appmenu"><span class="mb-word-b"><span class="sr">norvale </span>digital</span><span class="mb-app-m">Menu</span></button>
       <div class="mb-drop" id="appmenu" data-appmenu-list hidden>
         <!-- en celular la barra no tiene lugar para las secciones: van acá arriba -->
-        <nav class="mb-drop-nav" aria-label="Sections"><a href="#nosotros">About</a><a href="#como">How we work</a><a href="#competencia">Competition</a><a href="#propuesta">Your proposal</a><a href="#servicios">Services</a><a href="#preguntas">Help</a><a href="#contacto">Contact</a><hr /></nav>
+        <nav class="mb-drop-nav" aria-label="Sections"><a href="#nosotros">About</a><a href="#como">How we work</a><a href="#servicios">Services</a><a href="#competencia">Competition</a><a href="#propuesta">Your proposal</a><a href="#preguntas">Help</a><a href="#contacto">Contact</a><hr /></nav>
         <button type="button" data-act="about">About Norvale Digital</button>
         <hr />
         <button type="button" data-act="spot">Search… <kbd>⌘K</kbd></button>
@@ -83,9 +83,9 @@
     <nav class="mb-menu" aria-label="Main">
       <a href="#nosotros">About</a>
       <a href="#como">How we work</a>
+      <a href="#servicios">Services</a>
       <a href="#competencia">Competition</a>
       <a href="#propuesta">Your proposal</a>
-      <a href="#servicios">Services</a>
       <a href="#preguntas">Help</a>
       <a href="#contacto">Contact</a>
     </nav>
@@ -117,9 +117,9 @@
     <ul class="desk-icons" aria-label="Shortcuts">
       <li><a href="#nosotros"><svg aria-hidden="true"><use href="#doc" /></svg><span>About.txt</span></a></li>
       <li><a href="#como"><svg class="fold" aria-hidden="true"><use href="#folder" /></svg><span>How we work</span></a></li>
+      <li><a href="#servicios"><svg class="fold" aria-hidden="true"><use href="#folder" /></svg><span>Services</span></a></li>
       <li><a href="#competencia"><svg class="fold fold-map" aria-hidden="true"><use href="#folder" /></svg><span>Competition</span></a></li>
       <li><a href="#propuesta"><svg class="app-ico" aria-hidden="true"><use href="#o" /></svg><span>Proposal.app</span></a></li>
-      <li><a href="#servicios"><svg class="fold" aria-hidden="true"><use href="#folder" /></svg><span>Services</span></a></li>
       <li><a href="#contacto"><svg class="fold" aria-hidden="true"><use href="#folder" /></svg><span>Contact</span></a></li>
       <li><a href="travel-en.html"><svg class="fold fold-ex" aria-hidden="true"><use href="#folder" /></svg><span>travel ↗</span></a></li>
     </ul>
@@ -223,35 +223,18 @@
       <i class="lull-mark" aria-hidden="true" data-fondo-p="0.26" data-fondo-n="02" data-fondo-name="Your site today: dark"></i>
       <p class="lull-in" data-ba-quiet>Your site today: <em>dark.</em></p>
     </div>
-    <!-- Nosotros: directo sobre el fondo, sin ventana. Título que se enciende al bajar y tres pilares. -->
-    <section class="app ab" id="nosotros" data-fondo-p="0.36">
-      <div class="ab-in">
-        <p class="app-label">(01) About</p>
-        <h2 class="ab-title" data-words data-scrub>Websites and systems that <em>sell.</em></h2>
-        <p class="ab-lead">We're the digital branch of <a href="index.html">Norvale</a>, in Buenos Aires. We build it and grow it under one roof.</p>
-        <ol class="ab-cols">
-          <li class="reveal"><span class="ab-n">01</span><b>We build</b><p>Websites, custom systems, automations and AI. Our own design, no templates.</p></li>
-          <li class="reveal"><span class="ab-n">02</span><b>We grow it</b><p>Google Ads, Meta Ads and analytics, so what we build actually sells.</p></li>
-          <li class="reveal"><span class="ab-n">03</span><b>Made to fit</b><p>We listen first. Then a written proposal that fits your budget.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Pausa: la ciudad y una línea de la historia -->
-    <div class="lull">
-      <i class="lull-mark" aria-hidden="true" data-fondo-p="0.49" data-fondo-n="03" data-fondo-name="We build it"></i>
-      <p class="lull-in" data-ba-quiet>We <em>build it.</em></p>
-    </div>
     <div class="sheet">
-    <!-- Cómo trabajamos: vos arrastrás tu proyecto por el tablero hasta que queda online -->
-    <section class="app app-plan" id="como" data-board data-fondo-p="0.56">
+    <!-- Nosotros + cómo trabajamos: un panel. El tablero (id="como") se arrastra hasta que el proyecto queda online -->
+    <section class="app app-plan" id="nosotros" data-board data-fondo-p="0.36">
       <div class="win win-board reveal">
         <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Board — Your project</span></div>
         <div class="board-head">
-          <p class="app-label">(02) How we work</p>
-          <h2>From your idea <em>to launch</em>.</h2>
+          <p class="app-label">(01) About</p>
+          <h2 class="ab-title">Websites and systems that <em>sell.</em></h2>
+          <p class="ab-lead">We're the digital branch of <a href="index.html">Norvale</a>, in Buenos Aires: we build it and grow it.</p>
           <p class="board-hint">Drag your project from column to column (or tap “Next”) and watch it move along.</p>
         </div>
+        <h3 class="board-sub" id="como">How we work</h3>
         <ol class="board" data-cols>
           <li class="col is-on" data-col="0"><p class="col-h"><span>01</span> We analyze</p><p class="col-d">Your business, your goals, what you have today and your budget.</p></li>
           <li class="col" data-col="1"><p class="col-h"><span>02</span> We propose</p><p class="col-d">A project based on your needs and budget: what we'll do, by when and how much. In writing.</p></li>
@@ -266,16 +249,44 @@
         </div>
       </div>
     </section>
-
+    </div>
+    <!-- Servicios: un celular gigante; arrastrás una app adentro (o la tocás) y funciona -->
+    <section class="app app-stage" id="servicios" data-fondo-p="0.43">
+      <div class="stage2">
+        <div class="st-copy">
+          <p class="app-label">(02) Services</p>
+          <h2>What <em>we do</em>.</h2>
+          <p class="st-hint">Drag an app onto the phone, or tap it, and see how it works.</p>
+          <ul class="apps" data-apps></ul>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone" data-phone>
+            <span class="phone-island" aria-hidden="true"></span>
+            <div class="phone-screen" data-phone-screen>
+              <div class="phone-home" data-phone-home><span class="ph-time" data-clock>--:--</span><p>Drop an app here</p><span class="ph-drop" aria-hidden="true"></span></div>
+              <div class="phone-install" data-phone-install hidden><span class="ph-ring" aria-hidden="true"></span><p>Installing <b data-phone-name></b>…</p></div>
+              <div class="phone-app" data-phone-app hidden><p class="ph-bar"><b data-phone-title></b><button type="button" data-phone-close aria-label="Close the app">✕</button></p><div class="ph-demo" data-phone-demo></div></div>
+            </div>
+          </div>
+          <div class="ph-info" data-phone-info aria-live="polite"><p class="ph-info-d">There are seven apps to try.</p></div>
+        </div>
+      </div>
+    </section>
+    <!-- Pausa: la ciudad y una línea de la historia -->
+    <div class="lull">
+      <i class="lull-mark" aria-hidden="true" data-fondo-p="0.49" data-fondo-n="03" data-fondo-name="We build it"></i>
+      <p class="lull-in" data-ba-quiet>We <em>build it.</em></p>
+    </div>
+    <div class="sheet">
     <!-- Tu competencia: negocios reales cerca, con datos de OpenStreetMap (Nominatim + Overpass) en un mapa de Leaflet -->
-    <section class="app" id="competencia" data-fondo-p="0.63">
+    <section class="app" id="competencia" data-fondo-p="0.6">
       <div class="win win-map reveal">
         <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Maps — Your competition</span></div>
         <div class="cmp">
           <form class="cmp-side" data-cmp-form>
             <p class="app-label">(03) Your competition</p>
             <h2>How many compete <em>with you</em>?</h2>
-            <p class="cmp-intro">Pick your industry and area: we'll show you the real businesses near you. When someone searches for what you sell, do they find you or them?</p>
+            <p class="cmp-intro">Pick your industry and area: we'll show you the real businesses near you.</p>
             <label class="cmp-f"><span>Industry</span><select name="rubro"><option value="gimnasio">Gym</option><option value="restaurante">Restaurant</option><option value="cafe">Café</option><option value="bar">Bar</option><option value="inmobiliaria">Real estate agency</option><option value="odontologo">Dentist</option><option value="medico">Clinic or practice</option><option value="peluqueria">Hair salon or barbershop</option><option value="estetica">Beauty center or spa</option><option value="ropa">Clothing store</option><option value="veterinaria">Vet clinic</option><option value="farmacia">Pharmacy</option><option value="hotel">Hotel or lodging</option><option value="panaderia">Bakery</option><option value="ferreteria">Hardware store</option><option value="autos">Auto repair shop</option><option value="optica">Optician</option></select></label>
             <label class="cmp-f"><span>City or neighborhood</span><input name="lugar" type="text" autocomplete="address-level2" maxlength="80" placeholder="e.g. Palermo, Miami, Madrid" /></label>
             <label class="cmp-f"><span>Radius</span><select name="radio"><option value="1000">1 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option></select></label>
@@ -286,15 +297,9 @@
         </div>
       </div>
     </section>
-
-    <!-- Pausa: la ciudad y una línea de la historia -->
-    <div class="lull">
-      <i class="lull-mark" aria-hidden="true" data-fondo-p="0.71" data-fondo-n="03" data-fondo-name="Every piece in place"></i>
-      <p class="lull-in" data-ba-quiet>Every piece, <em>in place.</em></p>
-    </div>
     <!-- Tu propuesta: asistente tipo instalador. Analiza qué necesitás, qué tenés y tu presupuesto,
          y arma una propuesta inicial. "Pedir esta propuesta" la carga en el WhatsApp de contacto. -->
-    <section class="app" id="propuesta" data-fondo-p="0.75">
+    <section class="app" id="propuesta" data-fondo-p="0.72">
       <form class="win win-wiz reveal" data-wiz novalidate>
         <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Proposal assistant</span></div>
         <div class="wiz">
@@ -309,8 +314,8 @@
           </aside>
           <div class="wiz-main">
             <p class="app-label">(04) Your proposal</p>
-            <h2>We figure out what you need. <em>We propose what fits you.</em></h2>
-            <p class="wiz-intro">Before quoting, we get to know your business: your goals, what you have today and your budget. With that we build a proposal made for you, and if the budget doesn't cover everything, we tell you where to start.</p>
+            <h2 tabindex="-1">We figure out what you need. <em>We propose what fits you.</em></h2>
+            <p class="wiz-intro">Tell us what you're after and we'll put together a written proposal that fits you.</p>
 
             <fieldset class="wiz-step is-on" data-step="0">
               <legend>What do you want to achieve? <small>You can pick several.</small></legend>
@@ -343,7 +348,7 @@
               <p class="wiz-r-sub" data-wiz-summary></p>
               <ol class="wiz-plan" data-wiz-plan></ol>
               <p class="wiz-note">It's a guide to start the conversation. We send the final proposal, with timeline and price, in writing once we understand your business well.</p>
-              <a class="wiz-go" href="#contacto" data-wiz-send>Request this proposal <span aria-hidden="true">→</span></a>
+              <a class="wiz-go" href="https://wa.me/5493795054206" target="_blank" rel="noopener" data-wiz-send>Request this proposal <span aria-hidden="true">→</span><span class="sr"> (opens in a new tab)</span></a>
             </div>
 
             <div class="wiz-nav">
@@ -356,38 +361,6 @@
       </form>
     </section>
     </div>
-
-    <!-- Escena: "cada negocio tiene su camino"; el fondo pasa a "lo hacemos crecer" -->
-    <section class="scene scene-say" data-fondo-p="0.8" aria-label="How we work">
-      <div class="say">
-        <p class="app-label">The journey</p>
-        <h2>Every business has <em>its own path.</em></h2>
-        <p>We walk it with you, from the first idea to the first sales.</p>
-      </div>
-    </section>
-    <!-- Servicios: un celular gigante; arrastrás una app adentro (o la tocás) y funciona -->
-    <section class="app app-stage" id="servicios" data-fondo-p="0.83">
-      <div class="stage2">
-        <div class="st-copy">
-          <p class="app-label">(05) Services</p>
-          <h2>What <em>we do</em>.</h2>
-          <p class="st-hint">Drag an app onto the phone, or tap it, and see how it works.</p>
-          <ul class="apps" data-apps></ul>
-        </div>
-        <div class="phone-wrap">
-          <div class="phone" data-phone>
-            <span class="phone-island" aria-hidden="true"></span>
-            <div class="phone-screen" data-phone-screen>
-              <div class="phone-home" data-phone-home><span class="ph-time" data-clock>--:--</span><p>Drop an app here</p><span class="ph-drop" aria-hidden="true"></span></div>
-              <div class="phone-install" data-phone-install hidden><span class="ph-ring" aria-hidden="true"></span><p>Installing <b data-phone-name></b>…</p></div>
-              <div class="phone-app" data-phone-app hidden><p class="ph-bar"><b data-phone-title></b><button type="button" data-phone-close aria-label="Close the app">✕</button></p><div class="ph-demo" data-phone-demo></div></div>
-            </div>
-          </div>
-          <div class="ph-info" data-phone-info aria-live="polite"><p class="ph-info-d">There are seven apps to try.</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Pausa: la ciudad y una línea de la historia -->
     <div class="lull">
       <i class="lull-mark" aria-hidden="true" data-fondo-p="0.87" data-fondo-n="04" data-fondo-name="We make it grow"></i>
@@ -401,7 +374,7 @@
         <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">Assistant — Ask Norvale</span></div>
         <div class="bot">
           <div class="bot-head">
-            <p class="app-label">(06) FAQ</p>
+            <p class="app-label">(05) FAQ</p>
             <h2>What people <em>usually ask us</em>.</h2>
           </div>
           <div class="bot-log" data-bot-log aria-live="polite">
@@ -416,69 +389,15 @@
           <div class="sr" data-faq>
             <details><summary>How much does it cost?</summary><p>It depends on what you need and your budget. First we look at your case, then we send you a written proposal with what we'll do, by when and how much it costs. If the budget is tight, we plan the project in stages and start with what has the most impact.</p></details>
             <details><summary>Can I hire just the website or just the ads?</summary><p>Yes. You can order a single service or combine them: it often pays to do the website and campaigns together so everything is measured end to end.</p></details>
-            <details><summary>Do I need AI to automate?</summary><p>No. Most automations don't use AI: we connect your website, payments, inventory, bookings, invoicing and WhatsApp so that when something happens, the rest takes care of itself. We only add AI when it helps, for example to answer questions.</p></details>
             <details><summary>Can I run everything from my phone?</summary><p>Yes. We set it up so you can see sales, orders, bookings and alerts from your phone, and get notified when something important happens. All shaped to how your business works.</p></details>
-            <details><summary>What can I automate with AI?</summary><p>Tasks like answering questions, booking appointments, organizing data or generating reports. We'll tell you what makes sense to automate with AI in your case and what's better solved without it.</p></details>
             <details><summary>How do I see how the project is going?</summary><p>While we build, we show you progress you can see and try, not just at the end.</p></details>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Contacto: WhatsApp con respuestas rápidas.
-         data-wa: número en formato internacional sin + ni espacios (ej. 5491112345678). Vacío = sale por mail a data-mail. -->
-    <section class="app" id="contacto" data-fondo-p="0.94">
-      <form class="win win-wa reveal" data-builder data-wa="5493795054206" data-mail="joaquinnowmad@gmail.com" novalidate>
-        <div class="win-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">WhatsApp</span></div>
-        <div class="wa">
-          <aside class="wa-side">
-            <p class="wa-side-h">Chats</p>
-            <span class="wa-row is-on"><span class="wa-av"><svg aria-hidden="true"><use href="#o" /></svg></span><span><b>Norvale Digital</b><small>online</small></span></span>
-            <a class="wa-row" href="travel-en.html"><span class="wa-av wa-av-ex"><svg aria-hidden="true"><use href="#o" /></svg></span><span><b>Norvale Travel</b><small>Tailor-made trips ↗</small></span></a>
-          </aside>
-          <div class="wa-main">
-            <div class="wa-head"><span class="wa-av"><svg aria-hidden="true"><use href="#o" /></svg></span><span><b>Norvale Digital</b><small>online</small></span><p class="app-label">(07) Contact</p></div>
-            <div class="wa-body">
-              <p class="wa-day">Today</p>
-              <p class="wa-in">Hi! Tell us what you need. Tap what applies and we'll write the message.</p>
-              <fieldset class="wa-quick">
-                <legend>What do you need?</legend>
-                <label class="chip"><input type="checkbox" name="s" value="a website" /><span>Website</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="a custom system" /><span>Custom system</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="to automate my business" /><span>Automate</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="something with AI" /><span>AI</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="Google Ads campaigns" /><span>Google Ads</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="Meta Ads campaigns" /><span>Meta Ads</span></label>
-                <label class="chip"><input type="checkbox" name="s" value="to measure my results" /><span>Analytics</span></label>
-              </fieldset>
-              <fieldset class="wa-quick">
-                <legend>What's your budget?</legend>
-                <label class="chip"><input type="radio" name="budget" value="ajustado" /><span>Tight</span></label>
-                <label class="chip"><input type="radio" name="budget" value="medio" /><span>Mid-range</span></label>
-                <label class="chip"><input type="radio" name="budget" value="amplio" /><span>Generous</span></label>
-                <label class="chip"><input type="radio" name="budget" value="nose" /><span>I'd like some advice</span></label>
-                <input type="hidden" name="amount" value="" />
-              </fieldset>
-              <fieldset class="wa-quick">
-                <legend>By when?</legend>
-                <label class="chip"><input type="radio" name="plazo" value="as soon as possible" /><span>As soon as possible</span></label>
-                <label class="chip"><input type="radio" name="plazo" value="this month" /><span>This month</span></label>
-                <label class="chip"><input type="radio" name="plazo" value="with no rush" /><span>No rush</span></label>
-              </fieldset>
-              <p class="wa-out"><span class="msg" data-msg aria-live="polite">Hi Norvale Digital! I'd like to tell you about a project.</span><small><span data-now>12:00</span> ✓✓</small></p>
-            </div>
-            <div class="wa-compose">
-              <label class="sr" for="idea2">What do you want to build?</label>
-              <input id="idea2" type="text" name="idea" maxlength="120" placeholder="Type what you want to build…" />
-              <a class="wa-send" data-send href="https://wa.me/5493795054206" aria-label="Send"><svg aria-hidden="true"><use href="#send" /></svg><b data-send-label>Send via WhatsApp</b></a>
-            </div>
-          </div>
-        </div>
-      </form>
-    </section>
     </div>
     <!-- Escena final: el plano general y la invitación a escribir -->
-    <section class="scene scene-end" data-fondo-p="0.97" data-fondo-n="04" data-fondo-name="All lit up" aria-label="Let's start">
+    <section class="scene scene-end" id="contacto" data-fondo-p="0.97" data-fondo-n="04" data-fondo-name="All lit up" aria-label="Let's start">
       <div class="say">
         <p class="app-label">Your next step</p>
         <h2>Shall we <em>get started?</em></h2>
@@ -638,7 +557,7 @@
           </div>
         </div>
       </div>
-      <p class="ql-foot"><span>Live example</span><a href="#contacto" data-ql-pick>I want this →</a></p>
+      <p class="ql-foot"><span>Live example</span><a href="https://wa.me/5493795054206" target="_blank" rel="noopener" data-ql-pick>I want this →<span class="sr"> (opens in a new tab)</span></a></p>
     </div>
   </div>
 

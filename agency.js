@@ -34,8 +34,15 @@
     { id: "apps", t: tt("Curioso", "Curious"), d: tt("Probaste tres apps en el celular.", "You tried three apps on the phone.") },
     { id: "chat", t: tt("Preguntón", "Inquisitive"), d: tt("Le hiciste una pregunta al asistente.", "You asked the assistant a question.") },
     { id: "spot", t: "Power user", d: tt("Abriste el buscador (⌘K o la lupa de arriba).", "You opened search (⌘K or the magnifier up top).") },
-    { id: "fondo", t: tt("Decorador", "Decorator"), d: tt("Cambiaste el fondo de pantalla.", "You changed the wallpaper.") }
+    { id: "fondo", t: tt("Decorador", "Decorator"), d: tt("Cambiaste el fondo de pantalla.", "You changed the wallpaper.") },
+    // secretos: no se listan (ni cuentan en el total) hasta conseguirlos
+    { id: "nombre", secret: true, t: tt("Con nombre propio", "Your name on it"), d: tt("Le pusiste tu nombre a tu edificio.", "You put your name on your building.") },
+    { id: "visitas", secret: true, t: tt("Imán de visitas", "Traffic magnet"), d: tt("Juntaste más de 150 autos en un punto.", "You pulled 150+ cars to one spot.") },
+    { id: "porteno", secret: true, t: tt("Porteño", "Porteño"), d: tt("Tocaste el Obelisco hasta que se armó la fiesta.", "You tapped the Obelisk until the party started.") },
+    { id: "corte", secret: true, t: tt("Corte de calle", "Roadblock"), d: tt("Frenaste el tránsito con una ventana.", "You stopped traffic with a window.") },
+    { id: "konami", secret: true, t: tt("Código secreto", "Secret code"), d: tt("Encontraste el código de siempre.", "You found the classic code.") }
   ];
+  function shownAch() { return ACH.filter(function (a) { return !a.secret || got[a.id]; }); }
   var got = {};
   try { got = JSON.parse(localStorage.getItem("nowmad-logros") || "{}") || {}; } catch (e) { got = {}; }
   var toastTimer = 0;
@@ -51,6 +58,9 @@
   function confetti(x, y, n) {
     var box = $("[data-confetti]");
     if (!box || REDUCED || !box.animate) return;
+    var paused = false;
+    try { paused = localStorage.getItem("nowmad-fondo-pausa") === "1" || !!(window.norvaleFondo && window.norvaleFondo.paused); } catch (e) {}
+    if (paused) return;
     var colors = ["#8B6A3E", "#C9A877", "#F3EADC", "#E6D8C3", "#2B1E14", "#FFFFFF"];
     for (var i = 0; i < (n || 60); i++) {
       var c = document.createElement("i");
@@ -67,14 +77,14 @@
     }
   }
   function renderTrophies() {
-    var n = 0;
-    ACH.forEach(function (a) { if (got[a.id]) n++; });
+    var n = 0, shown = shownAch();
+    shown.forEach(function (a) { if (got[a.id]) n++; });
     var num = $("[data-trophy-n]"), tot = $("[data-trophy-t]"), list = $("[data-trophy-list]");
     if (num) num.textContent = n;
-    if (tot) tot.textContent = ACH.length;
+    if (tot) tot.textContent = shown.length;
     if (list) {
       list.innerHTML = "";
-      ACH.forEach(function (a) {
+      shown.forEach(function (a) {
         var li = document.createElement("li"), i = document.createElement("i"), box = document.createElement("span");
         var b = document.createElement("b"), sm = document.createElement("small");
         li.className = got[a.id] ? "is-on" : "";
@@ -95,10 +105,11 @@
     var n = renderTrophies();
     var btn = $("[data-trophy]");
     if (btn) { btn.classList.remove("is-bump"); void btn.offsetWidth; btn.classList.add("is-bump"); }
-    if (n === ACH.length) {
+    var all = ACH.every(function (x) { return got[x.id]; });
+    if (all || (!a.secret && n === shownAch().length)) {
       toast(tt("¡Completaste todos los logros!", "You unlocked every achievement!"), tt("Te pasaste un buen rato acá. ¿Charlamos tu proyecto?", "You spent a good while here. Shall we talk about your project?"));
       confetti(innerWidth / 2, innerHeight / 3, 140);
-    } else toast(tt("Logro: ", "Achievement: ") + a.t, a.d + " (" + n + "/" + ACH.length + ")");
+    } else toast((a.secret ? tt("Logro secreto: ", "Secret achievement: ") : tt("Logro: ", "Achievement: ")) + a.t, a.d + " (" + n + "/" + shownAch().length + ")");
   }
   function initTrophies() {
     var btn = $("[data-trophy]"), panel = $("[data-trophies]");
@@ -465,9 +476,9 @@
     $("[data-ql-close]", ql).addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !ql.hidden) close(); });
     // "Lo quiero": lo marca en el WhatsApp de contacto
-    $("[data-ql-pick]", ql).addEventListener("click", function () {
-      var box = current && $('[data-builder] input[name="s"][value="' + SERVICE[current] + '"]');
-      if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
+    $("[data-ql-pick]", ql).addEventListener("click", function (e) {
+      e.preventDefault();
+      if (current) openWa(tt("¡Hola, Norvale Digital! Quiero ", "Hi Norvale Digital! I'd like ") + SERVICE[current] + ".");
       close();
     });
     // La vista previa también se arrastra
@@ -576,7 +587,12 @@
   function looksLikeUrl(t) { t = (t || "").trim(); return !/\s/.test(t) && /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/\S*)?$/i.test(t); }
   function normUrl(t) { t = t.trim(); return /^https?:\/\//i.test(t) ? t : "https://" + t; }
   function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
-  function waNumber() { var b = $("[data-builder]"); return b ? (b.getAttribute("data-wa") || "").replace(/\D/g, "") : ""; }
+  // Número de WhatsApp (formato internacional, sin + ni espacios). La sección de contacto con data-wa ya no está:
+  // si vuelve a haber un [data-builder] con data-wa, manda ese.
+  var WA_NUM = "5493795054206";
+  function waNumber() { var b = $("[data-builder]"), n = b ? (b.getAttribute("data-wa") || "").replace(/\D/g, "") : ""; return n || WA_NUM; }
+  // Lo que escribiste en la barra del navegador de la portada (si no era una web): viaja en el mensaje del asistente
+  var heroIdea = "";
   function openWa(text) { window.open("https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(text), "_blank", "noopener"); }
   function hsl(hex) {
     var c = hexToRgb(hex), mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), l = (mx + mn) / 2, d = mx - mn;
@@ -1088,9 +1104,24 @@
     next.addEventListener("click", function () { show(Math.min(3, cur + 1)); });
     back.addEventListener("click", function () { show(Math.max(0, cur - 1)); });
     // "Pedir esta propuesta": carga todo en el WhatsApp de contacto
-    $("[data-wiz-send]", form).addEventListener("click", function () {
+    $("[data-wiz-send]", form).addEventListener("click", function (e) {
       var v = values(), b = $("[data-builder]");
-      if (!b) return;
+      if (!b) {
+        // sin la sección de contacto: el asistente es el formulario y termina en WhatsApp
+        e.preventDefault();
+        var want = [];
+        last.forEach(function (p) { if (p.tag !== "later" && p.item && p.item.s && want.indexOf(p.item.s) < 0) want.push(p.item.s); });
+        var gs = v.goals.map(function (k) { return GOAL_TXT[k]; });
+        var t = tt("¡Hola, Norvale Digital! Armé mi propuesta en su página.", "Hi Norvale Digital! I put together my proposal on your page.");
+        if (gs.length) t += tt(" Quiero ", " I want to ") + (gs.length < 2 ? gs[0] : gs.slice(0, -1).join(", ") + tt(" y ", " and ") + gs[gs.length - 1]) + ".";
+        if (v.now) t += " " + NOW_TXT[v.now].charAt(0).toUpperCase() + NOW_TXT[v.now].slice(1) + ".";
+        if (want.length) t += tt(" Me interesa: ", " I'm interested in: ") + want.join(", ") + ".";
+        if (v.budget) t += tt(" Mi presupuesto es ", " My budget is ") + BUDGET_TXT[v.budget] + (v.amount ? tt(" (aprox. ", " (approx. ") + v.amount + ")" : "") + ".";
+        else if (v.amount) t += tt(" Cuento con aprox. ", " I have approx. ") + v.amount + ".";
+        if (heroIdea) t += tt(" Idea: ", " Idea: ") + heroIdea + ".";
+        openWa(t);
+        return;
+      }
       $$('input[name="s"]', b).forEach(function (box) { box.checked = false; });
       last.forEach(function (p) {
         if (p.tag === "later") return;
@@ -1144,11 +1175,10 @@
       info.innerHTML = "";
       var b = document.createElement("b"), d = document.createElement("p"), want = document.createElement("button");
       b.textContent = NAMES[key]; d.className = "ph-info-d"; d.textContent = APP_DESC[key][1];
-      want.type = "button"; want.className = "ph-want"; want.textContent = tt("Lo quiero en mi pedido", "Add it to my request");
+      want.type = "button"; want.className = "ph-want"; want.textContent = tt("Lo quiero: escribinos", "I want it: message us");
+      var nt = document.createElement("span"); nt.className = "sr"; nt.textContent = tt(" (se abre en otra pestaña)", " (opens in a new tab)"); want.appendChild(nt);
       want.addEventListener("click", function () {
-        var box = $('[data-builder] input[name="s"][value="' + SERVICE[key] + '"]');
-        if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event("change", { bubbles: true })); }
-        want.textContent = tt("Anotado en tu pedido ✓", "Added to your request ✓"); want.classList.add("is-done");
+        openWa(tt("¡Hola, Norvale Digital! Quiero ", "Hi Norvale Digital! I'd like ") + SERVICE[key] + ".");
       });
       info.appendChild(b); info.appendChild(d); info.appendChild(want);
     }
@@ -1226,7 +1256,7 @@
       return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
         .filter(function (w) { return w.length > 2 && STOP.indexOf(" " + w + " ") < 0; });
     }
-    var EXTRA = { precio: 0, cuesta: 0, cuanto: 0, presupuesto: 0, plata: 0, celular: 3, telefono: 3, movil: 3, app: 3, ia: 2, inteligencia: 2, chatbot: 4, automatizar: 2, automatizacion: 2, anuncios: 1, ads: 1, google: 1, meta: 1, instagram: 1, avances: 5, proyecto: 5, ver: 5, price: 0, cost: 0, costs: 0, much: 0, budget: 0, phone: 3, mobile: 3, ai: 2, artificial: 2, automate: 2, automation: 2, facebook: 1, progress: 5, project: 5, track: 5 };
+    var EXTRA = { precio: 0, cuesta: 0, cuanto: 0, presupuesto: 0, plata: 0, celular: 2, telefono: 2, movil: 2, app: 2, anuncios: 1, ads: 1, google: 1, meta: 1, instagram: 1, avances: 3, proyecto: 3, ver: 3, price: 0, cost: 0, costs: 0, much: 0, budget: 0, phone: 2, mobile: 2, facebook: 1, progress: 3, project: 3, track: 3 };
     function answer(text) {
       var w = words(text), best = -1, score = 0;
       QA.forEach(function (qa, i) {
@@ -1279,13 +1309,120 @@
       i = k === seq[i] ? i + 1 : (k === seq[0] ? 1 : 0);
       if (i === seq.length) {
         i = 0;
-        document.documentElement.classList.add("is-party");
-        if (window.norvaleFondo) window.norvaleFondo.party(12000);
-        setTimeout(function () { document.documentElement.classList.remove("is-party"); }, 12000);
-        toast(tt("Modo fiesta", "Party mode"), tt("Encontraste el secreto. Mirá el fondo.", "You found the secret. Look at the background."));
-        confetti(innerWidth / 2, innerHeight / 2, 160);
+        fiesta(innerWidth / 2, innerHeight / 2);
+        unlock("konami");
       }
     });
+    function fiesta(x, y) {
+      document.documentElement.classList.add("is-party");
+      if (window.norvaleFondo) window.norvaleFondo.party(12000);
+      clearTimeout(partyTimer);
+      partyTimer = setTimeout(function () { document.documentElement.classList.remove("is-party"); }, 12000);
+      confetti(x, y, 160);
+    }
+    var partyTimer = 0;
+    // el Obelisco, tocado cinco veces seguidas (lo detecta agency-fondo.js)
+    document.addEventListener("norvale:obelisco", function (e) {
+      var d = e.detail || {};
+      fiesta(d.x || innerWidth / 2, d.y || innerHeight / 2);
+      if (got.porteno) toast(tt("Modo fiesta", "Party mode"), tt("Mirá el fondo.", "Look at the background."));
+      unlock("porteno");
+    });
+  }
+
+  // ---------- Juego con la ciudad: tu nombre en el edificio, imán de visitas, corte de calle ----------
+  // Escribir: con el mouse sobre "+TU WEB" (o con Mostrar escritorio), si el foco está en la página (no en un campo)
+  // y no hay menús ni diálogos abiertos. Enter festeja, Esc vuelve al nombre escaneado. En celular: tocar el edificio
+  // abre un campo invisible para que aparezca el teclado. Todo decorativo: no cambia el foco del teclado.
+  function initCityPlay() {
+    var root = document.documentElement, typed = null;
+    var DIALOGS = "[data-spot]:not([hidden]), [data-ql]:not([hidden]), [data-about]:not([hidden]), [data-trophies]:not([hidden]), [data-appmenu-list]:not([hidden]), [data-ctx]:not([hidden])";
+    function F() { return window.norvaleFondo || null; }
+    function scanned() { return window.__norvaleOwner || ""; }
+    function setName(v) { var f = F(); if (f) f.setOwner(v); }
+    function start() { if (typed === null) { typed = ""; var f = F(); if (f) f.setTyping(true); } }
+    function stop(restore) {
+      if (typed === null) return;
+      var f = F(); if (f) f.setTyping(false);
+      if (restore) setName(scanned());
+      typed = null;
+    }
+    var partyAt = 0;
+    function celebrate() {
+      var now = Date.now();
+      if (now - partyAt < 2500) return;   // un festejo cada 2,5 s
+      partyAt = now;
+      var f = F(), pos = f && f.minePos();
+      if (f) f.party(2500);
+      confetti(pos ? pos.x : innerWidth / 2, pos ? pos.y : innerHeight / 3, 90);
+      unlock("nombre");
+    }
+    function canWrite() {
+      var f = F(), a = document.activeElement;
+      if (!f || $(DIALOGS)) return false;
+      if (a && a !== document.body && a !== root && a.tagName !== "CANVAS") return false;
+      // se recalcula con la última posición del mouse: si scrolleaste, el edificio puede no estar más ahí
+      return root.classList.contains("is-showdesk") || (f.hoverNow ? f.hoverNow() : f.mineHover);
+    }
+    // en captura: corre antes que el Esc de Mostrar escritorio (que respeta defaultPrevented)
+    addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || e.repeat) return;
+      var k = e.key;
+      if (k === "/" || !(k.length === 1 || k === "Backspace" || k === "Enter" || k === "Escape")) return;
+      // sin haber empezado a escribir, Espacio, Enter y Backspace siguen siendo de la página (Espacio scrollea)
+      if (typed === null && (k === " " || k === "Enter" || k === "Backspace")) return;
+      if (!canWrite()) { if (typed !== null && k === "Escape") stop(true); return; }
+      if (k === "Escape") { if (typed === null) return; e.preventDefault(); stop(true); return; }
+      e.preventDefault();
+      start();
+      if (k === "Backspace") typed = typed.slice(0, -1);
+      else if (k === "Enter") { if (typed.trim()) celebrate(); return; }
+      else if (typed.length < 26) typed += k;
+      setName(typed);
+    }, true);
+    // si el mouse se va del edificio, el nombre queda; la sesión termina
+    document.addEventListener("pointermove", function () { if (typed !== null && !canWrite() && !$(DIALOGS)) stop(false); }, { passive: true });
+
+    // tocar o clickear el edificio abre un campo invisible (en celular, para que aparezca el teclado)
+    var inp = document.createElement("input");
+    inp.type = "text"; inp.className = "city-type"; inp.tabIndex = -1; inp.maxLength = 26;
+    inp.setAttribute("inputmode", "text"); inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "characters");
+    inp.setAttribute("enterkeyhint", "done"); inp.setAttribute("spellcheck", "false");
+    inp.setAttribute("aria-label", tt("Nombre para tu edificio", "Name for your building"));
+    inp.hidden = true;
+    document.body.appendChild(inp);
+    document.addEventListener("click", function (e) {
+      var f = F();
+      if (!f || $(DIALOGS) || (e.target.closest && e.target.closest("a, button, input, textarea, select, label, .win, .menubar, .dock, .say, .foot, .desk-copy, .desk-icons, .ab-in, .lull-in, .st-copy, .phone, .leaflet-container"))) return;
+      if (!f.mineAt(e.clientX, e.clientY)) return;
+      inp.style.left = Math.max(0, Math.min(innerWidth - 2, e.clientX)) + "px"; inp.style.top = Math.max(0, Math.min(innerHeight - 2, e.clientY)) + "px";
+      inp.value = typed || "";
+      if (typed === null) { typed = ""; }
+      f.setTyping(true, true);   // con el campo enfocado, el "_" queda fijo: indicador visible
+      inp.hidden = false;
+      inp.focus({ preventScroll: true });
+    });
+    inp.addEventListener("input", function () { typed = inp.value.slice(0, 26); setName(typed); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.repeat && e.key === "Enter") { e.preventDefault(); return; }
+      if (e.key === "Enter") { e.preventDefault(); if (inp.value.trim()) celebrate(); inp.blur(); }
+      else if (e.key === "Escape") { e.preventDefault(); inp.value = ""; stop(true); inp.blur(); }
+    });
+    inp.addEventListener("blur", function () { stop(false); inp.hidden = true; });
+
+    // estadísticas del tránsito (cada ~90 ms): imán de visitas y corte de calle
+    function hook() {
+      var f = F();
+      if (!f) { setTimeout(hook, 600); return; }
+      var prev = f.onStats;
+      f.onStats = function (st) {
+        if (typeof prev === "function") prev(st);
+        if (!st) return;
+        if (st.magnet && st.near >= 150) unlock("visitas");
+        if (st.held > 20) unlock("corte");
+      };
+    }
+    hook();
   }
 
   // ---------- Ayuda: buscador que filtra las preguntas ----------
@@ -1343,7 +1480,7 @@
     form.addEventListener("change", update);
     form.addEventListener("submit", function (e) { e.preventDefault(); send.click(); });
     // La barra del navegador del escritorio lleva lo que escribiste al WhatsApp
-    var hero = $("[data-hero-form]");
+    var hero = form.hasAttribute("data-builder") ? $("[data-hero-form]") : null;
     if (hero) hero.addEventListener("submit", function (e) {
       e.preventDefault();
       var v = hero.elements.idea.value.trim();
@@ -1353,6 +1490,23 @@
       $("#contacto").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
     });
     update();
+  }
+
+  // Sin la sección de contacto: Enter en la barra de la portada (con algo que no es una web) lleva al asistente
+  function initHeroIdea() {
+    var hero = $("[data-hero-form]");
+    if (!hero || $("[data-builder]")) return;
+    hero.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = (hero.elements.idea ? hero.elements.idea.value : "").trim();
+      if (!v || looksLikeUrl(v)) return; // vacío: nada; una web la maneja el escáner
+      heroIdea = v.replace(/[.\s]+$/, "").slice(0, 120);
+      var to = $("#propuesta");
+      if (!to) return;
+      to.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      var h = $("h2", to);
+      if (h) { if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    });
   }
 
   function initClock() {
@@ -1652,15 +1806,21 @@
       folder: '<svg><use href="#folder" /></svg>', o: '<svg><use href="#o" /></svg>', chat: '<svg><use href="#chat" /></svg>',
       search: '<svg><use href="#search" /></svg>', doc: '<svg><use href="#doc" /></svg>'
     };
-    function go(hash) { var el = $(hash); if (el) el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }
+    function go(hash) {
+      var el = $(hash);
+      if (!el) return;
+      el.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+      if (!el.hasAttribute("tabindex") && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute("tabindex", "-1");
+      el.focus({ preventScroll: true });
+    }
     var BASE = [
       { t: tt("Nosotros", "About us"), d: tt("Quiénes somos", "Who we are"), k: "nosotros agencia equipo quienes about agency team who us", i: I.doc, run: function () { go("#nosotros"); } },
       { t: tt("Cómo trabajamos", "How we work"), d: tt("El proceso, de tu idea a estar online", "The process, from your idea to launch"), k: "proceso pasos tablero idea brief trabajo process steps board brief work how", i: I.folder, run: function () { go("#como"); } },
+      { t: tt("Servicios", "Services"), d: tt("Webs, sistemas, automatización, IA y anuncios", "Websites, systems, automation, AI and ads"), k: "servicios webs sistemas apps automatizacion ia anuncios services websites systems apps automation ai ads", i: I.folder, run: function () { go("#servicios"); } },
       { t: tt("Tu competencia", "Your competition"), d: tt("Mapa con los negocios reales que tenés cerca", "Map of the real businesses near you"), k: "competencia mapa rivales negocios cerca zona competition map rivals businesses near area", i: I.o, run: function () { go("#competencia"); } },
       { t: tt("Tu propuesta", "Your proposal"), d: tt("Armá tu propuesta según tu presupuesto", "Build a proposal for your budget"), k: "propuesta presupuesto precio costo cuanto sale cotizar plan proposal budget price cost quote plan", i: I.o, run: function () { go("#propuesta"); } },
-      { t: tt("Servicios", "Services"), d: tt("Webs, sistemas, automatización, IA y anuncios", "Websites, systems, automation, AI and ads"), k: "servicios webs sistemas apps automatizacion ia anuncios services websites systems apps automation ai ads", i: I.folder, run: function () { go("#servicios"); } },
       { t: tt("Preguntas frecuentes", "FAQ"), d: tt("El asistente responde tus dudas", "The assistant answers your questions"), k: "preguntas ayuda faq dudas asistente questions help faq assistant", i: I.chat, run: function () { go("#preguntas"); } },
-      { t: tt("Contacto", "Contact"), d: tt("WhatsApp y mail", "WhatsApp and email"), k: "contacto whatsapp mail email telefono escribir contact whatsapp email phone write", i: I.chat, run: function () { go("#contacto"); } },
+      { t: tt("Contacto", "Contact"), d: tt("Escribinos por WhatsApp", "Message us on WhatsApp"), k: "contacto whatsapp mail email telefono escribir contact whatsapp email phone write", i: I.chat, run: function () { go("#contacto"); } },
       { t: tt("Escribinos por WhatsApp", "Message us on WhatsApp"), d: tt("Te respondemos en el día", "We reply the same day"), k: "whatsapp hablar escribir contacto mensaje whatsapp talk write contact message", i: I.chat, run: ACTS.wa },
       { t: tt("Cambiar fondo de pantalla", "Change wallpaper"), d: tt("Bronce, sepia, oliva, atardecer o noche", "Bronze, sepia, olive, sunset or night"), k: "fondo pantalla wallpaper color tema wallpaper background color theme", i: "◐", run: nextTone },
       { t: tt("Mostrar escritorio", "Show desktop"), d: tt("Corre las ventanas y deja ver la ciudad entera", "Moves the windows aside to reveal the whole city"), k: "mostrar escritorio ciudad fondo ver ventanas esconder show desktop city background hide windows", i: "▭", run: function () { showDesk(!deskShown); } },
@@ -1820,9 +1980,11 @@
     safe(initPhone, "phone");
     safe(initBot, "bot");
     safe(initParty, "party");
+    safe(initCityPlay, "cityPlay");
     safe(initWizard, "wizard");
     safe(initFaq, "faq");
     safe(initBuilder, "builder");
+    safe(initHeroIdea, "heroIdea");
     safe(initClock, "clock");
     safe(initYear, "year");
     safe(initCredit, "credit");

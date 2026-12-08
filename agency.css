@@ -1328,7 +1328,7 @@ em { font-weight: 200; }
    ===================================================================== */
 /* Pausas: solo la ciudad y una línea de la historia. La marca del medio lleva el ancla data-fondo-p
    (agency-fondo.js mide cuando su borde de arriba pasa por la mitad de la pantalla: la escena cae con la pausa centrada). */
-.lull { position: relative; display: grid; align-items: center; min-height: 78vh; padding: 0 var(--gutter); pointer-events: none; }
+.lull { position: relative; display: grid; align-items: center; min-height: 55vh; padding: 0 var(--gutter); pointer-events: none; }
 .lull-mark { position: absolute; left: 0; right: 0; top: 50%; height: 0; }
 .lull-in { position: relative; width: fit-content; max-width: min(560px, 42vw); margin: 0 0 0 clamp(0px, 3vw, 64px); padding-left: 22px; pointer-events: auto;
   color: var(--white); font: 800 clamp(28px, 3.4vw, 52px)/1.05 var(--display); letter-spacing: -.035em; text-wrap: balance;
@@ -1337,7 +1337,7 @@ em { font-weight: 200; }
 .lull-in::before { content: ""; position: absolute; left: 0; top: .12em; bottom: .12em; width: 3px; border-radius: 2px; background: var(--a-mid); }
 @media (max-width: 760px) {
   /* celular: tu edificio sube a la mitad de arriba (agency-fondo.js), así que la línea va abajo */
-  .lull { min-height: 62vh; align-items: end; padding-bottom: 9vh; }
+  .lull { min-height: 45vh; align-items: end; padding-bottom: 7vh; }
   .lull-in { max-width: none; margin: 0; font-size: clamp(26px, 8vw, 34px); }
 }
 
@@ -1854,3 +1854,18 @@ html.is-showdesk .trayecto { opacity: .5; }
 @media (min-width: 901px) and (max-width: 1180px) { .mb-drop-nav { display: block; } }
 /* la botonera pegada del asistente no tapa la opción enfocada */
 .wiz-step .opt, .wiz-amount { scroll-margin-bottom: calc(var(--dock-space, 0px) + 90px); }
+
+/* ---------- Recorte (página más corta): Nosotros + Cómo trabajamos en un panel ---------- */
+.board-head .ab-title { max-width: 18ch; margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.02; text-shadow: none; }
+.board-head .ab-lead { max-width: 60ch; margin: 0; font-size: clamp(15px, 1.2vw, 18px); text-shadow: none; }
+.board-head .board-hint { font-size: 14px; }
+
+/* ---------- Juego con la ciudad (agency-fondo.js pone las clases): mira sobre la ciudad, texto sobre tu edificio ---------- */
+/* la mira es un estado fijo (fondo vivo): cambiar cursor en body al cruzar UI/ciudad recalculaba el estilo de toda la página */
+html.fondo-live body { cursor: crosshair; }
+html.fondo-live.fondo-mine body { cursor: text; }
+:where(.win, .menubar, .dock, .desk-icons, .desk-copy, .ab-in, .say, .lull-in, .st-copy, .phone, .foot, .spot, .ctx, .ql, .about, .trophies, .toast, .notif, .ba-credit, .leaflet-container, button, input, textarea, select, label) { cursor: auto; }
+/* campo invisible para el teclado del celular al tocar tu edificio */
+.city-type { position: fixed; z-index: -1; width: 2px; height: 2px; padding: 0; border: 0; opacity: 0; font-size: 16px; pointer-events: none; }
+/* "Cómo trabajamos": encabezado chico del tablero (ancla #como) */
+.board-sub { margin: 6px 0 0; padding: 0 28px; color: var(--bronce-cl); font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }

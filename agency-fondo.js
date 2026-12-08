@@ -65,7 +65,7 @@
     // textos que calman los glifos de atrás (hasta 3 rectángulos, los más grandes a la vista)
     quiet: "[data-ba-quiet], .desk-copy, .ab-in, .say",   // el pie (.foot) no: tiene fondo propio y apagarlo oscurecía todo el final
     // interfaz: sobre esto la lupa descansa y el clic no hace onda
-    ui: ".win, .menubar, .dock, .desk-icons, .desk-copy, .ab-in, .say, .foot, .spot, .ctx, .ql, .about, .trophies, .toast, .notif, .ba-credit, a, button, input, textarea, select, label, .leaflet-container",
+    ui: ".win, .menubar, .dock, .desk-icons, .desk-copy, .ab-in, .say, .lull-in, .st-copy, .phone, .foot, .spot, .ctx, .ql, .about, .trophies, .toast, .notif, .ba-credit, a, button, input, textarea, select, label, .leaflet-container",
     // ventanas que frenan el tránsito mientras se arrastran (y 1,6 s después)
     blockers: ".desk .win.is-dragged, main .win.is-held",
     anchors: "[data-fondo-p]",
@@ -105,6 +105,14 @@
       return v;
     },
     stats() { return lastStats; },
+    // juego (lo usa agency.js): ¿el punto CSS está sobre tu edificio? · "_" al lado del rótulo · dónde está el rótulo
+    mineAt(x, y) { return impl.mineAt ? impl.mineAt(x, y) : false; },
+    get mineHover() { return !!impl.hover && impl.hover(); },
+    // ¿el edificio está AHORA bajo el último punto conocido del mouse? (recalcula; no confía en el hover guardado)
+    hoverNow() { return !!impl.hoverNow && impl.hoverNow(); },
+    setTyping(v, fixed) { if (impl.setTyping) impl.setTyping(v, fixed); },
+    minePos() { return impl.minePos ? impl.minePos() : null; },
+    obeliskPos() { return impl.obeliskPos ? impl.obeliskPos() : null; },
     obstacles: null,
     boost: 0,
     onStats: null,
@@ -850,8 +858,8 @@
       });
     }
 
-    let T = 0, stopped = 0, vmean = 0;
-    const stats = { get cars() { return N; }, get stopped() { return stopped; }, get vmean() { return vmean; }, get near() { return nearNow; }, sigs: NS, active: N };
+    let T = 0, stopped = 0, vmean = 0, held = 0;
+    const stats = { get cars() { return N; }, get stopped() { return stopped; }, get vmean() { return vmean; }, get near() { return nearNow; }, get held() { return held; }, sigs: NS, active: N };
 
     function step(dt, block, active) {
       T += dt;
@@ -859,7 +867,7 @@
       for (let k = 0; k < NS; k++) sigState[k] = light(k, 0, T);
       for (let i = 0; i < N; i++) key[i] = (cw[i] * 8 + lane[i]) * 1e5 + s[i];
       order.sort((a, b) => key[a] - key[b]);
-      let st = 0, vs = 0;
+      let st = 0, vs = 0, hz = 0;
       for (let k = 0; k < N; k++) {
         const i = order[k];
         if (i >= active) { age[i] = 0; continue; }
@@ -874,7 +882,7 @@
           break;
         }
         haz[i] = 0;
-        if (block && block(i)) { gap = Math.min(gap, 1.0); haz[i] = 1; }
+        if (block && block(i)) { gap = Math.min(gap, 1.0); haz[i] = 1; hz++; }
         const vSafe = Math.sqrt(Math.max(0, 2 * 4.2 * (gap - 1.0)));
         const vDes = Math.min(v0[i], vSafe);
         const dv = vDes - v[i];
@@ -894,7 +902,7 @@
         if (v[i] < 0.6) st++;
         vs += v[i];
       }
-      stopped = st; vmean = vs / Math.max(1, active);
+      stopped = st; vmean = vs / Math.max(1, active); held = hz;
       // reaparecen cerca del destino, hasta un tope (para que no se arme un tapón)
       if (bias > 0.01 && nearCw.length && nearNow < 140 + 260 * bias) {
         respawnAcc += bias * active * dt * 0.02;
@@ -988,6 +996,7 @@
   const ATLAS = RAMP + "|/-\\_" + "><^v" + "~=" + "o•" + "{}[]();=*/+01<>!?#&$" + "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789ÁÉÍÓÚÑÜ.,-:'°mh=+/()·";
   const LABEL0 = 46;
   const labelIdx = new Map(); for (let i = LABEL0; i < ATLAS.length; i++) if (!labelIdx.has(ATLAS[i])) labelIdx.set(ATLAS[i], i);
+  const UNDER = ATLAS.indexOf("_");   // el "_" del rótulo editable (no es un carácter válido para el nombre)
   let atlasTex = null;   // se crea en el arranque
   let atlasCanvas = null;
   function buildAtlas(cw, ch) {
@@ -1167,10 +1176,104 @@
   root.addEventListener("mouseleave", () => { mouse.t = -1e9; });
   let click = { x: 0, y: 0, t: -10 };
   addEventListener("pointerdown", (e) => {
-    if (isStill() || !e.target || !e.target.closest || e.target.closest(CFG.ui)) return;
+    if (!e.target || !e.target.closest || e.target.closest(CFG.ui)) return;
+    playDown(e);
+    if (isStill()) return;
     click = { x: e.clientX, y: e.clientY, t: performance.now() / 1000 };
     if (e.pointerType === "touch") { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); }
   }, { passive: true });
+
+  // ---------- juego con la ciudad (todo decorativo; la interfaz siempre gana: CFG.ui) ----------
+  // G · el Obelisco: 5 toques seguidos (menos de 1,5 s entre uno y otro) → evento "norvale:obelisco"
+  // A · imán de visitas: mantener apretado sobre la ciudad lleva el tránsito a ese punto (re-apunta cada 300 ms)
+  // C · tu edificio: hover (cada ~90 ms) para que agency.js sepa si se puede escribir el rótulo; "_" mientras tanto
+  const pa = { x: 0, y: 0, ok: false, w: 1 }, pb = { x: 0, y: 0, ok: false, w: 1 }, pc = { x: 0, y: 0, ok: false, w: 1 };
+  let obN = 0, obT = 0, hold = null, magnet = false, aimT = 0, mineHover = false, typing = false, caretFixed = false, hoverT = 0, lastMineA = 0;
+  let ptrX = -1, ptrY = -1, liveCls = false;   // último punto conocido del mouse (no táctil)
+  function mineLabelText() { return owner || (EN ? "YOUR SITE" : "TU WEB"); }
+  function mineAt(x, y) {
+    if (!ready || failed || !VP || !city || !city.mine || lastMineA < 0.3) return false;
+    const mb = city.mine;
+    if (!proj(mb.cx, mb.h + 5, -mb.cy, pa).ok || !proj(mb.cx, 0, -mb.cy, pb).ok) return false;
+    const wTxt = (mineLabelText().length + 3) * R.cpx / R.dpr;
+    // caja = rótulo + el edificio entero (todas las esquinas proyectadas, arriba y abajo): de cerca el edificio es ancho
+    let x0 = Math.min(pa.x, pb.x) - 30, x1 = Math.max(pa.x + 8 + wTxt, pb.x + 30), y0 = pa.y - 18, y1 = Math.max(pb.y, pa.y + 18);
+    const P = mb.pts || [];
+    for (let i = 0; i + 1 < P.length; i += 2) {
+      for (const hh of [0, mb.h]) {
+        if (!proj(P[i], hh, -P[i + 1], pc).ok) continue;
+        if (pc.x < x0) x0 = pc.x; if (pc.x > x1) x1 = pc.x; if (pc.y < y0) y0 = pc.y; if (pc.y > y1) y1 = pc.y;
+      }
+    }
+    return x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  }
+  function obeliskAt(x, y) {
+    if (!ready || failed || !VP) return false;
+    const g = groundAt(x, y);
+    if (g && Math.hypot(g[0], g[1]) < 8) return true;
+    if (!proj(0, 0, 0, pa).ok || !proj(0, 67.5, 0, pb).ok) return false;
+    const dx = pb.x - pa.x, dy = pb.y - pa.y, L2 = dx * dx + dy * dy || 1;
+    const t = Math.max(0, Math.min(1, ((x - pa.x) * dx + (y - pa.y) * dy) / L2));
+    return Math.hypot(pa.x + dx * t - x, pa.y + dy * t - y) < 12;
+  }
+  function aimMagnet() {
+    if (!hold || !traffic) return;
+    const g = groundAt(hold.x, hold.y);
+    if (g) traffic.setTarget(g[0], -g[1]);
+    aimT = performance.now();
+  }
+  function playDown(e) {
+    if (e.button > 0 || !ready || failed) return;
+    const now = performance.now();
+    if (obeliskAt(e.clientX, e.clientY)) {
+      obN = now - obT < 1500 ? obN + 1 : 1; obT = now;
+      if (obN >= 5) { obN = 0; proj(0, 40, 0, pa); document.dispatchEvent(new CustomEvent("norvale:obelisco", { detail: { x: pa.ok ? pa.x : e.clientX, y: pa.ok ? pa.y : e.clientY } })); }
+      return;
+    }
+    // sin tránsito (reduced-motion o pausa) el imán no hace nada
+    if (isStill() || !traffic) return;
+    playUp();
+    hold = { id: e.pointerId, x: e.clientX, y: e.clientY, timer: setTimeout(() => { if (!hold) return; magnet = true; aimMagnet(); requestFrame(); }, 220) };
+  }
+  function playUp() {
+    if (hold) clearTimeout(hold.timer);
+    hold = null;
+    if (magnet) { magnet = false; if (traffic) traffic.setTarget(MX, -MZ); }
+  }
+  addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (hold && e.pointerId === hold.id) { hold.x = e.clientX; hold.y = e.clientY; if (magnet && now - aimT >= 300) aimMagnet(); }
+    if (e.pointerType === "touch") return;
+    ptrX = e.clientX; ptrY = e.clientY;
+    if (now - hoverT < 90) return;
+    hoverT = now;
+    const ui = !!(e.target && e.target.closest && e.target.closest(CFG.ui));
+    const h = !ui && !overlayOpen() && mineAt(e.clientX, e.clientY);
+    if (h !== mineHover) { mineHover = h; root.classList.toggle("fondo-mine", h); requestFrame(); }
+    const live = ready && !failed && !isStill();
+    if (live !== liveCls) { liveCls = live; root.classList.toggle("fondo-live", live); }
+  }, { passive: true });
+  addEventListener("pointerup", playUp, { passive: true });
+  addEventListener("pointercancel", playUp, { passive: true });
+  addEventListener("blur", playUp);
+  function dropHover() { if (mineHover) { mineHover = false; requestFrame(); } root.classList.remove("fondo-mine"); }
+  root.addEventListener("mouseleave", () => { ptrX = ptrY = -1; dropHover(); });
+  // al scrollear o cambiar el tamaño, el edificio se mueve bajo el mouse quieto: el hover guardado ya no vale
+  addEventListener("scroll", dropHover, { passive: true });
+  addEventListener("resize", dropHover, { passive: true });
+  impl.hoverNow = () => {
+    if (ptrX < 0 || overlayOpen()) return false;
+    const el = document.elementFromPoint(ptrX, ptrY);
+    if (el && el.closest && el.closest(CFG.ui)) return false;
+    const h = mineAt(ptrX, ptrY);
+    if (h !== mineHover) { mineHover = h; root.classList.toggle("fondo-mine", h); requestFrame(); }
+    return h;
+  };
+  impl.mineAt = mineAt;
+  impl.hover = () => mineHover;
+  impl.setTyping = (v, fixed) => { typing = !!v; caretFixed = !!v && !!fixed; requestFrame(); };
+  impl.obeliskPos = () => (VP && proj(0, 30, 0, pa).ok ? { x: pa.x, y: pa.y } : null);
+  impl.minePos = () => { const mb = city && city.mine; return mb && VP && proj(mb.cx, mb.h + 5, -mb.cy, pa).ok ? { x: pa.x + 8, y: pa.y } : null; };
 
   let D, city, grd, traffic, carVao, carBuf, sigVao, sigBuf, sigStateBuf;
   let lupa = { x: 0, y: 0, r: 0, a: 0 };
@@ -1250,12 +1353,15 @@
       if (r < 1 || r >= rows - 1 || c < 1 || c + text.length + 2 >= cols) return false;
       for (let k = -1; k <= text.length + 1; k++) if (labBuf[r * cols + c + k] || labBuf[(r + 1) * cols + c + k] || labBuf[(r - 1) * cols + c + k]) return false;
       if (anchorMark) labBuf[r * cols + c - 1] = labelIdx.get("+") + hi;
-      for (let k = 0; k < n; k++) { const g = labelIdx.get(text[k]); if (g) labBuf[r * cols + c + k] = g + hi; }
+      for (let k = 0; k < n; k++) { const g = labelIdx.get(text[k]) || (text[k] === "_" ? UNDER : 0); if (g) labBuf[r * cols + c + k] = g + hi; }
       return true;
     };
     // tu edificio primero (con el nombre de tu web si lo pasaste), después el Obelisco, cotas y calles
     const mb = city.mine;
-    if (mineA > 0.01 && mb && proj(mb.cx, mb.h + 5, -mb.cy, tp).ok) put(tp.x + 8, tp.y, owner || (EN ? "YOUR SITE" : "TU WEB"), true, mineA, 128);
+    lastMineA = mineA;
+    // mientras se puede escribir el nombre: un "_" que titila (fijo con reduced-motion o en pausa)
+    const caret = (mineHover || typing) && (isStill() || caretFixed || Math.floor(t * 2.2) % 2 === 0) ? "_" : "";
+    if (mineA > 0.01 && mb && proj(mb.cx, mb.h + 5, -mb.cy, tp).ok) put(tp.x + 8, tp.y, mineLabelText() + caret, true, mineA, 128);
     if (alpha <= 0.01) return;
     if (proj(0, 70, 0, tp).ok) put(tp.x + 10, tp.y, EN ? "OBELISK h=67.5m" : "OBELISCO h=67,5m", true);
     let nC = 0;
@@ -1386,7 +1492,7 @@
     // mientras se desarma, las demás torres bajan un poco: manda tu edificio
     const othersK = 1 - 0.5 * sstep(0.38, 0.46, p) * (1 - sstep(0.56, 0.64, p));
     const mineLk = Math.max(mL[0], mL[1], mL[2]);
-    traffic.bias = sstep(0.8, 0.94, p);
+    traffic.bias = magnet ? 1 : sstep(0.8, 0.94, p);
     const hour = hourNow(now);
     let nightLit = hour >= 19 || hour < 1 ? 0.46 : hour < 6 ? 0.26 : hour < 8 ? 0.2 : hour < 17 ? 0.17 : 0.32;
     nightLit = Math.max(nightLit, T[26]); nightLit += (0.46 - nightLit) * T[27];
@@ -1423,7 +1529,8 @@
     lupa.r += (rT - lupa.r) * (still ? 1 : 1 - Math.exp(-dtR * 6));
     // en la portada descansa sobre el Obelisco; después, quieta, se guarda para no tapar a tu edificio
     const showLupa = SHOT ? 0 : idle || mouse.t < 0 || mouse.ui ? 1 - sstep(0.06, 0.14, p) : 1.0;
-    lupa.a += (showLupa * (1 - 0.6 * wire) - lupa.a) * (still || SHOT ? 1 : 1 - Math.exp(-dtR * 4));
+    // escribiendo el nombre de tu edificio, la lupa se corre: no tapa el rótulo
+    lupa.a += (showLupa * (mineHover || typing ? 0 : 1) * (1 - 0.6 * wire) - lupa.a) * (still || SHOT ? 1 : 1 - Math.exp(-dtR * 4));
 
     // tránsito
     const blocks = blockRects(now);
@@ -1574,7 +1681,7 @@
       termT = now;
       const st = traffic.stats;
       lastStats = { cars: st.cars, active: st.active, stopped: st.stopped, vmean: st.vmean, sigs: st.sigs, near: st.near,
-        calzadas: D.cws.length, timeScale, blocked: blocks.length > 0, p, tone: toneName, owner };
+        calzadas: D.cws.length, timeScale, blocked: blocks.length > 0, held: st.held, magnet, p, tone: toneName, owner };
       if (typeof api.onStats === "function") { try { api.onStats(lastStats); } catch (e) { console.warn("norvaleFondo.onStats", e); } }
     }
 
