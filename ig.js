@@ -53,64 +53,77 @@
     track(a.getAttribute("data-track"), { lugar: a.getAttribute("data-ig") || a.getAttribute("data-lugar") || "" });
   });
 
-  /* ---------- b. Series ---------- */
+  /* ---------- 1. Arriba: foto pegada del último reel y día de estreno ---------- */
+  (function () {
+    var a = $("[data-ultimo]");
+    if (a) {
+      a.href = utm(reel(D.ultimoReel, "Último reel (foto de arriba)"), "hero_ultimo_reel");
+      var tapa = $("[data-ultimo-tapa]");
+      var titulo = D.ultimoReelTitulo || "el último capítulo";
+      tapa.innerHTML = D.ultimoReelPortada
+        ? '<img src="' + esc(D.ultimoReelPortada) + '" alt="" decoding="async" width="720" height="900" />'
+        : '<span class="ph-media ph-diseno"><span class="ph-rec">REC</span><b><small>' + esc(D.ultimoReelSerie || "Último reel") + "</small>" + esc(titulo.replace(/^ep\.\s*\d+\s*·\s*/i, "")) + "</b></span>";
+      $("[data-ultimo-titulo]").textContent = titulo;
+    }
+    var dia = $("[data-dia]");
+    if (dia && D.nuevoCapitulo) { dia.textContent = D.nuevoCapitulo; dia.hidden = false; }
+  })();
+
+  /* ---------- 6. Series: una tarjeta por serie + "Datos reales" con los tips ---------- */
   (function () {
     var box = $("[data-series]");
     if (!box) return;
+    var flecha = '<svg aria-hidden="true"><use href="#i-sale" /></svg>';
     var html = "";
     Object.keys(D.series).forEach(function (id) {
       var s = D.series[id];
       var eps = D.episodios.filter(function (e) { return e.serie === id; }).sort(function (a, b) { return a.ep - b.ep; });
       if (!eps.length) return;
-      html += '<div class="row"><div class="row-head"><h3>' + esc(s.titulo) + "</h3><span>" + eps.length + (eps.length === 1 ? " episodio" : " episodios") + "</span></div>" +
-        '<p class="row-sub">' + esc(s.bajada) + '</p><div class="rail" role="list">';
+      html += '<article class="serie reveal">' +
+        (s.foto ? '<span class="serie-foto wipe" data-parallax><img src="' + esc(s.foto) + '" alt="' + esc(s.alt || "") + '" loading="lazy" decoding="async" width="560" height="420" /></span>' : "") +
+        '<p class="label">Serie · ' + eps.length + (eps.length === 1 ? " episodio" : " episodios") + "</p>" +
+        "<h3>" + esc(s.titulo) + "</h3><p>" + esc(s.bajada) + '</p><div class="eps">';
       eps.forEach(function (e) {
         var url = reel(e.url, s.titulo + " · Ep. " + e.ep);
-        var tapa = e.portada
-          ? '<img src="' + esc(e.portada) + '" alt="" loading="lazy" decoding="async" width="360" height="640" />'
-          : id === "expectativa"
-            ? '<span class="fb fb-expectativa"><span class="fb-half"><small>Expectativa</small><b aria-hidden="true">✨</b></span><span class="fb-half"><small>Realidad</small><b aria-hidden="true">🫠</b></span></span>'
-            : '<span class="fb fb-doc"><i class="fb-rec">REC</i><b>' + (e.ep < 10 ? "0" : "") + e.ep + "</b></span>";
-        html += '<a class="ep" role="listitem" href="' + esc(utm(url, "serie_" + id + "_ep" + e.ep)) + '" target="_blank" rel="noopener" data-serie="' + esc(id) + '" data-ep="' + e.ep + '">' +
-          '<span class="ep-cover">' + tapa + '<span class="ep-badge">Ep. ' + e.ep + '</span><span class="ep-play"><svg aria-hidden="true"><use href="#i-play" /></svg></span></span>' +
-          '<span class="ep-title">' + esc(e.titulo) + '<span class="sr">, ' + esc(s.titulo) + ", episodio " + e.ep + ". Ver en Instagram</span></span></a>";
+        html += '<a href="' + esc(utm(url, "serie_" + id + "_ep" + e.ep)) + '" target="_blank" rel="noopener" data-serie="' + esc(id) + '" data-ep="' + e.ep + '">' +
+          "<span>Ep. " + e.ep + "</span>" + '<b>' + esc(e.titulo) + "</b>" + flecha +
+          '<i class="sr">. Ver en Instagram</i></a>';
       });
-      html += "</div></div>";
+      html += "</div></article>";
     });
+    if (D.tips && D.tips.length) {
+      html += '<article class="serie reveal"><span class="serie-foto wipe" data-parallax><img src="assets/photos/glaciar-1100.webp" alt="Frente del glaciar Perito Moreno" loading="lazy" decoding="async" width="560" height="420" /></span>' +
+        '<p class="label">Lo que el folleto no te dice</p><h3>Datos reales</h3><div>';
+      D.tips.slice(0, 3).forEach(function (t) {
+        html += '<p class="dato"><b>' + esc(t.lugar) + "</b>" + esc(t.texto) + "</p>";
+      });
+      html += "</div></article>";
+    }
     box.innerHTML = html;
     box.addEventListener("click", function (ev) {
-      var a = ev.target.closest(".ep");
+      var a = ev.target.closest("[data-ep]");
       if (a) track("reel_click", { serie: a.getAttribute("data-serie"), ep: a.getAttribute("data-ep") });
     });
   })();
 
-  /* ---------- d. Destinos ---------- */
+  /* ---------- 4. Votación: lista de destinos ---------- */
   (function () {
     var box = $("[data-destinos]");
     if (!box) return;
     var url = utm(reel(D.ultimoReel, "Último reel (votación de destinos)"), "votar_destino");
     box.innerHTML = D.destinos.slice(0, 4).map(function (d) {
       var libre = !d.foto;
-      return '<a class="dest-card" href="' + esc(url) + '" target="_blank" rel="noopener" data-destino="' + esc(d.nombre) + '">' +
-        (libre ? '<span class="dest-pic dest-pic-free" aria-hidden="true">?</span>' : '<img class="dest-pic" src="' + esc(d.foto) + '" alt="' + esc(d.alt || "") + '" loading="lazy" decoding="async" width="168" height="168" />') +
-        '<span class="dest-txt"><span class="dest-name">' + esc(d.nombre) + '</span><span class="dest-zone">' + esc(d.zona) + "</span>" +
-        '<span class="dest-cta"><svg aria-hidden="true"><use href="#i-chat" /></svg>Comentá ' + (libre ? esc(d.comentario) : "«" + esc(d.comentario) + "»") + "</span></span></a>";
+      var pill = '<span class="pill">' + (d.comentario ? "Comentá " + esc(d.comentario) : "Escribilo") + "</span>";
+      return '<li><a class="lugar reveal" href="' + esc(url) + '" target="_blank" rel="noopener" data-destino="' + esc(d.nombre) + '">' +
+        (libre ? '<span class="lugar-foto lugar-libre" aria-hidden="true">?</span>' : '<span class="lugar-foto wipe"><img src="' + esc(d.foto) + '" alt="' + esc(d.alt || "") + '" loading="lazy" decoding="async" width="256" height="192" /></span>') +
+        '<span class="lugar-txt"><span class="lugar-nom">' + esc(d.nombre) + '</span><span class="lugar-zona">' + esc(d.zona) + "</span>" + pill + "</span>" +
+        '<span class="lugar-acc">' + pill + '<span class="ir"><svg aria-hidden="true"><use href="#i-sale" /></svg></span></span>' +
+        '<span class="sr">. Abre el último reel en Instagram</span></a></li>';
     }).join("");
     box.addEventListener("click", function (ev) {
-      var a = ev.target.closest(".dest-card");
+      var a = ev.target.closest(".lugar");
       if (a) track("destino_click", { destino: a.getAttribute("data-destino") });
     });
-  })();
-
-  /* ---------- e. Tips ---------- */
-  (function () {
-    var box = $("[data-tips]");
-    if (!box) return;
-    box.innerHTML = D.tips.map(function (t, i) {
-      var url = utm(reel(t.url, "Tip: " + t.lugar), "tip_" + (i + 1));
-      return '<a class="tip" href="' + esc(url) + '" target="_blank" rel="noopener"><span class="tip-ico" aria-hidden="true">' + esc(t.icono) + "</span>" +
-        '<span class="tip-place">' + esc(t.lugar) + '</span><span class="tip-text">' + esc(t.texto) + '</span><span class="tip-more">Verlo en el reel →</span></a>';
-    }).join("");
   })();
 
   if (faltan.length) console.warn("[ig] Faltan URLs de reels (por ahora llevan al perfil):\n- " + faltan.join("\n- "));
@@ -161,13 +174,17 @@
 
   var quiz = $("[data-quiz]");
   if (quiz) {
-    var steps = { start: $('[data-step="start"]', quiz), q: $('[data-step="q"]', quiz), res: $('[data-step="res"]', quiz) };
+    // Arranca directo en la pregunta 1 (sin pantalla de inicio): tocar una opción ya es participar.
+    var steps = { q: $('[data-step="q"]', quiz), res: $('[data-step="res"]', quiz) };
     var resp = [], idx = 0, actual = null, archivo = null, blobUrl = null;
 
     var show = function (k) { Object.keys(steps).forEach(function (s) { steps[s].hidden = s !== k; }); };
-    var pintar = function () {
+    var pintar = function (sinFoco) {
       var p = PREG[idx];
-      $("[data-bar]", quiz).style.width = (idx / PREG.length * 100) + "%";
+      // Barra en segmentos como en travel: el actual se llena a la mitad, los respondidos enteros
+      var bar = $("[data-bar]", quiz);
+      if (bar.children.length !== PREG.length) bar.innerHTML = PREG.map(function () { return "<li></li>"; }).join("");
+      Array.prototype.forEach.call(bar.children, function (li, i) { li.classList.toggle("is-done", i < idx); li.classList.toggle("is-on", i === idx); });
       $("[data-count]", quiz).textContent = "Pregunta " + (idx + 1) + " de " + PREG.length;
       var h = $("[data-question]", quiz);
       h.textContent = p.q;
@@ -175,7 +192,8 @@
         return '<button type="button" class="opt' + (resp[idx] === o[0] ? " is-on" : "") + '" data-v="' + o[0] + '">' + esc(o[1]) + "</button>";
       }).join("");
       $("[data-back]", quiz).style.visibility = idx ? "visible" : "hidden";
-      steps.q.style.animation = "none"; void steps.q.offsetWidth; steps.q.style.animation = "";
+      if (sinFoco === true) return;
+      h.style.animation = "none"; void h.offsetWidth; h.style.animation = "";
       h.focus({ preventScroll: true });
     };
     var calcular = function () {
@@ -187,7 +205,7 @@
     var terminar = function () {
       var k = calcular();
       actual = Object.assign({ id: k }, RES[k]);
-      $("[data-res-name]", quiz).textContent = actual.emoji + " " + actual.nombre;
+      $("[data-res-name]", quiz).textContent = actual.nombre; // el emoji va solo en la imagen
       $("[data-res-desc]", quiz).textContent = actual.desc;
       $("[data-res-hint]", quiz).hidden = !enInstagram;
       $("[data-download]", quiz).hidden = enInstagram; // en Instagram no se puede descargar: queda el aviso
@@ -208,7 +226,7 @@
       }).catch(function (e) { console.warn("[ig] no se pudo generar la imagen", e); });
     };
 
-    $("[data-start]", quiz).addEventListener("click", function () { resp = []; idx = 0; show("q"); pintar(); });
+    show("q"); pintar(true);
     $("[data-opts]", quiz).addEventListener("click", function (ev) {
       var b = ev.target.closest(".opt");
       if (!b || quiz.dataset.busy) return;
@@ -391,7 +409,7 @@
 
   /* ---------- Botón flotante "Seguinos" ---------- */
   (function () {
-    var dock = $("[data-dock]"), heroBtn = $(".top .btn-main"), pie = $(".foot"), lista = $("#lista"), test = $("[data-quiz]");
+    var dock = $("[data-dock]"), heroBtn = $(".btn-seguir"), pie = $(".pie"), lista = $("#lista"), test = $("[data-quiz]");
     if (!dock || !heroBtn || !("IntersectionObserver" in window)) return;
     var arriba = true, abajo = false, bajando = false, lastY = scrollY, tic = false;
     var upd = function () { dock.classList.toggle("is-on", !arriba && !abajo && !bajando); };

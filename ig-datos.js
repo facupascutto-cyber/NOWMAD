@@ -18,6 +18,15 @@ window.NORVALE_IG = {
 
   // El reel más nuevo: ahí se vota "¿Qué destino comparamos?" comentando.
   ultimoReel: "PEGAR_URL_DEL_REEL",
+  // Lo que se ve en la foto pegada de arriba (la del último reel).
+  ultimoReelTitulo: "ep. 1 · el argentino en Ezeiza",
+  ultimoReelSerie: "Documental del viajero",
+  // Portada del último reel (vertical u horizontal, se recorta 4:5). Vacío = tapa de diseño con el título.
+  ultimoReelPortada: "assets/ig/portada-ultimo-reel.jpg",
+
+  // Texto a mano al lado del botón de votar, por ejemplo "nuevo capítulo cada jueves".
+  // Vacío = no se muestra nada.
+  nuevoCapitulo: "",
 
   // Dirección pública de esta página (se usa en el mensaje de WhatsApp y en Open Graph).
   sitio: "https://nowmadgroup.com/ig",
@@ -28,8 +37,8 @@ window.NORVALE_IG = {
   listaEspera: { endpoint: "" },
 
   series: {
-    documental: { titulo: "Documental del viajero", bajada: "El viajero argentino en su hábitat natural." },
-    expectativa: { titulo: "Expectativa vs. realidad", bajada: "Lo que esperábamos. Lo que nos encontramos." }
+    documental: { titulo: "Documental del viajero", bajada: "El viajero argentino en su hábitat natural.", foto: "assets/video/trekking-poster.webp", alt: "Viajeros caminando entre la niebla en la Patagonia" },
+    expectativa: { titulo: "Expectativa vs. realidad", bajada: "Lo que esperás. Lo que te encontrás.", foto: "assets/photos/iguazu-1100.webp", alt: "Garganta del Diablo, en las cataratas del Iguazú" }
   },
 
   // EJEMPLO: los títulos son de muestra. Reemplazalos por los de los reels reales.
@@ -44,12 +53,14 @@ window.NORVALE_IG = {
   // "¿Qué destino comparamos?": de 3 a 4. Todos llevan al último reel (ultimoReel).
   // "foto" vacía = tarjeta sin foto (sirve para el comodín).
   destinos: [
-    { nombre: "Ushuaia", zona: "Tierra del Fuego", comentario: "USHUAIA", foto: "assets/photos/beagle-1100.webp", alt: "Canal Beagle y las montañas de Ushuaia" },
-    { nombre: "Mendoza", zona: "Cordillera y bodegas", comentario: "MENDOZA", foto: "assets/photos/aconcagua-1100.webp", alt: "Cerro Aconcagua, en Mendoza" },
-    { nombre: "¿Otro?", zona: "Sorprendenos", comentario: "el destino que quieras", foto: "", alt: "" }
+    { nombre: "Ushuaia", zona: "Tierra del Fuego · El fin del mapa", comentario: "USHUAIA", foto: "assets/photos/beagle-1100.webp", alt: "Canal Beagle y las montañas de Ushuaia" },
+    { nombre: "Mendoza", zona: "Cuyo · Cordillera y bodegas", comentario: "MENDOZA", foto: "assets/photos/aconcagua-1100.webp", alt: "Cerro Aconcagua, en Mendoza" },
+    // Comodín: sin foto. "comentario" vacío = la pastilla dice "Escribilo".
+    { nombre: "Otro destino", zona: "Proponelo vos en los comentarios", comentario: "", foto: "", alt: "" }
   ],
 
-  // "Lo que el folleto no te dice": datos reales que salen de los reels.
+  // "Lo que el folleto no te dice": datos reales que salen de los reels (tarjeta "Datos reales", se muestran hasta 3).
+  // "icono" ya no se usa en la página nueva; se puede dejar.
   tips: [
     { lugar: "Glaciar Perito Moreno", icono: "🧊", texto: "Abrigo en capas y anteojos de sol. Sí, anteojos: el hielo refleja muchísimo la luz.", url: "PEGAR_URL_DEL_REEL" },
     { lugar: "Cataratas del Iguazú", icono: "🐾", texto: "Cuidá tu comida de los coatíes. Y no les des nada, aunque te pongan cara de pena: no se los alimenta.", url: "PEGAR_URL_DEL_REEL" },

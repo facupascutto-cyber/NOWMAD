@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <!-- Landing de transición para el link de la bio de Instagram (etapa "crecer en seguidores").
-       El sitio de ventas sigue intacto en travel.html; _redirects lo manda acá POR AHORA. -->
+  <!-- Landing de la bio de Instagram (etapa "crecer en seguidores").
+       Arriba: diario de viaje (papel, cinta, letras recortadas). Abajo: la forma de travel.html.
+       El sitio de ventas sigue intacto en travel.html; _redirects lo manda acá POR AHORA.
+       Textos que cambian seguido (reels, destinos, tips, día de estreno): ig-datos.js -->
   <title>Norvale Travel · Viajeros, no expertos</title>
-  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no ✈️ Reels de humor sobre el viajero argentino, el test de qué turista sos y lo que el folleto no te dice. Seguinos en @norvaletravel." />
+  <meta name="description" content="Viajeros, no expertos. Nos perdemos para que vos no. Reels de humor sobre el viajero argentino, el test de qué turista sos y el próximo destino lo eligen ustedes. Seguinos en @norvaletravel." />
   <meta name="theme-color" content="#0F1E33" />
   <link rel="canonical" href="https://nowmadgroup.com/ig" />
 
@@ -15,7 +17,7 @@
   <meta property="og:site_name" content="Norvale Travel" />
   <meta property="og:url" content="https://nowmadgroup.com/ig" />
   <meta property="og:title" content="Norvale Travel · Viajeros, no expertos" />
-  <meta property="og:description" content="Nos perdemos para que vos no ✈️ Series de humor sobre el viajero argentino y el test de qué turista sos. Seguinos en @norvaletravel." />
+  <meta property="og:description" content="Nos perdemos para que vos no. Votá el próximo destino, hacé el test de qué turista argentino sos y seguinos en @norvaletravel." />
   <meta property="og:image" content="https://nowmadgroup.com/assets/ig/og-norvale-travel.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -25,112 +27,247 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon-explorers.svg?v=20261205b" />
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="ig.css?v=20261208" />
-  <script defer src="ig-datos.js?v=20261208"></script>
-  <script defer src="ig.js?v=20261208"></script>
+  <!-- Letras del recorte (solo el comienzo): se cargan de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Reenie+Beanie&family=Special+Elite&display=swap" />
+  <link rel="stylesheet" href="ig.css?v=20261208n" />
+  <script>document.documentElement.classList.add("js");</script>
+  <script defer src="ig-datos.js?v=20261208n"></script>
+  <script defer src="ig.js?v=20261208n"></script>
+  <!-- Animaciones: las mismas de travel.html (explorers-glass.js) -->
+  <script defer src="ig-anim.js?v=20261208n"></script>
 </head>
 <body>
+  <a class="skip" href="#votar">Ir a la votación</a>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="compass-cursor" aria-hidden="true"><i></i></div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="tinta"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="4" /></filter>
     <defs>
       <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2" /><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" /></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor" /></symbol>
+      <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-sale" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="i-flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 10.5 12 16l5.5-5.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" /><path d="M9.2 7.6c.3 0 .5.1.6.4l.8 1.8c.1.2 0 .5-.1.7l-.6.7c.5 1.1 1.7 2.3 2.9 2.9l.7-.6c.2-.2.5-.2.7-.1l1.8.8c.3.1.4.4.4.6-.1 1.3-1.1 2.1-2.3 2-3.4-.3-6.5-3.4-6.8-6.8-.1-1.2.7-2.3 1.9-2.4Z" fill="currentColor" /></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" /></symbol>
     </defs>
   </svg>
 
-  <!-- a. Arriba: logo, bio y un solo botón principal -->
+  <!-- 1. Arriba: el diario de viaje (papel, cinta y letras recortadas) -->
   <header class="top" id="inicio">
-    <div class="top-glow" aria-hidden="true"></div>
-    <p class="brand"><span class="logo" aria-label="Norvale"><span class="nv-u">nor</span><i class="nv-dot"></i>vale</span><span class="brand-word">travel</span></p>
-    <p class="handle">@norvaletravel</p>
-    <h1 class="bio">Viajeros, no expertos. <em>Nos perdemos para que <span class="nw">vos no ✈️</span></em></h1>
-    <a class="btn-main" data-ig="hero" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
-      <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos en Instagram
-    </a>
-    <nav class="jump" aria-label="En esta página">
-      <a href="#series">Series</a><a href="#test">El test</a><a href="#votar">Votá</a><a href="#folleto">Tips</a>
-    </nav>
+    <div class="wrap top-bar">
+      <a class="logo-pegado" href="#inicio" aria-label="Norvale Travel, inicio">
+        <span class="lp-nor">norvale</span><span class="lp-tr">TRAVEL</span>
+        <span class="cinta cinta-1" aria-hidden="true"></span>
+      </a>
+      <a class="btn-seguir" data-ig="cabecera" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+        <svg aria-hidden="true"><use href="#i-ig" /></svg>seguinos · @norvaletravel
+      </a>
+    </div>
   </header>
 
   <main>
-    <!-- b. Series tipo plataforma de streaming (se arman desde ig-datos.js) -->
-    <section class="sec" id="series" aria-labelledby="series-t">
-      <p class="label">Nuestras series</p>
-      <h2 id="series-t">Ahora en <em>Norvale</em></h2>
-      <div data-series></div>
+    <section class="hero" aria-labelledby="hero-t">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <h1 id="hero-t" class="recorte">
+            <span class="ch ch-1">Nos</span>
+            <span class="ch ch-2">perdemos</span>
+            <span class="ch ch-3">para que</span>
+            <span class="ch-par">
+              <span class="ch ch-4">vos</span>
+              <span class="ch ch-5">no.</span>
+              <svg class="zigzag" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 24 L40 8 L76 28 L112 8 L148 28 L184 8 L220 28 L256 8 L296 22" /></svg>
+            </span>
+          </h1>
+          <p class="tira">Viajeros, no expertos. Contamos la parte del viaje que no sale en las fotos, y la contamos con ustedes.</p>
+          <div class="hero-acc">
+            <a class="btn-votar" data-ig="hero" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">Seguinos en Instagram<svg aria-hidden="true"><use href="#i-ig" /></svg></a>
+            <a class="link-lista" href="#lista">o anotate para cuando armemos viajes</a>
+            <span class="mano hero-dia" data-dia hidden></span>
+          </div>
+        </div>
+        <div class="polaroid-hero">
+          <div class="ph-foto">
+            <a class="ph-tapa" data-ultimo href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener" data-track="reel_click" data-lugar="hero">
+              <span class="ph-media" data-ultimo-tapa></span>
+              <span class="ph-play"><svg aria-hidden="true"><use href="#i-play" /></svg></span>
+              <span class="sr">Ver el último reel en Instagram</span>
+            </a>
+          </div>
+          <p class="mano ph-pie" data-ultimo-titulo>el último capítulo</p>
+          <span class="cinta cinta-2" aria-hidden="true"></span>
+        </div>
+      </div>
+      <svg class="rasgado" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L40 30 L78 18 L120 28 L160 14 L205 26 L250 16 L290 30 L335 20 L380 27 L420 12 L468 25 L510 17 L552 31 L600 19 L645 26 L690 13 L735 28 L780 18 L826 29 L870 15 L915 27 L960 19 L1005 30 L1050 16 L1095 26 L1140 14 L1185 28 L1230 20 L1275 29 L1320 15 L1365 27 L1405 18 L1440 24 L1440 48 L0 48 Z" /></svg>
     </section>
 
-    <!-- c. El test -->
-    <section class="sec" id="test" aria-labelledby="test-t">
-      <p class="label">El test</p>
-      <h2 id="test-t">¿Qué turista argentino <em>sos</em>?</h2>
-      <div class="quiz" data-quiz>
-        <div class="quiz-start" data-step="start">
-          <p class="quiz-lead">Seis preguntas, cero respuestas correctas. Al final te damos una imagen para mandarle a quien ya sabés.</p>
-          <button type="button" class="btn-main btn-sm" data-start>Empezar el test</button>
-        </div>
-        <div class="quiz-q" data-step="q" hidden>
-          <div class="quiz-bar" aria-hidden="true"><i data-bar></i></div>
-          <p class="quiz-count" data-count></p>
-          <h3 class="quiz-question" data-question tabindex="-1"></h3>
-          <div class="quiz-opts" data-opts></div>
-          <button type="button" class="link-btn" data-back>← Atrás</button>
-        </div>
-        <div class="quiz-res" data-step="res" hidden>
-          <p class="quiz-count">Te salió</p>
-          <h3 class="res-name" data-res-name tabindex="-1"></h3>
-          <p class="res-desc sr" data-res-desc></p>
-          <figure class="res-img">
-            <img data-res-img alt="" width="1080" height="1920" />
-            <figcaption class="res-hint" data-res-hint hidden>¿Estás en Instagram? Mantené apretada la imagen para guardarla.</figcaption>
-          </figure>
-          <div class="res-actions">
-            <button type="button" class="btn-ghost" data-download><svg aria-hidden="true"><use href="#i-down" /></svg>Descargar</button>
-            <button type="button" class="btn-ghost" data-share><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</button>
+    <!-- 2. Quiénes somos (forma de "about" de travel.html) -->
+    <section class="sec about" id="nosotros" aria-labelledby="nos-t">
+      <div class="wrap">
+        <div class="about-top">
+          <div class="about-txt">
+            <p class="label label-linea" data-line>Quiénes somos</p>
+            <h2 id="nos-t" class="h2 h2-tacha reveal">Somos <span class="tachado">expertos<svg class="tacha" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 24 C 50 16, 110 26, 196 15" /><path pathLength="1" d="M8 30 C 70 21, 130 29, 192 22" /></svg><span class="ni-ahi">ni ahí.</span></span></h2>
+            <p class="lado-b reveal">Contamos el <em class="marcado">lado B</em> de viajar.</p>
+            <p class="lead reveal">Lo que no sale en las fotos: el que llega a Ezeiza tres horas antes, el que no suelta el termo ni arriba del avión. Si te viste reflejado, ya sos parte.</p>
           </div>
-          <a class="btn-main" data-ig="test" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos para ver tu episodio
-          </a>
-          <button type="button" class="link-btn" data-restart>Hacerlo de nuevo</button>
+          <div class="abanico reveal" role="group" aria-label="Lugares de los reels">
+            <figure class="pc pc-1"><img src="assets/photos/iguazu-1100.webp" alt="Garganta del Diablo, en las cataratas del Iguazú" loading="lazy" decoding="async" width="420" height="525" /><figcaption><b>Iguazú</b><span>25°41′S</span></figcaption><span class="cinta cinta-1 pc-cinta" aria-hidden="true"></span></figure>
+            <figure class="pc pc-2"><img src="assets/photos/beagle-1100.webp" alt="Canal Beagle y las montañas de Ushuaia" loading="lazy" decoding="async" width="420" height="525" /><figcaption><b>Ushuaia</b><span>54°48′S</span></figcaption><span class="cinta cinta-1 pc-cinta" aria-hidden="true"></span></figure>
+            <figure class="pc pc-3"><img src="assets/photos/glaciar-1100.webp" alt="Frente del glaciar Perito Moreno" loading="lazy" decoding="async" width="448" height="560" /><figcaption><b>Perito Moreno</b><span>50°29′S</span></figcaption><span class="cinta cinta-2 pc-cinta" aria-hidden="true"></span></figure>
+            <p class="nota nota-fan reveal" aria-hidden="true">de acá salen los reels</p>
+          </div>
+        </div>
+        <p class="label about-sub reveal">De qué hablamos</p>
+        <h3 class="temas-t reveal">De todo lo que pasa cuando viajás. <span class="mano">Y de lo que ustedes pidan.</span></h3>
+        <div class="temas reveal">
+          <div class="temas-fila "><ul class="temas-pista"><li class="tema t-crema">aeropuertos a las 6 de la mañana</li><li class="tema t-arena">el mate arriba del avión</li><li class="tema t-blanco">viajar con dos mangos</li><li class="tema t-azul">rutas eternas</li><li class="tema t-rojo">el primo que vive allá</li><li class="tema t-marino">hostels</li><li class="tema t-crema">valijas imposibles</li><li class="tema t-arena">lugares que nadie conoce</li></ul><ul class="temas-pista" aria-hidden="true"><li class="tema t-crema">aeropuertos a las 6 de la mañana</li><li class="tema t-arena">el mate arriba del avión</li><li class="tema t-blanco">viajar con dos mangos</li><li class="tema t-azul">rutas eternas</li><li class="tema t-rojo">el primo que vive allá</li><li class="tema t-marino">hostels</li><li class="tema t-crema">valijas imposibles</li><li class="tema t-arena">lugares que nadie conoce</li></ul></div>
+          <div class="temas-fila temas-rev"><ul class="temas-pista"><li class="tema t-azul">colectivos de 20 horas</li><li class="tema t-rojo">comida de ruta</li><li class="tema t-marino">viajar solo</li><li class="tema t-crema">vacaciones en familia</li><li class="tema t-arena">el clima que nadie avisó</li><li class="tema t-blanco">souvenirs horribles</li><li class="tema t-azul">lo que no sale en el folleto</li><li class="tema t-rojo">la vuelta a casa</li></ul><ul class="temas-pista" aria-hidden="true"><li class="tema t-azul">colectivos de 20 horas</li><li class="tema t-rojo">comida de ruta</li><li class="tema t-marino">viajar solo</li><li class="tema t-crema">vacaciones en familia</li><li class="tema t-arena">el clima que nadie avisó</li><li class="tema t-blanco">souvenirs horribles</li><li class="tema t-azul">lo que no sale en el folleto</li><li class="tema t-rojo">la vuelta a casa</li></ul></div>
         </div>
       </div>
     </section>
 
-    <!-- d. ¿Qué destino comparamos? -->
+
+    <!-- 3. Cómo vemos el viaje: el manifiesto. Es lo que tiene que quedar de la marca. -->
+    <section class="sec claro manifiesto" id="como-vemos" aria-labelledby="man-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label reveal">Cómo vemos el viaje</p>
+          <h2 id="man-t" class="h2 reveal" data-words>Cinco cosas que <em class="marcado">creemos</em>.</h2>
+        </div>
+        <ol class="creemos">
+          <li class="reveal"><span class="cr-n">01</span><p>El mejor recuerdo casi nunca estaba en el itinerario.</p><span class="nota cr-nota">el colectivo que se rompió, por ejemplo</span></li>
+          <li class="reveal"><span class="cr-n">02</span><p>Preferimos contarte lo que sale mal.</p><span class="nota cr-nota">lo que sale bien ya está en todas las fotos</span></li>
+          <li class="reveal"><span class="cr-n">03</span><p>Viajar no es de expertos. Es de curiosos.</p></li>
+          <li class="reveal"><span class="cr-n">04</span><p>Un viaje no se mide en lugares tachados de una lista.</p><span class="nota cr-nota">se mide en anécdotas</span></li>
+          <li class="reveal"><span class="cr-n">05</span><p>Lo argentino viaja con vos. Y está buenísimo.</p><span class="nota cr-nota">el termo incluido</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. Las series (se arman desde ig-datos.js → series, episodios y tips) -->
+    <section class="sec" id="series" aria-labelledby="series-t">
+      <div class="wrap">
+        <div class="sec-head sec-head-fila">
+          <div>
+            <p class="label reveal">Las series</p>
+            <h2 id="series-t" class="h2 reveal" data-words>Lo que estamos <em>contando</em>.</h2>
+          </div>
+          <a class="btn-vidrio reveal" data-ig="series" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">Ver todo en Instagram<svg aria-hidden="true"><use href="#i-flecha" /></svg></a>
+        </div>
+        <div class="series" data-series></div>
+      </div>
+    </section>
+
+    <!-- 5. Participá: votar es una forma más de sumarse -->
+    <section class="sec claro participa" id="participa" aria-labelledby="par-t">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label reveal">Participá</p>
+          <h2 id="par-t" class="h2 reveal" data-words>Esto se arma <em class="marcado">entre todos</em>.</h2>
+        </div>
+        <ul class="formas">
+          <li class="reveal"><a class="forma" href="#votar"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Votá</span><b>El próximo destino</b><span>Comentalo en el último reel. El más votado es el próximo capítulo.</span></a></li>
+          <li class="reveal"><a class="forma" data-track="historia_click" data-lugar="participa" href="https://ig.me/m/norvaletravel" target="_blank" rel="noopener"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Contá</span><b>Tu historia viajando</b><span>Mandanosla por Instagram. Las mejores se vuelven reel, con tu permiso.</span></a></li>
+          <li class="reveal"><a class="forma" href="#test"><span class="cinta cinta-1" aria-hidden="true"></span><span class="fo-n">Descubrí</span><b>Qué viajero sos</b><span>Un test de un minuto. No hay respuestas correctas.</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Votación (forma de "places" de travel.html). Se arma desde ig-datos.js → destinos -->
     <section class="sec" id="votar" aria-labelledby="votar-t">
-      <p class="label">Votá</p>
-      <h2 id="votar-t">¿Qué destino <em>comparamos</em>?</h2>
-      <p class="sec-lead">El próximo <b>Expectativa vs. realidad</b> lo eligen ustedes. Tocá uno y comentá su nombre en el último reel.</p>
-      <div class="dest" data-destinos></div>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="label reveal">Votación abierta</p>
+          <h2 id="votar-t" class="h2 reveal" data-words>¿Qué destino <em class="marcado">contamos</em>?</h2>
+          <p class="nota nota-votar reveal" aria-hidden="true"><svg class="nota-flecha" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 8 C 20 4, 40 10, 50 30 M42 26 L50 31 L53 22" /></svg>uno por persona, eh</p>
+          <p class="sec-lead reveal">Tocá un destino y comentalo en el último reel. El más comentado es el próximo capítulo.</p>
+        </div>
+        <ul class="lugares" data-destinos></ul>
+      </div>
     </section>
 
-    <!-- e. Lo que el folleto no te dice -->
-    <section class="sec" id="folleto" aria-labelledby="folleto-t">
-      <p class="label">Datos útiles</p>
-      <h2 id="folleto-t">Lo que el folleto <em>no te dice</em></h2>
-      <div class="tips" data-tips></div>
+    <!-- 5. El test (forma de "quiz" de travel.html) -->
+    <section class="sec claro test" id="test" aria-labelledby="test-t">
+      <div class="wrap">
+        <div class="test-head">
+          <div>
+            <h2 id="test-t" class="h2 h2-test reveal" data-words>¿Qué turista argentino <em class="marcado">sos</em>?</h2>
+            <p class="sec-lead reveal">Seis preguntas y te llevás tu imagen para las historias. Etiquetá a quien sabés que es igual.</p>
+          </div>
+          <div class="test-notas"><p class="nota nota-test reveal" aria-hidden="true">no hay respuestas correctas</p><p class="test-dura reveal">Tarda menos de un minuto</p></div>
+        </div>
+        <div class="quiz reveal" data-quiz>
+          <span class="cinta cinta-2 quiz-cinta quiz-cinta-1" aria-hidden="true"></span><span class="cinta cinta-1 quiz-cinta quiz-cinta-2" aria-hidden="true"></span>
+          <div class="quiz-q" data-step="q">
+            <p class="quiz-count" data-count>Pregunta 1 de 6</p>
+            <ol class="quiz-bar" aria-hidden="true" data-bar></ol>
+            <h3 class="quiz-question" data-question tabindex="-1">Faltan dos semanas para el viaje. ¿Qué estás haciendo?</h3>
+            <div class="quiz-opts" data-opts></div>
+            <button type="button" class="link-btn" data-back>← Atrás</button>
+          </div>
+          <div class="quiz-res" data-step="res" hidden>
+            <p class="quiz-count">Te salió</p>
+            <h3 class="res-name" data-res-name tabindex="-1"></h3>
+            <p class="res-desc" data-res-desc></p>
+            <figure class="res-img">
+              <img data-res-img alt="" width="1080" height="1920" />
+              <figcaption class="res-hint" data-res-hint hidden>¿Estás en Instagram? Mantené apretada la imagen para guardarla.</figcaption>
+            </figure>
+            <div class="res-actions">
+              <button type="button" class="btn-borde" data-download><svg aria-hidden="true"><use href="#i-down" /></svg>Descargar</button>
+              <button type="button" class="btn-borde" data-share><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</button>
+            </div>
+            <a class="btn-azul" data-ig="test" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">
+              <svg aria-hidden="true"><use href="#i-ig" /></svg>Seguinos para ver tu episodio
+            </a>
+            <button type="button" class="link-btn" data-restart>Hacerlo de nuevo</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- f. Lista de espera (sin conectar: ver ig-datos.js → listaEspera) -->
-    <section class="sec wait" id="lista" aria-labelledby="lista-t">
-      <h2 id="lista-t">Algún día vamos a armar viajes. <em>¿Querés enterarte primero?</em></h2>
-      <form class="wait-form" data-wait novalidate>
-        <label class="sr" for="mail">Tu mail</label>
-        <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@mail.com" required />
-        <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <button type="submit">Avisame</button>
-      </form>
-      <p class="wait-msg" data-wait-msg role="status" aria-live="polite"></p>
-      <p class="wait-note">Un solo mail, cuando arranquemos. Nada más.</p>
-    </section>
   </main>
 
-  <footer class="foot">
-    <p class="brand brand-sm"><span class="logo" aria-label="Norvale"><span class="nv-u">nor</span><i class="nv-dot"></i>vale</span><span class="brand-word">travel</span></p>
-    <p>Viajeros, no expertos.</p>
-    <a data-ig="footer" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">@norvaletravel</a>
+  <!-- 7. Cierre (forma de "footer-cta" de travel.html) + lista de espera -->
+  <footer class="pie">
+    <div class="pie-cta">
+      <img class="pie-bg" src="assets/video/trekking-poster.webp" alt="" loading="lazy" decoding="async" />
+      <div class="wrap pie-cta-in">
+        <div class="pie-txt">
+          <h2 class="pie-h reveal" data-words>Algún día vamos a armar <em class="marcado">viajes</em>.</h2>
+          <p class="reveal">Cuando pase, los primeros en enterarse van a ser los que estén acá. Dejá tu mail: te escribimos solo para eso.</p>
+        </div>
+        <form class="wait-form reveal" id="lista" data-wait novalidate>
+          <label for="mail">Tu mail</label>
+          <div class="wait-fila">
+            <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nombre@mail.com" required />
+            <input class="hp" name="empresa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit">Avisame</button>
+          </div>
+          <p class="wait-msg" data-wait-msg role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+    <div class="pie-papel">
+    <div class="wrap pie-abajo">
+      <div class="pie-fila">
+        <div class="pie-marca">
+          <span class="logo-pegado wm-pegado"><span class="lp-nor">norvale</span><span class="lp-tr">TRAVEL</span><span class="cinta cinta-1" aria-hidden="true"></span></span>
+          <p>Viajeros, no expertos. Seguinos en <a data-ig="pie" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener">@norvaletravel</a>.</p>
+        </div>
+      </div>
+      <div class="pie-legal">
+        <span>© 2026 Norvale. Viajeros, no expertos.</span>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+      <p class="creditos">Fotos vía Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:J31_189_Garganta_del_Diablo,_Fallkante_Ostseite.jpg">Falk2</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Glaciar_Perito_Moreno2_-_Argentina.JPG">Diego Delso</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Aconcagua,_2019.jpg">Draceane</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Beagle_Channel_-l.jpg">RAYANDBEE</a> (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>). Patagonia: video de <a href="https://www.pexels.com/video/trekking-in-patagonia-s-misty-mountains-30240552/">Florian Delée</a> en Pexels.</p>
+    </div>
+    </div>
   </footer>
 
   <a class="dock" data-dock data-ig="dock" data-track="seguir_click" href="https://www.instagram.com/norvaletravel/" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
