@@ -1452,6 +1452,83 @@
   const hourNow = (now) => { if (now - hourT > 15000 || now < hourT) { hourC = hourBA(); hourT = now; } return hourC; };
   // matrices del cuadro, reusadas
   const mP = new Float32Array(16), mV = new Float32Array(16), mVP = new Float32Array(16), mVPi = new Float32Array(16);
+
+  // ---------- encuadre que esquiva: el protagonista (el Obelisco o tu edificio) no queda debajo de una ventana ----------
+  // Cada vez que cambia el scroll se miden las ventanas a la vista y, si tapan al protagonista, la lente se corre
+  // (corrimiento de lente: no gira la cámara, desliza la imagen) hasta el hueco libre más cercano. Se mueve suave.
+  const OCC = ".desk .win, main .win, .dock, .menubar, .desk-copy, .lull-in, .say, .ab-in, .st-copy, .phone, .foot";
+  const occSeen = new Set();
+  let occIO = null, occRects = [], occAt = -1, occY = NaN;
+  function occInit() {
+    if (occIO || !("IntersectionObserver" in window)) return;
+    occIO = new IntersectionObserver((es) => { for (const e of es) { if (e.isIntersecting) occSeen.add(e.target); else occSeen.delete(e.target); } occAt = -1; });
+    document.querySelectorAll(OCC).forEach((el) => occIO.observe(el));
+  }
+  function occNow(now) {
+    if (curScrollY === occY && now - occAt < 400) return occRects;
+    occY = curScrollY; occAt = now; occRects = [];
+    for (const el of occIO ? occSeen : document.querySelectorAll(OCC)) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < R.cssH && r.right > 0 && r.left < R.cssW) occRects.push(r);
+    }
+    return occRects;
+  }
+  const dP = new Float32Array(16), dV = new Float32Array(16), dVP = new Float32Array(16), dA = {}, dB = {};
+  function projM(m, x, y, z, out) {
+    const cx = m[0] * x + m[4] * y + m[8] * z + m[12], cy = m[1] * x + m[5] * y + m[9] * z + m[13], cw = m[3] * x + m[7] * y + m[11] * z + m[15];
+    if (cw <= 0.5) { out.ok = false; return out; }
+    out.x = (cx / cw * 0.5 + 0.5) * R.cssW; out.y = (1 - (cy / cw * 0.5 + 0.5)) * R.cssH; out.ok = true; return out;
+  }
+  // quién es el protagonista en cada tramo de la historia
+  const focusOf = (p) => (p < 0.18 || (p >= 0.6 && p < 0.72) || p >= 0.97 ? "ob" : "mine");
+  let dodgeX = 0, dodgeY = 0, wantX = 0, wantY = 0, wantAt = -1, wantY0 = NaN, wantFocus = "";
+  function dodgeShift(p, fov, asp, pos, tgt, sx, sy, still, dt, now) {
+    const W = R.cssW, H = R.cssH, focus = focusOf(p);
+    if (curScrollY !== wantY0 || focus !== wantFocus || now - wantAt > 400) {
+      wantY0 = curScrollY; wantFocus = focus; wantAt = now;
+      const mb = city && city.mine;
+      M4.persp(fov, asp, 2, 9000, sx, sy, dP); M4.look(pos, tgt, UP, dV); M4.mul(dP, dV, dVP);
+      let ok = false;
+      if (focus === "ob") ok = projM(dVP, 0, 0, 0, dA).ok && projM(dVP, 0, 70, 0, dB).ok;
+      else if (mb) ok = projM(dVP, mb.cx, 0, -mb.cy, dA).ok && projM(dVP, mb.cx, mb.h + 5, -mb.cy, dB).ok;
+      if (!ok) { wantX = wantY = 0; }
+      else {
+        // la caja del protagonista: de la base a la punta, con aire a los costados y lugar para su rótulo a la derecha
+        const padX = MOBILE ? 26 : 40, label = MOBILE ? 70 : 170;
+        const x0 = Math.min(dA.x, dB.x) - padX, x1 = Math.max(dA.x, dB.x) + padX + label;
+        const y0 = Math.min(dA.y, dB.y) - 22, y1 = Math.max(dA.y, dB.y) + 14;
+        const rects = occNow(now), top = MOBILE ? 58 : 60, bot = H - (MOBILE ? 92 : 84);
+        const cost = (dx, dy) => {
+          const a0 = x0 + dx, a1 = x1 + dx, b0 = y0 + dy, b1 = y1 + dy;
+          let ov = 0;
+          for (const r of rects) {
+            const w = Math.min(a1, r.right + 10) - Math.max(a0, r.left - 10), h = Math.min(b1, r.bottom + 10) - Math.max(b0, r.top - 10);
+            if (w > 0 && h > 0) ov += w * h;
+          }
+          // fuera de pantalla (o bajo la barra y la botonera) también cuenta como tapado
+          const vis = Math.max(0, Math.min(a1, W - 8) - Math.max(a0, 8)) * Math.max(0, Math.min(b1, bot) - Math.max(b0, top));
+          return ov + ((a1 - a0) * (b1 - b0) - vis) * 1.2;
+        };
+        let best = cost(0, 0), bx = 0, by = 0;
+        if (best > 1) {
+          const prev = cost(wantX, wantY);   // histéresis: si el hueco de antes sigue libre, se queda
+          const score0 = best;
+          best = score0;
+          const mx = W * (MOBILE ? 0.3 : 0.42), my = H * (MOBILE ? 0.32 : 0.26), stx = W / 36, sty = H / 28;
+          for (let dy = -my; dy <= my + 0.1; dy += sty) for (let dx = -mx; dx <= mx + 0.1; dx += stx) {
+            const sc = cost(dx, dy) + 0.0005 * (dx * dx + dy * dy);
+            if (sc < best) { best = sc; bx = dx; by = dy; }
+          }
+          if (prev + 0.0005 * (wantX * wantX + wantY * wantY) <= best + 400) { bx = wantX; by = wantY; }
+        }
+        wantX = bx; wantY = by;
+      }
+    }
+    const k = still ? 1 : 1 - Math.exp(-dt * 2.4);
+    dodgeX += (wantX - dodgeX) * k; dodgeY += (wantY - dodgeY) * k;
+    if (Math.abs(wantX - dodgeX) > 0.5 || Math.abs(wantY - dodgeY) > 0.5) requestFrame();
+    return [dodgeX / (W / 2), -dodgeY / (H / 2)];
+  }
   const mSV = new Float32Array(16), mSVP = new Float32Array(16), mSI = new Float32Array(16), UP = [0, 1, 0], O3 = [0, 0, 0], skyT = [0, 0, 0];
   // modo fiesta: giro de tono dentro del shader (antes era filter: hue-rotate en CSS sobre el canvas)
   const hueM = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
@@ -1529,7 +1606,9 @@
     const shiftY = MOBILE ? -0.22 * (1 - sstep(0.06, 0.2, p)) + 0.3 * sstep(0.1, 0.24, p) * (1 - sstep(0.42, 0.52, p))
       - 0.3 * sstep(0.48, 0.56, p) * (1 - sstep(0.64, 0.72, p)) + 0.25 * sstep(0.86, 1, p) : 0;
     const fov = (MOBILE ? 58 : 44) * Math.PI / 180;
-    const Pm = M4.persp(fov, asp, 2, 9000, shiftX, shiftY, mP);
+    occInit();
+    const dodge = dodgeShift(p, fov, asp, pos, tgt, shiftX, shiftY, still, dtR, now);
+    const Pm = M4.persp(fov, asp, 2, 9000, shiftX + dodge[0], shiftY + dodge[1], mP);
     const Vm = M4.look(pos, tgt, UP, mV);
     VP = M4.mul(Pm, Vm, mVP); VPinv = M4.inv(VP, mVPi);
 
