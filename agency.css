@@ -1906,3 +1906,8 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
 .w-browser .addr:focus-within { box-shadow: inset 0 0 0 2px var(--bronce-cl); }
 /* el aviso visible recibe el mouse: así se pausa con el puntero encima */
 .toast.is-on { pointer-events: auto; }
+
+/* celular: un hueco de ciudad entre el texto y la vista previa, para que se vea el Obelisco (la barra para pegar tu web sigue arriba de la botonera) */
+@media (max-width: 760px) {
+  .desk > .w-browser { margin-top: clamp(72px, calc(100svh - 600px), 240px); }
+}
