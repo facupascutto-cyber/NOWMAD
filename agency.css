@@ -1877,20 +1877,20 @@ html.fondo-live.fondo-mine body { cursor: text; }
    El tamaño reservado es el real medido (390 / 768 / 1440); "auto" recuerda el verdadero una vez visto. */
 main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px; }
 /* ojo: es el alto del contenido, sin el padding (el navegador lo suma aparte) */
-#nosotros { contain-intrinsic-size: auto 630px; }
+#nosotros { contain-intrinsic-size: auto 960px; }
 #servicios { contain-intrinsic-size: auto 720px; }
 #competencia { contain-intrinsic-size: auto 685px; }
 #propuesta { contain-intrinsic-size: auto 790px; }
 #preguntas { contain-intrinsic-size: auto 546px; }
 @media (max-width: 1024px) {
-  #nosotros { contain-intrinsic-size: auto 665px; }
+  #nosotros { contain-intrinsic-size: auto 904px; }
   #servicios { contain-intrinsic-size: auto 1135px; }
   #competencia { contain-intrinsic-size: auto 865px; }
   #propuesta { contain-intrinsic-size: auto 720px; }
   #preguntas { contain-intrinsic-size: auto 524px; }
 }
 @media (max-width: 600px) {
-  #nosotros { contain-intrinsic-size: auto 945px; }
+  #nosotros { contain-intrinsic-size: auto 1495px; }
   #servicios { contain-intrinsic-size: auto 1155px; }
   #competencia { contain-intrinsic-size: auto 965px; }
   #propuesta { contain-intrinsic-size: auto 1245px; }
@@ -1917,3 +1917,18 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
 .wiz-promise li { position: relative; padding: 12px 14px 12px 38px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hair); background: rgba(0, 0, 0, .22); color: var(--txt-2); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 .wiz-promise li::before { content: ""; position: absolute; left: 14px; top: 16px; width: 12px; height: 7px; border: solid #39FF7A; border-width: 0 0 2px 2px; rotate: -45deg; }
 .wiz-promise b { display: block; margin-bottom: 2px; color: var(--crema); font-weight: 600; }
+
+/* ---------- Cómo trabajamos: las dos reglas del método (análisis gratis + garantía de devolución) ---------- */
+.col-free { margin-left: auto; align-self: center; padding: 3px 6px; border-radius: 2px; box-shadow: inset 0 0 0 1px #39FF7A; color: #39FF7A; font: 600 9.5px/1 var(--mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; }
+.pact { display: grid; gap: 16px; margin: 0 28px 28px; padding: 24px 24px 26px; border-radius: 2px; background: rgba(57, 255, 122, .04); box-shadow: inset 0 0 0 1px rgba(57, 255, 122, .32); }
+.pact-h { margin: 0; color: var(--crema); font: 600 clamp(20px, 2vw, 28px)/1.15 var(--sans); letter-spacing: -.01em; }
+.pact-h em { color: #39FF7A; font-style: normal; }
+.pact-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pact-list li { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 18px 18px 20px; border-radius: 2px; background: rgba(0, 0, 0, .28); box-shadow: inset 0 0 0 1px var(--hair); }
+.pact-k { justify-self: start; padding: 4px 8px; border-radius: 2px; background: #39FF7A; color: #08110B; font: 700 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.pact-list b { color: var(--crema); font: 600 clamp(17px, 1.5vw, 21px)/1.2 var(--sans); }
+.pact-d { color: var(--txt-2); font-size: 15px; line-height: 1.5; }
+@media (max-width: 600px) {
+  .pact { margin: 0 16px 20px; padding: 18px 16px 20px; }
+  .pact-list li { padding: 16px 14px 18px; }
+}

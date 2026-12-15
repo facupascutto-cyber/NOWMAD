@@ -524,7 +524,7 @@
     if (!sec) return;
     var win = $(".win-board", sec), card = $("[data-card]", sec), cols = $$(".col", sec);
     var state = $("[data-card-state]", sec), next = $("[data-card-next]", sec);
-    var STATES = [tt("En análisis", "In review"), tt("Propuesta aprobada", "Proposal approved"), tt("En construcción", "Under construction"), tt("¡Online!", "Live!")];
+    var STATES = [tt("Análisis gratis", "Free review"), tt("Propuesta aprobada", "Proposal approved"), tt("En construcción", "Under construction"), tt("¡Online!", "Live!")];
     var cur = 0;
     function spot(k) {
       var board = cols[0].parentNode, col = cols[k];
