@@ -45,16 +45,24 @@
   function shownAch() { return ACH.filter(function (a) { return !a.secret || got[a.id]; }); }
   var got = {};
   try { got = JSON.parse(localStorage.getItem("nowmad-logros") || "{}") || {}; } catch (e) { got = {}; }
-  var toastTimer = 0;
+  var toastTimer = 0, ideaBusy = false;
   function toast(title, body) {
     var el = $("[data-toast]");
     if (!el) return;
     $("[data-toast-title]", el).textContent = title;
     $("[data-toast-body]", el).textContent = body;
     el.classList.remove("is-on"); void el.offsetWidth; el.classList.add("is-on");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, 3600);
+    toastMs = (title + body).length > 70 ? 7000 : 3600;
+    if (!el.hasAttribute("data-toast-wired")) {
+      el.setAttribute("data-toast-wired", "");
+      var hold = function () { clearTimeout(toastTimer); }, go = function () { armToast(el, 2000); };
+      el.addEventListener("pointerenter", hold); el.addEventListener("pointerleave", go);
+      el.addEventListener("focusin", hold); el.addEventListener("focusout", go);
+    }
+    armToast(el, toastMs);
   }
+  var toastMs = 3600;
+  function armToast(el, ms) { clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("is-on"); }, ms); }
   function confetti(x, y, n) {
     var box = $("[data-confetti]");
     if (!box || REDUCED || !box.animate) return;
@@ -278,7 +286,7 @@
     { k: /inmobil|propiedad|alquil|departament|casas?\b/i, name: "Casa Sur", kicker: "Palermo · Belgrano · Núñez", title: tt("Encontrá tu próximo hogar", "Find your next home"), cta: tt("Ver propiedades", "See listings"), slug: "casasur", acc: "#C9822B", n: 48 },
     { k: /odont|dent|consult|m[eé]dic|cl[ií]nic|turno|salud|psic|kine|nutri|est[eé]tic|veterin/i, name: "Sonrisa Studio", kicker: tt("Odontología · Recoleta", "Dental care · Recoleta"), title: tt("Sacá turno en 30 segundos", "Book in 30 seconds"), cta: tt("Pedir turno", "Book now"), slug: "sonrisastudio", acc: "#119C8D", n: 64 },
     { k: /gim|gym|entren|fitness|yoga|pilates|crossfit|deport|club/i, name: "Pulso Gym", kicker: tt("Funcional · Musculación · Clases", "Functional · Strength · Classes"), title: tt("Tu primera clase es gratis", "Your first class is free"), cta: tt("Reservar clase", "Book a class"), slug: "pulsogym", acc: "#E2462B", n: 91 },
-    { k: /resto|restaur|\bbar\b|parrilla|caf[eé]|comida|pizz|gastr|delivery|cocina|panader|helad/i, name: "Fuego Parrilla", kicker: tt("San Telmo · Desde 1998", "San Telmo · Since 1998"), title: tt("Reservá tu mesa para esta noche", "Book your table for tonight"), cta: tt("Reservar", "Book"), slug: "fuegoparrilla", acc: "#D9821F", n: 132 },
+    { k: /resto|restaur|\bbar\b|parrilla|steak|grill|caf[eé]|comida|pizz|gastr|delivery|cocina|panader|helad/i, name: "Fuego Parrilla", kicker: tt("San Telmo · Desde 1998", "San Telmo · Since 1998"), title: tt("Reservá tu mesa para esta noche", "Book your table for tonight"), cta: tt("Reservar", "Book"), slug: "fuegoparrilla", acc: "#D9821F", n: 132 },
     { k: /ropa|tienda|indument|moda|shop|e-?commerce|vender|venta|productos|calzado/i, name: "Lúa Indumentaria", kicker: tt("Envíos a todo el país", "Nationwide shipping"), title: tt("Nueva colección de otoño", "New fall collection"), cta: tt("Comprar ahora", "Shop now"), slug: "luaindumentaria", acc: "#C2417F", n: 215 }
   ];
   var SCAN = { on: false, resume: function () {} };
@@ -381,7 +389,7 @@
       if (looksLikeUrl(input.value)) return; // una dirección web se escanea, no se arma
       var p = presetFor(input.value);
       custom = !!p;
-      if (p && input.value.trim().length > 6) unlock("sitio");
+      if (p && !ideaBusy && input.value.trim().length > 6) unlock("sitio");   // mientras se escribe una idea, el logro lo da done()
       render(p || PRESETS[rotate]);
       if (phase >= 2) typeTo(total);
       clearTimeout(idle);
@@ -575,7 +583,10 @@
     });
     // la tarjeta se ubica recién cuando el tablero se acerca: medirla al arrancar forzaba el layout de toda la página
     var placed = false;
-    function placeNow() { if (!placed) { placed = true; place(0, false); } }
+    function placeNow() {
+      if (placed) return;
+      card.style.transition = "none"; place(0, false); void card.offsetWidth; card.style.transition = "";
+    }
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); placeNow(); } }, { rootMargin: "600px 0px" });
       io.observe(sec);
@@ -799,6 +810,28 @@
         input.value = v;
         scanIt(v);
         browser.scrollIntoView({ block: "nearest", behavior: REDUCED ? "auto" : "smooth" });
+      });
+    });
+    // Ideas para probar: la barra las escribe sola, la vista previa arma ese sitio y tu edificio de la ciudad toma su nombre
+    var typingIdea = 0;
+    $$("[data-idea]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-idea"), p = presetFor(v), i = 0;
+        clearTimeout(typingIdea);
+        function done() {
+          ideaBusy = false;
+          var name = p ? p.name : cap(v);
+          if (window.norvaleFondo) window.norvaleFondo.setOwner(name);
+          unlock("sitio");   // antes del aviso: si el logro sale después, lo pisa
+          toast(name, tt("La vista previa armó " + name + " y ya es tu edificio en la ciudad. Bajá y miralo construirse, piso por piso.", "The preview built " + name + " and it's your building in the city now. Scroll down and watch it go up, floor by floor."));
+        }
+        ideaBusy = true;
+        if (REDUCED) { input.value = v; input.dispatchEvent(new Event("input", { bubbles: true })); done(); return; }
+        (function type() {
+          input.value = v.slice(0, ++i);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          if (i < v.length) typingIdea = setTimeout(type, 55); else done();
+        })();
       });
     });
   }

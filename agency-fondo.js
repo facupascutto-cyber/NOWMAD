@@ -1188,9 +1188,22 @@
   // A · imán de visitas: mantener apretado sobre la ciudad lleva el tránsito a ese punto (re-apunta cada 300 ms)
   // C · tu edificio: hover (cada ~90 ms) para que agency.js sepa si se puede escribir el rótulo; "_" mientras tanto
   const pa = { x: 0, y: 0, ok: false, w: 1 }, pb = { x: 0, y: 0, ok: false, w: 1 }, pc = { x: 0, y: 0, ok: false, w: 1 };
-  let obN = 0, obT = 0, hold = null, magnet = false, aimT = 0, mineHover = false, typing = false, caretFixed = false, hoverT = 0, lastMineA = 0;
+  let obN = 0, obT = 0, hold = null, magnet = false, aimT = 0, aimDirty = false, mineHover = false, typing = false, caretFixed = false, hoverT = 0, lastMineA = 0;
   let ptrX = -1, ptrY = -1, liveCls = false;   // último punto conocido del mouse (no táctil)
   function mineLabelText() { return owner || (EN ? "YOUR SITE" : "TU WEB"); }
+  // ---------- tu edificio en obra: baja a los cimientos y sube un piso por tramo de scroll ----------
+  const BUILD0 = 0.40, BUILD1 = MOBILE ? 0.44 : 0.45, BUILD2 = MOBILE ? 0.51 : 0.56;   // sube mientras pasás por "Lo construimos.", con la ciudad sola (en celular termina antes de cruzarse con el texto)
+  let mineFloor = null, mineTopK = 1;   // { f, n } mientras está en obra · alto actual (0-1) para el rótulo
+  function mineFloors() { const mb = city && city.mine; return mb ? Math.max(8, Math.min(30, Math.round(mb.h / 3.2))) : 12; }
+  function mineBuildK(p) {
+    mineFloor = null;
+    if (p < BUILD0 || p >= BUILD2) return (mineTopK = 1);
+    if (p < BUILD1) return (mineTopK = Math.max(0.04, 1 - sstep(BUILD0, BUILD1 - 0.01, p)));
+    const n = mineFloors(), x = (p - BUILD1) / (BUILD2 - BUILD1) * n, f = Math.min(n - 1, Math.floor(x));
+    mineFloor = { f: f + 1, n };
+    // el piso nuevo sube al final de su tramo: se ve aparecer de a uno
+    return (mineTopK = Math.max(0.04, (f + sstep(0.5, 1, x - f)) / n));
+  }
   function mineAt(x, y) {
     if (!ready || failed || !VP || !city || !city.mine || lastMineA < 0.3) return false;
     const mb = city.mine;
@@ -1242,12 +1255,12 @@
   }
   addEventListener("pointermove", (e) => {
     const now = performance.now();
-    if (hold && e.pointerId === hold.id) { hold.x = e.clientX; hold.y = e.clientY; if (magnet && now - aimT >= 300) aimMagnet(); }
+    if (hold && e.pointerId === hold.id) { hold.x = e.clientX; hold.y = e.clientY; if (magnet && !aimDirty) { aimDirty = true; requestFrame(); } }   // se apunta en el cuadro, no en el evento
     if (e.pointerType === "touch") return;
     ptrX = e.clientX; ptrY = e.clientY;
     if (now - hoverT < 90) return;
     hoverT = now;
-    const ui = !!(e.target && e.target.closest && e.target.closest(CFG.ui));
+    const ui = mouse.ui;   // ya lo calculó el otro listener de pointermove (corre antes)
     const h = !ui && !overlayOpen() && mineAt(e.clientX, e.clientY);
     if (h !== mineHover) { mineHover = h; root.classList.toggle("fondo-mine", h); requestFrame(); }
     const live = ready && !failed && !isStill();
@@ -1361,7 +1374,9 @@
     lastMineA = mineA;
     // mientras se puede escribir el nombre: un "_" que titila (fijo con reduced-motion o en pausa)
     const caret = (mineHover || typing) && (isStill() || caretFixed || Math.floor(t * 2.2) % 2 === 0) ? "_" : "";
-    if (mineA > 0.01 && mb && proj(mb.cx, mb.h + 5, -mb.cy, tp).ok) put(tp.x + 8, tp.y, mineLabelText() + caret, true, mineA, 128);
+    const obra = mineFloor ? (EN ? " · FLOOR " : " · PISO ") + mineFloor.f + "/" + mineFloor.n : "";
+    // en celular el rótulo entero puede no entrar: en obra queda al menos el contador de pisos
+    if (mineA > 0.01 && mb && proj(mb.cx, 0.4 + (mb.h - 0.4) * mineTopK + 5, -mb.cy, tp).ok && !put(tp.x + 8, tp.y, mineLabelText() + caret + obra, true, mineA, 128) && obra) put(tp.x + 8, tp.y, obra.slice(3), true, mineA, 128);
     if (alpha <= 0.01) return;
     if (proj(0, 70, 0, tp).ok) put(tp.x + 10, tp.y, EN ? "OBELISK h=67.5m" : "OBELISCO h=67,5m", true);
     let nC = 0;
@@ -1482,7 +1497,8 @@
     // tu edificio: 2 apagado y sin autos · 3 queda su estructura y se imprime de nuevo · 4 se enciende y le llega tráfico
     const mineOff = sstep(0.1, 0.22, p) * (1 - sstep(0.42, 0.52, p));
     const mineOn = sstep(0.76, 0.9, p);
-    const mineGrow = p < 0.74 ? 1 - fall : sstep(0.74, 0.86, p);
+    // tu edificio se construye piso por piso mientras bajás ("Lo construimos" → "Lo hacemos crecer"); subiendo se desarma
+    const mineGrow = mineBuildK(still ? pTarget : p);   // quieto: las escenas son fijas, pero la obra sigue al scroll (la mueve quien scrollea, no se anima sola)
     ownerK += ((owner ? 1 : 0) - ownerK) * (still ? 1 : 1 - Math.exp(-dtR * 3));
     const mineLabel = sstep(0.1, 0.2, p);
     const acc = [T[15], T[16], T[17]];
@@ -1492,6 +1508,8 @@
     // mientras se desarma, las demás torres bajan un poco: manda tu edificio
     const othersK = 1 - 0.5 * sstep(0.38, 0.46, p) * (1 - sstep(0.56, 0.64, p));
     const mineLk = Math.max(mL[0], mL[1], mL[2]);
+    if (magnet && aimDirty && now - aimT >= 300) { aimDirty = false; aimMagnet(); } else if (aimDirty && !magnet) aimDirty = false;
+    if (aimDirty) requestFrame();
     traffic.bias = magnet ? 1 : sstep(0.8, 0.94, p);
     const hour = hourNow(now);
     let nightLit = hour >= 19 || hour < 1 ? 0.46 : hour < 6 ? 0.26 : hour < 8 ? 0.2 : hour < 17 ? 0.17 : 0.32;

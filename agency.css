@@ -1896,3 +1896,13 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
   #propuesta { contain-intrinsic-size: auto 935px; }
   #preguntas { contain-intrinsic-size: auto 610px; }
 }
+
+/* ---------- Idioma: el link es solo el idioma de destino (el nombre accesible empieza con el texto visible) ---------- */
+.mb-lang a { padding: 6px 8px; border-radius: 1px; color: var(--txt-3); text-decoration: none; min-height: 24px; display: inline-flex; align-items: center; }
+.mb-lang .sr { padding: 0; }
+@media (hover: hover) and (pointer: fine) { .mb-lang:hover { box-shadow: inset 0 0 0 1px var(--hair); } .mb-lang a:hover { color: var(--crema); box-shadow: inset 0 0 0 1px var(--bronce-cl); } }
+.mb-lang a:focus-visible { outline: 2px solid var(--bronce-cl); outline-offset: 2px; }
+/* la barra de la portada: el foco se ve (2 px), ahora que "tu web" lleva el foco ahí */
+.w-browser .addr:focus-within { box-shadow: inset 0 0 0 2px var(--bronce-cl); }
+/* el aviso visible recibe el mouse: así se pausa con el puntero encima */
+.toast.is-on { pointer-events: auto; }
