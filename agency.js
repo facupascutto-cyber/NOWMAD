@@ -1296,7 +1296,7 @@
       return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
         .filter(function (w) { return w.length > 2 && STOP.indexOf(" " + w + " ") < 0; });
     }
-    var EXTRA = { precio: 0, cuesta: 0, cuanto: 0, presupuesto: 0, plata: 0, celular: 2, telefono: 2, movil: 2, app: 2, anuncios: 1, ads: 1, google: 1, meta: 1, instagram: 1, avances: 3, proyecto: 3, ver: 3, price: 0, cost: 0, costs: 0, much: 0, budget: 0, phone: 2, mobile: 2, facebook: 1, progress: 3, project: 3, track: 3 };
+    var EXTRA = { precio: 0, cuesta: 0, cuanto: 0, presupuesto: 0, celular: 2, telefono: 2, movil: 2, app: 2, anuncios: 1, ads: 1, google: 1, meta: 1, instagram: 1, avances: 3, proyecto: 3, ver: 3, price: 0, cost: 0, costs: 0, much: 0, budget: 0, phone: 2, mobile: 2, facebook: 1, progress: 3, project: 3, track: 3, gratis: 4, analisis: 4, asesoria: 4, consultoria: 4, free: 4, analysis: 4, consultation: 4, devuelven: 5, devolucion: 5, devolver: 5, devuelve: 5, reembolso: 5, garantia: 5, convence: 5, refund: 5, guarantee: 5, money: 5, back: 5, happy: 5 };
     function answer(text) {
       var w = words(text), best = -1, score = 0;
       QA.forEach(function (qa, i) {

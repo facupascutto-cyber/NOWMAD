@@ -1880,21 +1880,21 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
 #nosotros { contain-intrinsic-size: auto 630px; }
 #servicios { contain-intrinsic-size: auto 720px; }
 #competencia { contain-intrinsic-size: auto 685px; }
-#propuesta { contain-intrinsic-size: auto 665px; }
-#preguntas { contain-intrinsic-size: auto 545px; }
+#propuesta { contain-intrinsic-size: auto 790px; }
+#preguntas { contain-intrinsic-size: auto 546px; }
 @media (max-width: 1024px) {
   #nosotros { contain-intrinsic-size: auto 665px; }
   #servicios { contain-intrinsic-size: auto 1135px; }
   #competencia { contain-intrinsic-size: auto 865px; }
-  #propuesta { contain-intrinsic-size: auto 660px; }
-  #preguntas { contain-intrinsic-size: auto 505px; }
+  #propuesta { contain-intrinsic-size: auto 720px; }
+  #preguntas { contain-intrinsic-size: auto 524px; }
 }
 @media (max-width: 600px) {
   #nosotros { contain-intrinsic-size: auto 945px; }
   #servicios { contain-intrinsic-size: auto 1155px; }
   #competencia { contain-intrinsic-size: auto 965px; }
-  #propuesta { contain-intrinsic-size: auto 935px; }
-  #preguntas { contain-intrinsic-size: auto 610px; }
+  #propuesta { contain-intrinsic-size: auto 1245px; }
+  #preguntas { contain-intrinsic-size: auto 695px; }
 }
 
 /* ---------- Idioma: el link es solo el idioma de destino (el nombre accesible empieza con el texto visible) ---------- */
@@ -1911,3 +1911,9 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
 @media (max-width: 760px) {
   .desk > .w-browser { margin-top: clamp(72px, calc(100svh - 600px), 240px); }
 }
+
+/* ---------- Propuesta: análisis gratis + garantía de devolución ---------- */
+.wiz-promise { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; max-width: 860px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.wiz-promise li { position: relative; padding: 12px 14px 12px 38px; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hair); background: rgba(0, 0, 0, .22); color: var(--txt-2); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+.wiz-promise li::before { content: ""; position: absolute; left: 14px; top: 16px; width: 12px; height: 7px; border: solid #39FF7A; border-width: 0 0 2px 2px; rotate: -45deg; }
+.wiz-promise b { display: block; margin-bottom: 2px; color: var(--crema); font-weight: 600; }
