@@ -3,15 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Norvale Digital · Know where you’re going</title>
+  <title>Norvale Digital · Websites, AI and online ads in Buenos Aires</title>
   <meta name="description" content="Norvale Digital is the development and growth branch of Norvale. Know where you’re going: websites, custom systems, AI, Google Ads and Meta Ads from Buenos Aires." />
   <meta name="theme-color" content="#120C08" />
   <meta property="og:title" content="Norvale Digital · Know where you’re going" />
   <meta property="og:description" content="We build it and make it grow. Web development, AI and digital advertising from Buenos Aires." />
   <meta property="og:type" content="website" />
-  <link rel="alternate" hreflang="es" href="https://nowmad.com/digital" />
-  <link rel="alternate" hreflang="en" href="https://nowmad.com/digital-en" />
-  <link rel="alternate" hreflang="x-default" href="https://nowmad.com/digital" />
+  <!-- Dominio del sitio: si cambia, reemplazar nowmadgroup.com acá, en robots.txt y en sitemap.xml -->
+  <link rel="canonical" href="https://nowmadgroup.com/digital-en" />
+  <meta property="og:url" content="https://nowmadgroup.com/digital-en" />
+  <meta property="og:site_name" content="Norvale Digital" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://nowmadgroup.com/assets/brand/og-norvale-digital-en.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Norvale Digital: We build it. We make it grow. Buenos Aires." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://nowmadgroup.com/digital#norvale", "name": "Norvale Digital", "url": "https://nowmadgroup.com/digital-en", "image": "https://nowmadgroup.com/assets/brand/og-norvale-digital-en.png", "logo": "https://nowmadgroup.com/assets/brand/norvale-isotipo.svg", "description": "Norvale Digital is the development and growth branch of Norvale. Know where you’re going: websites, custom systems, AI, Google Ads and Meta Ads from Buenos Aires.", "telephone": "+54 9 379 505-4206", "email": "joaquinnowmad@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR"}, "areaServed": "AR", "knowsLanguage": ["es", "en"], "parentOrganization": {"@type": "Organization", "name": "Norvale"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Websites"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom systems"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Automation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Artificial intelligence"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Google Ads"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Meta Ads"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Analytics"}}]}</script>
+  <link rel="alternate" hreflang="es" href="https://nowmadgroup.com/digital" />
+  <link rel="alternate" hreflang="en" href="https://nowmadgroup.com/digital-en" />
+  <link rel="alternate" hreflang="x-default" href="https://nowmadgroup.com/digital" />
   <script>
     // Idioma: solo vuelve al castellano si la persona lo eligió con el selector ES/EN.
     (function () { try { if (localStorage.getItem("nm-lang") === "es") location.replace("digital.html" + location.hash); } catch (e) {} })();
@@ -21,11 +32,11 @@
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/jetbrains-mono-a14563.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="agency.css?v=20261215f" />
-  <link rel="stylesheet" href="agency-fondo.css?v=20261215f" />
+  <link rel="stylesheet" href="agency.css?v=20261227b" />
+  <link rel="stylesheet" href="agency-fondo.css?v=20261227b" />
   <script>document.documentElement.classList.add("js");try{if(!sessionStorage.getItem("nowmad-boot")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("is-booting");}catch(e){}</script>
-  <script defer src="agency.js?v=20261215f"></script>
-  <script defer src="agency-fondo.js?v=20261215f"></script>
+  <script defer src="agency.js?v=20261227b"></script>
+  <script defer src="agency-fondo.js?v=20261227b"></script>
 </head>
 <body>
   <!-- Norvale Digital como un sistema operativo: fondo de pantalla vivo (la brújula del logo en píxeles),
@@ -263,7 +274,7 @@
       <div class="stage2">
         <div class="st-copy">
           <p class="app-label">(02) Services</p>
-          <h2>What <em>we do</em>.</h2>
+          <h2>What <em>we do.</em></h2>
           <p class="st-hint">Drag an app onto the phone, or tap it, and see how it works.</p>
           <ul class="apps" data-apps></ul>
         </div>
@@ -399,12 +410,12 @@
             <button type="submit" aria-label="Ask"><svg aria-hidden="true"><use href="#send" /></svg></button>
           </form>
           <div class="sr" data-faq>
-            <details><summary>How much does it cost?</summary><p>It depends on what you need and your budget. First we look at your case, for free, then we send you a written proposal with what we'll do, by when and how much it costs. If the budget is tight, we plan the project in stages and start with what has the most impact.</p></details>
-            <details><summary>Can I hire just the website or just the ads?</summary><p>Yes. You can order a single service or combine them: it often pays to do the website and campaigns together so everything is measured end to end.</p></details>
-            <details><summary>Can I run everything from my phone?</summary><p>Yes. We set it up so you can see sales, orders, bookings and alerts from your phone, and get notified when something important happens. All shaped to how your business works.</p></details>
-            <details><summary>How do I see how the project is going?</summary><p>While we build, we show you progress you can see and try, not just at the end.</p></details>
-            <details><summary>Does the analysis cost anything?</summary><p>No, it's free. If you're not sure what you need, or already have a budget and want to see what makes sense, tell us how your business works and we'll advise you at no cost and no commitment.</p></details>
-            <details><summary>What if I'm not happy later?</summary><p>No problem. If at any point you've paid us something, you don't agree and you want to stop working with us, we refund everything: every cent.</p></details>
+            <details><summary tabindex="-1">How much does it cost?</summary><p>It depends on what you need and your budget. First we look at your case, for free, then we send you a written proposal with what we'll do, by when and how much it costs. If the budget is tight, we plan the project in stages and start with what has the most impact.</p></details>
+            <details><summary tabindex="-1">Can I hire just the website or just the ads?</summary><p>Yes. You can order a single service or combine them: it often pays to do the website and campaigns together so everything is measured end to end.</p></details>
+            <details><summary tabindex="-1">Can I run everything from my phone?</summary><p>Yes. We set it up so you can see sales, orders, bookings and alerts from your phone, and get notified when something important happens. All shaped to how your business works.</p></details>
+            <details><summary tabindex="-1">How do I see how the project is going?</summary><p>While we build, we show you progress you can see and try, not just at the end.</p></details>
+            <details><summary tabindex="-1">Does the analysis cost anything?</summary><p>No, it's free. If you're not sure what you need, or already have a budget and want to see what makes sense, tell us how your business works and we'll advise you at no cost and no commitment.</p></details>
+            <details><summary tabindex="-1">What if I'm not happy later?</summary><p>No problem. If at any point you've paid us something, you don't agree and you want to stop working with us, we refund everything: every cent.</p></details>
           </div>
         </div>
       </div>

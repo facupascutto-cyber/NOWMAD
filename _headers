@@ -1,0 +1,18 @@
+# Netlify (lee este archivo; .htaccess es solo para Apache). HTML, CSS y JS se revalidan en cada visita, como siempre.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Tipografías: no cambian nunca. Imágenes, videos y mapa: un mes (si se reemplaza uno, cambiarle el nombre o el ?v=).
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/brand/*
+  Cache-Control: public, max-age=2592000
+/assets/fondo/*
+  Cache-Control: public, max-age=2592000
+/assets/leaflet/*
+  Cache-Control: public, max-age=2592000
+/assets/photos/*
+  Cache-Control: public, max-age=2592000
+/assets/video/*
+  Cache-Control: public, max-age=2592000

@@ -1185,8 +1185,8 @@ html:not(.has-fondo).is-party .wall { animation: party-hue 1.2s linear infinite;
 .demo-auto.is-on .xa-notif { animation: x-drop .5s var(--ease) 4.3s both; }
 
 /* ---------- Medición: retorno, embudo que cuenta y la curva del mes ---------- */
-.demo-data { gap: 12px; }
-.xd-kpi { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(232, 232, 237, .06); }
+.demo-data { grid-template-columns: minmax(0, 1fr); gap: 12px; }   /* que ninguna fila la ensanche más que el celular */
+.xd-kpi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(232, 232, 237, .06); }
 .xd-kpi p { display: grid; gap: 4px; }
 .xd-kpi small { color: var(--hielo); opacity: .75; font-size: 11px; }
 .xd-kpi b { font: 700 32px/1 var(--display); letter-spacing: -.04em; }
@@ -1548,7 +1548,9 @@ main .win > .win-bar .win-hint { position: absolute; right: clamp(20px, 3vw, 36p
 .nw { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--hair); }
 .nw-hero { border-radius: 2px; }
 .nw-cards span { box-shadow: 0 0 0 1px var(--hair); }
-.notif { top: calc(var(--mbh) + 12px); border-radius: 2px; background: rgba(23, 16, 11, .96); box-shadow: inset 0 0 0 1px var(--filete), 0 20px 50px -20px rgba(0, 0, 0, .8); }
+.notif { border-radius: 2px; background: rgba(23, 16, 11, .96); box-shadow: inset 0 0 0 1px var(--filete), 0 20px 50px -20px rgba(0, 0, 0, .8); }
+/* solo en compu: en el celular va abajo y, con top y bottom a la vez, se estiraba a toda la pantalla */
+@media (min-width: 901px) { .notif { top: calc(var(--mbh) + 12px); } }
 .notif-ico { background: none; width: 34px; height: 34px; }
 .notif-ico svg { width: 34px; height: 34px; }
 
@@ -1932,3 +1934,23 @@ main section.app { content-visibility: auto; contain-intrinsic-size: auto 700px;
   .pact { margin: 0 16px 20px; padding: 18px 16px 20px; }
   .pact-list li { padding: 16px 14px 18px; }
 }
+
+/* ---------- Revisión 27/12: celulares chicos, tablet y contraste ---------- */
+/* el sitio de ejemplo de la portada: el texto se lee con cualquiera de los colores de los rubros */
+.site-kicker { color: color-mix(in srgb, var(--acc) 62%, #FFFFFF); }
+.site-cta { color: #120C08; }
+/* tablet: la botonera completa no entra en una fila */
+@media (min-width: 761px) and (max-width: 900px) {
+  .dock-app { gap: 5px; padding: 9px 7px; }
+  .dock-l, .dock-app:hover .dock-l, .dock-app:focus-visible .dock-l, .dock-app.is-open .dock-l { font-size: 12px; }
+  .dock-app:not(.ic-wa) .ic { display: none; }
+}
+/* celulares de 360 px o menos: la barra y el asistente entran enteros */
+@media (max-width: 360px) {
+  .menubar { gap: 8px; padding: 0 10px; }
+  .mb-word-m { display: none; }
+  .mb-app { padding: 9px 8px; letter-spacing: .08em; }
+}
+.bot { grid-template-columns: minmax(0, 1fr); }
+/* demo de Google Ads en el celular: sin las bajadas de los otros resultados, entran los números de abajo */
+@media (max-width: 900px) { .ph-demo .xg-rest em { display: none; } .ph-demo .xg-res { padding-block: 8px; } }

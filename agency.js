@@ -640,6 +640,12 @@
       document.dispatchEvent(new CustomEvent("norvale:owner", { detail: name }));
     } catch (e) {}
   }
+  // fetch con límite de tiempo: si el servicio se cuelga, la página avisa en vez de esperar para siempre
+  function fetchT(url, ms) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    return fetch(url, ctrl ? { signal: ctrl.signal } : {}).then(function (r) { return r.json().then(function (j) { clearTimeout(t); return { status: r.status, json: j }; }); }, function (e) { clearTimeout(t); throw e; });
+  }
   function initScanner() {
     var form = $("[data-hero-form]"), input = $("[data-mock-input]"), browser = $("[data-stage]"), scan = $("[data-scan]");
     if (!form || !scan) return;
@@ -684,6 +690,7 @@
       SCAN.resume();
     }
     function ring(label, v) {
+      if (v === null) return;
       var c = v < 50 ? "#D93025" : v < 90 ? "#F08A2B" : "#1FA35A";
       var d = document.createElement("div"); d.className = "ring"; d.style.setProperty("--c", c);
       d.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="28" /><circle class="fg" cx="32" cy="32" r="28" /></svg><b></b><span></span>';
@@ -712,8 +719,8 @@
       lines = [tt("$ escanear ", "$ scan ") + esc(host), tt("› abriendo tu web…", "› opening your site…"), tt("› auditando con Google…", "› auditing with Google…")]; log();
 
       // 1. Captura y marca (Microlink)
-      fetch("https://api.microlink.io/?url=" + encodeURIComponent(u) + "&screenshot=true&palette=true&meta=true")
-        .then(function (r) { return r.json().then(function (j) { j.http = r.status; return j; }); })
+      fetchT("https://api.microlink.io/?url=" + encodeURIComponent(u) + "&screenshot=true&palette=true&meta=true", 45000)
+        .then(function (r) { r.json.http = r.status; return r.json; })
         .then(function (j) {
           if (my !== run) return;
           if (j.http === 429 || j.code === "ERATE") throw new Error("cupo");
@@ -744,22 +751,30 @@
       // 2. Auditoría (Google PageSpeed Insights, en celular y en español)
       var psi = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=" + encodeURIComponent(u) +
         "&strategy=mobile&locale=" + tt("es", "en") + "&category=performance&category=seo&category=accessibility&category=best-practices" + (PSI_KEY ? "&key=" + PSI_KEY : "");
-      fetch(psi).then(function (r) { return r.json(); }).then(function (j) {
+      fetchT(psi, 90000).then(function (r) { return r.json; }).then(function (j) {
         if (my !== run) return;
         if (j.error || !j.lighthouseResult) throw new Error(j.error ? j.error.message : "psi");
         var c = j.lighthouseResult.categories, a = j.lighthouseResult.audits;
         function sc(k) { return c[k] && c[k].score != null ? Math.round(c[k].score * 100) : null; }
         var S = { perf: sc("performance"), seo: sc("seo"), acc: sc("accessibility"), bp: sc("best-practices") };
         var lcp = a["largest-contentful-paint"] && a["largest-contentful-paint"].displayValue;
+        if (S.perf === null) throw new Error("sin puntaje");   // Google a veces responde sin medir la velocidad
         report.scores = S; report.lcp = lcp;
         markScan(host);
         rings.innerHTML = ""; findings.innerHTML = "";
         ring(tt("Velocidad", "Speed"), S.perf); ring("SEO", S.seo); ring(tt("Accesibilidad", "Accessibility"), S.acc); ring(tt("Buenas prácticas", "Best practices"), S.bp);
         if (lcp) li(tt("En un celular, lo principal de tu web tarda ", "On a phone, your site's main content takes ") + lcp + tt(" en aparecer.", " to appear."), S.perf >= 90 ? "ok" : "");
-        var KEY = ["meta-description", "image-alt", "tap-targets", "font-size", "document-title", "link-text", "is-crawlable", "viewport", "color-contrast"];
+        var KEY = ["meta-description", "image-alt", "tap-targets", "target-size", "font-size", "document-title", "link-text", "is-crawlable", "viewport", "color-contrast"];
+        // Lighthouse 13 cambió las "oportunidades" por "insights" (ids "…-insight"): se leen los dos formatos
+        var TECH = ["network-dependency-tree-insight", "forced-reflow-insight", "lcp-breakdown-insight", "inp-breakdown-insight"];
+        function gain(x) {
+          var m = x.metricSavings || {}, ms = (x.details && x.details.overallSavingsMs) || 0;
+          return Math.max(ms, m.LCP || 0, m.FCP || 0, m.TBT || 0, m.INP || 0);
+        }
         var issues = Object.keys(a).map(function (k) { return a[k]; }).filter(function (x) {
-          return x.score != null && x.score < 0.9 && ((x.details && x.details.type === "opportunity") || KEY.indexOf(x.id) > -1);
-        }).sort(function (x, y) { return ((y.details && y.details.overallSavingsMs) || 0) - ((x.details && x.details.overallSavingsMs) || 0); }).slice(0, 4);
+          if (x.score == null || x.score >= 0.9 || TECH.indexOf(x.id) > -1) return false;
+          return (x.details && x.details.type === "opportunity") || /-insight$/.test(x.id) || KEY.indexOf(x.id) > -1;
+        }).sort(function (x, y) { return gain(y) - gain(x); }).slice(0, 4);
         issues.forEach(function (x) { li(x.title + (x.displayValue ? " (" + x.displayValue + ")" : "")); });
         if (!issues.length) li(tt("Tu web está muy bien. Igual podemos hacer que venda más.", "Your site is in great shape. We can still make it sell more."), "ok");
         stV.innerHTML = S.perf + "<small>/100</small>";
@@ -862,12 +877,12 @@
     if (leaflet) return leaflet;
     leaflet = new Promise(function (res, rej) {
       var css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.rel = "stylesheet"; css.href = "assets/leaflet/leaflet.css?v=1.9.4";
       document.head.appendChild(css);
       var js = document.createElement("script");
-      js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      js.src = "assets/leaflet/leaflet.js?v=1.9.4";
       js.onload = function () { res(window.L); };
-      js.onerror = rej;
+      js.onerror = function (e) { leaflet = null; css.remove(); js.remove(); rej(e); };   // la próxima búsqueda lo vuelve a intentar
       document.head.appendChild(js);
     });
     return leaflet;
@@ -982,7 +997,7 @@
           L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
         }
         if (layer) layer.remove();
-        layer = L.layerGroup().addTo(map);
+        var mine = layer = L.layerGroup().addTo(map);   // los puntos que faltan no caen en la búsqueda siguiente
         L.circle([lat, lon], { radius: radius, color: "#D4861C", weight: 1.5, fillOpacity: 0.06 }).addTo(layer);
         L.marker([lat, lon], { icon: L.divIcon({ className: "", html: '<span class="pin-me"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).bindPopup(tt("Vos", "You")).addTo(layer);
         map.invalidateSize();
@@ -996,7 +1011,7 @@
           setTimeout(function () {
             var m = L.circleMarker([la, lo], { radius: 7, color: "#fff", weight: 2, fillColor: "#1D1D1F", fillOpacity: 1 });
             m.bindPopup(document.createTextNode(n || tt("Sin nombre en el mapa", "Unnamed on the map")));
-            m.addTo(layer);
+            m.addTo(mine);
           }, REDUCED ? 0 : Math.min(i, 120) * 22);
         });
         out.innerHTML = "";
